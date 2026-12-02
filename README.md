@@ -5,5 +5,5 @@ Din Kültürü ve Ahlak Bilgisi (DKAB) ile Peygamberimizin Hayatı (Siyer) için
 
 - DKAB/  : 4-8. sınıf DKAB
 - Siyer/ : 6. sınıf Siyer
-- Kuran/ : Kur'an-ı Kerim (5. sınıf hazır; 6-8 hazırlanacak)
+- Kuran/ : Kur'an-ı Kerim (5-8. sınıf hazır)
 - TDB/   : (hazırlanacak)
