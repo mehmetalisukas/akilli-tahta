@@ -31,6 +31,7 @@ h1{text-align:center;margin:6px 0 2px;font-size:1.7rem;color:#2a2a4a}
 <div id="bas"></div><div id="kart"></div>
 <div class="n"><b>Not:</b> “İndir”den sonra dosya <b>İndirilenler</b> klasörüne iner. Bilgisayarda çift tıklayarak tarayıcıda açın; internet olmadan da çalışır. Telefonda “Aç” düğmesi daha kolaydır.</div>
 <script>
+var TON={'#3d7a5c':['#6fae8c','#4f9a74','#3d7a5c','#2e6048','#1f4733'],'#a83a32':['#d9776f','#c0524a','#a83a32','#862a24'],'#2a2a6e':['#6a6ab8','#4a4a98','#2a2a6e','#1b1b4d'],'#6b4aa8':['#9a7fd0','#6b4aa8']};
 var DATA=[
  {ad:'Din Kültürü (DKAB)',c:'#3d7a5c',l:'#eaf4ee',tur:'Üniteler',s:[4,5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Din Kültürü ve Ahlak Bilgisi',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
  {ad:'Peygamberimizin Hayatı',c:'#a83a32',l:'#fbeceb',tur:'Üniteler',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Peygamberimizin Hayatı',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
@@ -42,10 +43,12 @@ function f(u,cb){try{fetch(B+u,{keepalive:true}).then(function(r){return r.ok?r.
 function show(id,v){var e=document.getElementById(id);if(e)e.textContent=v===null?'–':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function btn(host,txt,c,l,on,fn){var b=document.createElement('button');b.textContent=txt;b.style.setProperty('--c',c);b.style.setProperty('--l',l);if(on)b.className='on';b.onclick=fn;host.appendChild(b);}
 function drawDers(){var h=document.getElementById('ders');h.innerHTML='';DATA.forEach(function(d,i){btn(h,d.ad,d.c,d.l,cd===i,function(){cd=i;cs=null;draw();});});}
-function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=cd===null?'none':'';if(cd===null)return;var d=DATA[cd];d.s.forEach(function(s,i){btn(h,s.ad,d.c,d.l,cs===i,function(){cs=i;draw();});});}
+function tn(d,i){var t=TON[d.c];return t[Math.min(i,t.length-1)];}
+function lt(c){var n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return 'rgb('+[r,g,b].map(function(x){return Math.round(x+(255-x)*.88)}).join(',')+')';}
+function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=cd===null?'none':'';if(cd===null)return;var d=DATA[cd];d.s.forEach(function(s,i){var c=tn(d,i);btn(h,s.ad,c,lt(c),cs===i,function(){cs=i;draw();});});}
 function drawKart(){var k=document.getElementById('kart'),b=document.getElementById('bas');k.innerHTML='';b.textContent='';if(cd===null||cs===null)return;var d=DATA[cd],s=d.s[cs],fn=s.f.split('/').pop();
  b.textContent=d.ad+' · '+s.ad;
- k.innerHTML='<div class="big" style="--c:'+d.c+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
+ k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
 function draw(){drawDers();drawSinif();drawKart();}
 draw();
 f('get/'+NS+'/ac',function(v){show('sAc',v);});f('get/'+NS+'/indir',function(v){show('sIn',v);});
