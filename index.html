@@ -17,14 +17,14 @@ h1{text-align:center;margin:6px 0 2px;font-size:1.7rem;color:#2a2a4a}
 #bas{text-align:center;font-size:1.6rem;font-weight:800;margin:26px 0 16px;color:#2a4a3a}
 .big{max-width:900px;margin:0 auto;background:#fffaf2;border:4px solid var(--c);border-radius:22px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .big .tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:8px 18px;font-size:.95rem;margin-bottom:10px}
-.big h3{margin:0;font-size:1.5rem;color:#1d2b3a}
+.vr{text-align:center;margin:6px 0 0;font-weight:800;color:#2a2a6e;font-size:1.05rem}.big .vk{margin-top:8px;font-weight:700;color:#5a4a1a;font-size:1rem}.big h3{margin:0;font-size:1.5rem;color:#1d2b3a}
 .big .bt{display:flex;gap:14px;flex:1;min-width:300px;justify-content:flex-end}
 .bt a{flex:1;max-width:240px;text-align:center;text-decoration:none;font-weight:800;font-size:1.1rem;padding:14px 10px;border-radius:14px;border:4px solid var(--c)}
 .bt a small{display:block;font-weight:600;font-size:.78rem;margin-top:3px;opacity:.9}
 .bt .a{background:var(--c);color:#fff}.bt .i{background:#fff;color:var(--c)}
 .n{max-width:900px;margin:22px auto 0;background:#fff;border:2px solid #c9a24a;border-radius:14px;padding:12px 16px;font-size:.95rem;color:#4a3a1a}
 </style></head><body>
-<h1>Akıllı Tahta Ders Materyalleri</h1><p class="s">Mehmet Ali Sukas · Önce dersi, sonra sınıfı seçin</p>
+<h1>Akıllı Tahta Ders Materyalleri</h1><p class="s">Mehmet Ali Sukas · Önce dersi, sonra sınıfı seçin</p><p class="vr" id="vr"></p>
 <div class="sy"><div>▶ Toplam açılma<b id="sAc">…</b></div><div>⬇ Toplam indirme<b id="sIn">…</b></div></div>
 <div class="lb">1. Ders seçin</div><div class="row" id="ders"></div>
 <div class="lb" id="l2" style="display:none">2. Sınıf seçin</div><div class="row" id="sinif"></div>
@@ -48,9 +48,12 @@ function lt(c){var n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return
 function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=cd===null?'none':'';if(cd===null)return;var d=DATA[cd];d.s.forEach(function(s,i){var c=tn(d,i);btn(h,s.ad,c,lt(c),cs===i,function(){cs=i;draw();});});}
 function drawKart(){var k=document.getElementById('kart'),b=document.getElementById('bas');k.innerHTML='';b.textContent='';if(cd===null||cs===null)return;var d=DATA[cd],s=d.s[cs],fn=s.f.split('/').pop();
  b.textContent=d.ad+' · '+s.ad;
- k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
+ k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3><div class="vk">'+vtxt(s.f)+'</div></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
+var VER=null;function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4)+' '+t.slice(8,10)+':'+t.slice(10,12):'';}
+function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+(VER._label||'')+' · Güncelleme: '+vtar(VER[p]);}
+function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k!=='_label'&&j[k]>m)m=j[k];}var e=document.getElementById('vr');if(e)e.textContent='Güncel sürüm: '+(j._label||'')+' · Son güncelleme: '+vtar(m);drawKart();}).catch(function(){});}catch(e){}}
 function draw(){drawDers();drawSinif();drawKart();}
-draw();
+draw();vyukle();
 f('get/'+NS+'/ac',function(v){show('sAc',v);});f('get/'+NS+'/indir',function(v){show('sIn',v);});
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.bt a');if(!a)return;var t=a.getAttribute('data-t'),n=a.getAttribute('data-n').replace(/[^A-Za-z0-9_]/g,'_').slice(0,60);
  f('hit/'+NS+'/'+t);f('hit/'+NS+'/'+t+'_'+n);var e=document.getElementById(t==='ac'?'sAc':'sIn');if(e&&/^[\d.]+$/.test(e.textContent))e.textContent=String(parseInt(e.textContent.replace(/\./g,''),10)+1);});
