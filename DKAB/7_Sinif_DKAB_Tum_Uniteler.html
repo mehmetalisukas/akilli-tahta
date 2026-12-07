@@ -249,7 +249,7 @@ window.addEventListener('message',function(e){if(e.data&&e.data.hubSkin)hubSkin(
 try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),st=AC.currentTime;o.frequency.setValueAtTime(1150,st);g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.035,st+.012);g.gain.exponentialRampToValueAtTime(.0001,st+.05);o.connect(g).connect(AC.destination);o.start(st);o.stop(st+.1)}catch(x){}},true)})();
 /* ---- otomatik güncelleme kontrolü (internet varsa) ---- */
 (function(){
-var V='202612070200',LB='4.5',FN='7_Sinif_DKAB_Tum_Uniteler.html',REPO='mehmetalisukas/akilli-tahta',PATH='DKAB/7_Sinif_DKAB_Tum_Uniteler.html';
+var V='202612071700',LB='4.5',FN='7_Sinif_DKAB_Tum_Uniteler.html',REPO='mehmetalisukas/akilli-tahta',PATH='DKAB/7_Sinif_DKAB_Tum_Uniteler.html';
 var NL='';function show(){
  if(document.getElementById('upd'))return;
  var d=document.createElement('div');d.id='upd';
@@ -257,7 +257,7 @@ var NL='';function show(){
  d.innerHTML='🔄 Yeni sürüm var: <b>Sürüm '+(NL||'')+'</b><br><small>Sizdeki: Sürüm '+LB+'</small><br><button id="updd" style="display:inline-block;margin:8px 8px 0 0;border:0;background:#2d2178;color:#fff;padding:6px 12px;border-radius:9px;font:inherit;cursor:pointer">⬇ Yeni sürümü indir</button><button id="updx" style="margin-top:8px;border:0;background:#ddd;border-radius:9px;padding:6px 12px;font:inherit;cursor:pointer">Sonra</button>';
  document.body.appendChild(d);document.getElementById('updx').onclick=function(){d.remove()};
  var bd=document.getElementById('updd');bd.onclick=function(){bd.textContent='⏳ İndiriliyor...';
-  fetch('https://raw.githubusercontent.com/'+REPO+'/main/'+PATH.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(new Blob([b],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);bd.textContent='✅ İndirildi (İndirilenler klasörü)';})
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/'+PATH.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(new Blob([b],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);bd.textContent='✅ İndirildi (İndirilenler klasörü)';})
   .catch(function(){bd.textContent='İndirme sayfasını aç';bd.onclick=function(){window.open('https://mehmetalisukas.github.io/akilli-tahta/','_blank')}});};
 }
 try{
