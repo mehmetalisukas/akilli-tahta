@@ -37,18 +37,18 @@ var DATA=[
  {ad:'Peygamberimizin Hayatı',c:'#a83a32',l:'#fbeceb',tur:'Üniteler',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Peygamberimizin Hayatı',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
  {ad:'Kur’an-ı Kerim',c:'#2a2a6e',l:'#e9eaf5',tur:'Temalar',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Kur’an-ı Kerim',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
  {ad:'Temel Dini Bilgiler',c:'#6b4aa8',l:'#f1ecf8',tur:'Üniteler',s:[1,2].map(function(g){return{ad:'Temel Dini Bilgiler '+g,t:'Temel Dini Bilgiler '+g,f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
- {ad:'LGS Hazırlık',c:'#16767f',l:'#e2eff0',tur:'Sorular',s:[{ad:'8. Sınıf',t:'LGS Din Kültürü · Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
+ {ad:'LGS Soruları',c:'#16767f',l:'#e2eff0',tur:'Sorular',s:[{ad:'8. Sınıf',t:'LGS Din Kültürü · Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
 ];
 var B='https://abacus.jasoncameron.dev/',NS='mehmetalisukas-akilli-tahta',cd=null,cs=null;
 function f(u,cb){try{fetch(B+u,{keepalive:true}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb&&cb(j.value||0);}).catch(function(){cb&&cb(null);});}catch(e){cb&&cb(null);}}
 function show(id,v){var e=document.getElementById(id);if(e)e.textContent=v===null?'–':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function btn(host,txt,c,l,on,fn){var b=document.createElement('button');b.textContent=txt;b.style.setProperty('--c',c);b.style.setProperty('--l',l);if(on)b.className='on';b.onclick=fn;host.appendChild(b);}
-function drawDers(){var h=document.getElementById('ders');h.innerHTML='';DATA.forEach(function(d,i){btn(h,d.ad,d.c,d.l,cd===i,function(){cd=i;cs=null;draw();});});}
+function drawDers(){var h=document.getElementById('ders');h.innerHTML='';DATA.forEach(function(d,i){btn(h,d.ad,d.c,d.l,cd===i,function(){cd=i;cs=d.s.length===1?0:null;draw();});});}
 function tn(d,i){var t=TON[d.c];return t[Math.min(i,t.length-1)];}
 function lt(c){var n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return 'rgb('+[r,g,b].map(function(x){return Math.round(x+(255-x)*.88)}).join(',')+')';}
-function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=cd===null?'none':'';if(cd===null)return;var d=DATA[cd];d.s.forEach(function(s,i){var c=tn(d,i);btn(h,s.ad,c,lt(c),cs===i,function(){cs=i;draw();});});}
+function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=(cd===null||DATA[cd].s.length===1)?'none':'';if(cd===null)return;var d=DATA[cd];if(d.s.length===1)return;d.s.forEach(function(s,i){var c=tn(d,i);btn(h,s.ad,c,lt(c),cs===i,function(){cs=i;draw();});});}
 function drawKart(){var k=document.getElementById('kart'),b=document.getElementById('bas');k.innerHTML='';b.textContent='';if(cd===null||cs===null)return;var d=DATA[cd],s=d.s[cs],fn=s.f.split('/').pop();
- b.textContent=d.ad+' · '+s.ad;
+ b.textContent=d.s.length===1?d.ad:d.ad+' · '+s.ad;
  k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3><div class="vk">'+vtxt(s.f)+'</div></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
 var VER=null;function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4)+' '+t.slice(8,10)+':'+t.slice(10,12):'';}
 function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+(VER._label||'')+' · Güncelleme: '+vtar(VER[p]);}
