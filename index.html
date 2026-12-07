@@ -31,12 +31,13 @@ h1{text-align:center;margin:6px 0 2px;font-size:1.7rem;color:#2a2a4a}
 <div id="bas"></div><div id="kart"></div>
 <div class="n"><b>Not:</b> “İndir”den sonra dosya <b>İndirilenler</b> klasörüne iner. Bilgisayarda çift tıklayarak tarayıcıda açın; internet olmadan da çalışır. Telefonda “Aç” düğmesi daha kolaydır.</div>
 <script>
-var TON={'#3d7a5c':['#6fae8c','#4f9a74','#3d7a5c','#2e6048','#1f4733'],'#a83a32':['#d9776f','#c0524a','#a83a32','#862a24'],'#2a2a6e':['#6a6ab8','#4a4a98','#2a2a6e','#1b1b4d'],'#6b4aa8':['#9a7fd0','#6b4aa8']};
+var TON={'#3d7a5c':['#6fae8c','#4f9a74','#3d7a5c','#2e6048','#1f4733'],'#a83a32':['#d9776f','#c0524a','#a83a32','#862a24'],'#2a2a6e':['#6a6ab8','#4a4a98','#2a2a6e','#1b1b4d'],'#6b4aa8':['#9a7fd0','#6b4aa8'],'#16767f':['#16767f']};
 var DATA=[
  {ad:'Din Kültürü (DKAB)',c:'#3d7a5c',l:'#eaf4ee',tur:'Üniteler',s:[4,5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Din Kültürü ve Ahlak Bilgisi',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
  {ad:'Peygamberimizin Hayatı',c:'#a83a32',l:'#fbeceb',tur:'Üniteler',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Peygamberimizin Hayatı',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
  {ad:'Kur’an-ı Kerim',c:'#2a2a6e',l:'#e9eaf5',tur:'Temalar',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Kur’an-ı Kerim',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
- {ad:'Temel Dini Bilgiler',c:'#6b4aa8',l:'#f1ecf8',tur:'Üniteler',s:[1,2].map(function(g){return{ad:'Temel Dini Bilgiler '+g,t:'Temel Dini Bilgiler '+g,f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})}
+ {ad:'Temel Dini Bilgiler',c:'#6b4aa8',l:'#f1ecf8',tur:'Üniteler',s:[1,2].map(function(g){return{ad:'Temel Dini Bilgiler '+g,t:'Temel Dini Bilgiler '+g,f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
+ {ad:'LGS Hazırlık',c:'#16767f',l:'#e2eff0',tur:'Sorular',s:[{ad:'8. Sınıf',t:'LGS Din Kültürü · Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
 ];
 var B='https://abacus.jasoncameron.dev/',NS='mehmetalisukas-akilli-tahta',cd=null,cs=null;
 function f(u,cb){try{fetch(B+u,{keepalive:true}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb&&cb(j.value||0);}).catch(function(){cb&&cb(null);});}catch(e){cb&&cb(null);}}
