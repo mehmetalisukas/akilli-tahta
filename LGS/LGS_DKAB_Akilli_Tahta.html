@@ -433,7 +433,7 @@ body.erasing #ink{cursor:cell}
   .crumbs .cb{height:40px}.crumbs .cb.here{line-height:40px}
   .ib{width:46px;height:46px}
   .now b{font-size:1.3rem}
-  .rb{min-height:60px;font-size:.7rem;gap:3px}.rb svg{width:24px;height:24px}
+  .rail{gap:3px;padding:8px 10px}.rail .rsep{margin:2px 8px}.rb{min-height:52px;padding:4px;font-size:.68rem;gap:2px}.rb svg{width:22px;height:22px}
   .bar{padding-block:6px 4px}
   .tbtn{min-height:54px;width:78px}
   .navb{height:54px;min-width:150px}
@@ -503,6 +503,14 @@ body.focus .app{grid-template-columns:0 minmax(0,1fr)}
 body.focus .rail{display:none}
 body.focus .qwrap{grid-template-columns:minmax(0,1fr)}
 body.focus .side{display:none}
+/* ===== programı kapat ===== */
+.rb.quit{color:var(--bad)}
+.rb.quit:hover{background:var(--bad-soft);color:var(--bad)}
+.bye{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+.bye svg{width:84px;height:84px}
+.bye h2{font-family:var(--display);font-size:2.4rem;margin:14px 0 8px}
+.bye p{color:var(--muted);font-size:1.15rem;line-height:1.6;margin:0 0 22px}
+.bye .b3{min-height:60px;padding:0 28px;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -531,6 +539,7 @@ body.focus .side{display:none}
     <button class="rb" data-r="board"></button>
     <div class="rgrow"></div>
     <button class="rb" data-r="settings"></button>
+    <button class="rb quit" data-r="quit"></button>
   </nav>
 
   <main class="view" id="view"></main>
@@ -562,6 +571,7 @@ body.focus .side{display:none}
 <div class="drawpill" id="drawPill" hidden><span id="drawTxt">Kalem açık</span><button class="b3" id="drawOff">Kalemi bırak</button></div>
 <canvas id="ink"></canvas>
 <div class="scrim" id="scrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mhead"><span class="ico" id="mIco"></span><h2 id="mTitle"></h2><button class="b3 x" id="mClose" aria-label="Kapat">✕</button></div><div class="mbody" id="mBody"></div></div></div>
+<div class="bye" id="bye" hidden><div><svg viewBox="0 0 40 40" aria-hidden="true"><polygon fill="var(--accent)" points="20,2 24.6,8.9 32.7,7.3 31.1,15.4 38,20 31.1,24.6 32.7,32.7 24.6,31.1 20,38 15.4,31.1 7.3,32.7 8.9,24.6 2,20 8.9,15.4 7.3,7.3 15.4,8.9"/><circle cx="20" cy="20" r="7" fill="var(--surface)"/></svg><h2>Program kapatıldı</h2><p>Tarayıcı bu pencereyi kendiliğinden kapatmaya izin vermedi.<br>Pencereyi sağ üstteki <b>✕</b> ile ya da <b>Alt + F4</b> (Mac: <b>Cmd + W</b>) ile kapatabilirsiniz.</p><button class="b3 pri" id="byeBack">Programa geri dön</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -639,17 +649,18 @@ const IC={
   fs:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   fsx:sv('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
   flag:sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
-  play:sv('<path d="M7 4l12 8-12 8z"/>')
+  play:sv('<path d="M7 4l12 8-12 8z"/>'),
+  power:sv('<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',2.2)
 };
 const tb=(ic,t)=>IC[ic]+`<span>${t}</span>`;
 
 /* ---------- statik düğmeler ---------- */
-const RAIL={home:['home','Ana sayfa'],goto:['hash','Soruya git'],random:['shuffle','Rastgele'],exam:['exam','Deneme'],review:['review','Tekrar'],kura:['kura','Öğrenci seç'],board:['board','Boş tahta'],settings:['gear','Ayarlar']};
+const RAIL={home:['home','Ana sayfa'],goto:['hash','Soruya git'],random:['shuffle','Rastgele'],exam:['exam','Deneme'],review:['review','Tekrar'],kura:['kura','Öğrenci seç'],board:['board','Boş tahta'],settings:['gear','Ayarlar'],quit:['power','Kapat']};
 $$('.rb').forEach(b=>{const [i,t]=RAIL[b.dataset.r];b.innerHTML=IC[i]+`<span>${t}</span>`;b.onclick=()=>railAct(b.dataset.r)});
 function railAct(r){
   if(r==='home')go('home');else if(r==='review')go('review');else if(r==='board')go('board');
   else if(r==='goto')gotoModal();else if(r==='random')randomModal();else if(r==='exam')examModal();
-  else if(r==='kura')kuraModal();else if(r==='settings')settingsModal();
+  else if(r==='kura')kuraModal();else if(r==='settings')settingsModal();else if(r==='quit')quitModal();
 }
 $('#penBtn').innerHTML=tb('pen','Kalem');$('#eraseBtn').innerHTML=tb('eraser','Silgi');$('#undoBtn').innerHTML=tb('undo','Geri al');$('#clearBtn').innerHTML=tb('trash','Temizle');
 $('#curtainBtn').innerHTML=tb('curtain','Şıkları gizle');$('#strikeBtn').innerHTML=tb('strike','Şık ele');$('#starBtn').innerHTML=tb('star','Yıldızla');$('#zoomBtn').innerHTML=tb('focus','Geniş ekran');
@@ -1047,6 +1058,21 @@ function settingsModal(){
   bindSeg(m,'sCur',v=>{P.curtain=v==='1';saveP();syncChrome()});
   $('#sRes',m).onclick=()=>twoStep($('#sRes',m),()=>{RES={};STAR=new Set();saveRes();saveStar();closeModal();toast('İlerleme sıfırlandı','info');route()});
 }
+
+/* ---------- programı kapat ---------- */
+function quitModal(){
+  const m=openModal('Programı kapat',IC.power,`<p class="note" style="font-size:1.1rem">Programı kapatmak istiyor musunuz?<br>İlerleme ve yıldızlar kayıtlı kalır, tahtadaki çizimler silinir.</p><div class="mfoot"><button class="b3" id="qNo">Vazgeç</button><button class="b3 badb" id="qYes">Kapat</button></div>`);
+  $('#qNo',m).onclick=closeModal;$('#qYes',m).onclick=quitApp;
+}
+function quitApp(){
+  closeModal();stopTimer();ink.setMode('off');
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  try{window.close()}catch(e){}
+  try{window.open('','_self');window.close()}catch(e){}
+  /* tarayıcı kapatmaya izin vermediyse kapanış ekranını göster */
+  setTimeout(()=>{$('#bye').hidden=false},350);
+}
+$('#byeBack').onclick=()=>{$('#bye').hidden=true;go('home')};
 
 /* ---------- ses + bildirim ---------- */
 let AC=null;
