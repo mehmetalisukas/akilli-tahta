@@ -7,4 +7,4 @@ Din Kültürü ve Ahlak Bilgisi (DKAB) ile Peygamberimizin Hayatı (Siyer) için
 - Siyer/ : 6. sınıf Siyer
 - Kuran/ : Kur'an-ı Kerim (5-8. sınıf hazır)
 - TDB/   : (hazırlanacak)
-- LGS/   : 8. sınıf LGS Din Kültürü çıkmış ve örnek sorular (323 soru)
+- LGS/   : 8. sınıf LGS Din Kültürü çıkmış ve örnek sorular (328 soru)
