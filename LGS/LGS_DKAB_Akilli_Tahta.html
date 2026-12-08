@@ -511,7 +511,7 @@ body.focus .side{display:none}
 .bye h2{font-family:var(--display);font-size:2.4rem;margin:14px 0 8px}
 .bye p{color:var(--muted);font-size:1.15rem;line-height:1.6;margin:0 0 22px}
 .bye .b3{min-height:60px;padding:0 28px;font-size:1.05rem}
-</style>
+.cver{display:inline-block;vertical-align:middle;margin-left:.45em;padding:.12em .6em;border-radius:999px;background:#16767f;color:#fff;font-size:.72em;font-weight:700;letter-spacing:.02em;line-height:1.35}</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -600,7 +600,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.2',build:'202612080900',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'2.3',build:'202612080930',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -767,7 +767,7 @@ function homeView(){
       <svg class="orn" viewBox="0 0 360 40" aria-hidden="true"><line x1="10" y1="20" x2="150" y2="20"/><line x1="210" y1="20" x2="350" y2="20"/><polygon class="o1" points="${G8(180,20,18)}"/><polygon class="o2" points="${G8(180,20,10)}"/><polygon class="o1" points="${G8(130,20,5)}"/><polygon class="o1" points="${G8(230,20,5)}"/></svg>
       <div class="eyebrow">8. Sınıf · LGS Hazırlık</div>
       <h1>Din Kültürü ve<br>Ahlak Bilgisi</h1>
-      <div class="sub">Çıkmış ve Örnek Sorular · 2018–2026</div>
+      <div class="sub">Çıkmış ve Örnek Sorular · 2018–2026 <span class="cver" title="${vDate(APP.build)}">Sürüm ${APP.ver}</span></div>
       <div class="author"><span>Hazırlayan</span><b>Mehmet Ali SUKAS</b><em>Din Kültürü ve Ahlak Bilgisi Öğretmeni</em></div>
       <div class="cstats"><div><b>${LGSN}</b>LGS sorusu</div><div><b>${MEBN}</b>MEB örnek sorusu</div><div><b>${TOTAL}</b>toplam soru</div><div><b>${G.length}</b>kazanım</div></div>
     </div>
