@@ -559,7 +559,7 @@ body.focus .side{display:none}
       <button class="b3 tbtn" id="zoomBtn" aria-pressed="false"></button>
     </div>
   </footer>
-  <div class="credit">Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni · 2026</div>
+  <div class="credit">Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni · <span id="verTxt"></span></div>
 </div>
 
 <div class="pop penpanel" id="penPanel" hidden>
@@ -597,6 +597,8 @@ const ART=[
 /* =========================================================
    Uygulama mantığı (v2)
    ========================================================= */
+/* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
+const APP={ver:'2.0',build:'202612080750',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -648,6 +650,7 @@ const IC={
   palette:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
   fs:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   fsx:sv('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
+  dl:sv('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',2.2),
   flag:sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
   play:sv('<path d="M7 4l12 8-12 8z"/>'),
   power:sv('<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',2.2)
@@ -1050,13 +1053,46 @@ function settingsModal(){
     <div class="frow"><span>Ses efektleri</span>${seg('sSnd',[[1,'Açık'],[0,'Kapalı']],P.sound?1:0)}</div>
     <div class="frow"><span>Şık perdesi</span>${seg('sCur',[[1,'Her soruda gizle'],[0,'Gizleme']],P.curtain?1:0)}</div>
     <div class="frow"><span>Kayıtlı ilerleme</span><div class="cacts"><span class="note" style="align-self:center">${done} soru çözüldü · ${STAR.size} yıldızlı</span><button class="b3" id="sRes">İlerlemeyi sıfırla</button></div></div>
+    <div class="frow"><span>Sürüm</span><div class="cacts"><span class="note" style="align-self:center">Sürüm ${APP.ver} · ${vDate(APP.build)}</span><button class="b3" id="sUpd">Güncellemeyi denetle</button></div></div>
     <div class="msec">Klavye kısayolları</div>
     <div class="keys"><div>Önceki / sonraki soru<kbd>← →</kbd></div><div>Şık seç<kbd>A B C D</kbd></div><div>Çözümü göster<kbd>S</kbd></div><div>Soruya git<kbd>G</kbd></div><div>Kalem / silgi<kbd>P / E</kbd></div><div>Geri al<kbd>Ctrl Z</kbd></div><div>Şık perdesi<kbd>H</kbd></div><div>Şık ele<kbd>X</kbd></div><div>Rastgele soru<kbd>R</kbd></div><div>Öğrenci seç<kbd>K</kbd></div><div>Tam ekran<kbd>F</kbd></div><div>Kapat / kalemi bırak<kbd>Esc</kbd></div></div>`,{wide:true});
+  $('#sUpd',m).onclick=()=>{closeModal();checkUpdate(true)};
   bindSwatches(m);
   bindSeg(m,'sZ',v=>setScale(+v));
   bindSeg(m,'sSnd',v=>{P.sound=v==='1';saveP()});
   bindSeg(m,'sCur',v=>{P.curtain=v==='1';saveP();syncChrome()});
   $('#sRes',m).onclick=()=>twoStep($('#sRes',m),()=>{RES={};STAR=new Set();saveRes();saveStar();closeModal();toast('İlerleme sıfırlandı','info');route()});
+}
+
+/* ---------- sürüm ve güncelleme ---------- */
+const vDate=b=>b&&b.length>=8?b.slice(6,8)+'.'+b.slice(4,6)+'.'+b.slice(0,4):'';
+$('#verTxt').textContent=`Sürüm ${APP.ver} · ${vDate(APP.build)}`;
+let UPD=null;   // {ver,build} yeni sürüm bulunduysa
+const online=()=>/^https?:$/.test(location.protocol);
+function checkUpdate(manual){
+  let ctl=null,to=null;try{ctl=new AbortController();to=setTimeout(()=>ctl.abort(),7000)}catch(e){}
+  return fetch(APP.base+'version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+    clearTimeout(to);const b=String(j[APP.path]||''),v=String(j['_lgs_label']||'');
+    if(b&&b>APP.build){UPD={ver:v,build:b};markUpdate();if(manual||store.get('updSeen','')!==b){store.set('updSeen',b);updateModal()}}
+    else if(manual)toast('Program güncel (Sürüm '+APP.ver+')','ok');
+  }).catch(()=>{clearTimeout(to);if(manual)toast('İnternet yok, güncelleme denetlenemedi','bad')});
+}
+function markUpdate(){const rb=$('.rb[data-r="settings"]');if(rb&&!$('.badge',rb)){const s=document.createElement('span');s.className='badge';s.textContent='!';rb.append(s)}
+  $('#verTxt').innerHTML=`Sürüm ${APP.ver} · <b>Yeni sürüm var${UPD.ver?' ('+UPD.ver+')':''}</b>`;$('#verTxt').onclick=updateModal;$('#verTxt').style.cursor='pointer'}
+function updateModal(){
+  if(!UPD)return;
+  const m=openModal('Yeni sürüm var',IC.dl,`<div class="kpis" style="grid-template-columns:1fr 1fr;margin:0"><div class="kpi"><b style="font-size:1.8rem">${APP.ver}</b><span>Sizdeki sürüm · ${vDate(APP.build)}</span></div><div class="kpi acc"><b style="font-size:1.8rem">${UPD.ver||'Yeni'}</b><span>Yeni sürüm · ${vDate(UPD.build)}</span></div></div>
+    <p class="note" style="font-size:.95rem">${online()?'Sayfayı yenileyince yeni sürüm açılır.':'Yeni dosya <b>İndirilenler</b> klasörüne iner. Eski dosyayı silip yerine onu kullanın.'}</p>
+    <div class="mfoot"><button class="b3" id="upNo">Sonra</button><button class="b3 pri" id="upYes">${online()?'Sayfayı yenile':'Güncellemeyi indir'}</button></div>`);
+  $('#upNo',m).onclick=closeModal;
+  $('#upYes',m).onclick=()=>{
+    if(online()){location.replace(location.pathname+'?v='+UPD.build+location.hash);return}
+    const b=$('#upYes',m);b.disabled=true;b.textContent='İndiriliyor…';
+    fetch(APP.base+APP.path+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.blob():Promise.reject()).then(bl=>{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bl],{type:'text/html'}));a.download=APP.file;document.body.append(a);a.click();a.remove();
+      closeModal();toast('İndirildi: İndirilenler klasörüne bakın','ok');
+    }).catch(()=>{b.disabled=false;b.textContent='Güncellemeyi indir';toast('İndirilemedi, internet bağlantısını denetleyin','bad')});
+  };
 }
 
 /* ---------- programı kapat ---------- */
@@ -1136,6 +1172,7 @@ function fitHome(){const v=view;v.style.zoom='';
   v.style.zoom=lo.toFixed(3)}
 window.addEventListener('resize',()=>requestAnimationFrame(fitHome));
 document.documentElement.dataset.palette=P.pal;if(P.scale!==1)$('#app').style.zoom=P.scale;ink.size();route();
+setTimeout(()=>checkUpdate(false),1500);
 </script>
 </body>
 </html>

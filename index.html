@@ -51,8 +51,8 @@ function drawKart(){var k=document.getElementById('kart'),b=document.getElementB
  b.textContent=d.s.length===1?d.ad:d.ad+' · '+s.ad;
  k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3><div class="vk">'+vtxt(s.f)+'</div></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
 var VER=null;function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4)+' '+t.slice(8,10)+':'+t.slice(10,12):'';}
-function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+(VER._label||'')+' · Güncelleme: '+vtar(VER[p]);}
-function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k!=='_label'&&j[k]>m)m=j[k];}var e=document.getElementById('vr');if(e)e.textContent='Güncel sürüm: '+(j._label||'')+' · Son güncelleme: '+vtar(m);drawKart();}).catch(function(){});}catch(e){}}
+function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · Güncelleme: '+vtar(VER[p]);}
+function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k.charAt(0)!=='_'&&j[k]>m)m=j[k];}var e=document.getElementById('vr');if(e)e.textContent='Güncel sürüm: '+(j._label||'')+' · Son güncelleme: '+vtar(m);drawKart();}).catch(function(){});}catch(e){}}
 function draw(){drawDers();drawSinif();drawKart();}
 draw();vyukle();
 f('get/'+NS+'/ac',function(v){show('sAc',v);});f('get/'+NS+'/indir',function(v){show('sIn',v);});
