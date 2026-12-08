@@ -600,7 +600,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.1',build:'202612080830',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'2.2',build:'202612080900',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1080,7 +1080,7 @@ function checkUpdate(manual){
   let ctl=null,to=null;try{ctl=new AbortController();to=setTimeout(()=>ctl.abort(),7000)}catch(e){}
   return fetch(APP.base+'version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
     clearTimeout(to);const b=String(j[APP.path]||''),v=String(j['_lgs_label']||'');
-    if(b&&b>APP.build){UPD={ver:v,build:b};markUpdate();if(manual||store.get('updSeen','')!==b){store.set('updSeen',b);updateModal()}}
+    if(b&&b>APP.build){UPD={ver:v,build:b};markUpdate();if(manual||!sessionStorage.getItem('updAsked')){try{sessionStorage.setItem('updAsked','1')}catch(e){}updateModal()}}
     else if(manual)toast('Program güncel (Sürüm '+APP.ver+')','ok');
   }).catch(()=>{clearTimeout(to);if(manual)toast('İnternet yok, güncelleme denetlenemedi','bad')});
 }
@@ -1089,8 +1089,8 @@ function markUpdate(){const rb=$('.rb[data-r="settings"]');if(rb&&!$('.badge',rb
 function updateModal(){
   if(!UPD)return;
   const m=openModal('Yeni sürüm var',IC.dl,`<div class="kpis" style="grid-template-columns:1fr 1fr;margin:0"><div class="kpi"><b style="font-size:1.8rem">${APP.ver}</b><span>Sizdeki sürüm · ${vDate(APP.build)}</span></div><div class="kpi acc"><b style="font-size:1.8rem">${UPD.ver||'Yeni'}</b><span>Yeni sürüm · ${vDate(UPD.build)}</span></div></div>
-    <p class="note" style="font-size:.95rem">${online()?'Sayfayı yenileyince yeni sürüm açılır.':'Yeni dosya <b>İndirilenler</b> klasörüne iner. Eski dosyayı silip yerine onu kullanın.'}</p>
-    <div class="mfoot"><button class="b3" id="upNo">Sonra</button><button class="b3 pri" id="upYes">${online()?'Sayfayı yenile':'Güncellemeyi indir'}</button></div>`);
+    <p class="note" style="font-size:.95rem">Yeni sürümü yüklemek isterseniz <b>Yükle</b> düğmesine basın. İstemezseniz <b>Şimdi değil</b> deyip bu sürümle devam edebilirsiniz; bu bilgi program her açıldığında yeniden sorulur.${online()?'':'<br>Yeni dosya <b>İndirilenler</b> klasörüne iner. Eski dosyayı silip yerine onu kullanın.'}</p>
+    <div class="mfoot"><button class="b3" id="upNo">Şimdi değil</button><button class="b3 pri" id="upYes">Yükle</button></div>`);
   $('#upNo',m).onclick=closeModal;
   $('#upYes',m).onclick=()=>{
     if(online()){location.replace(location.pathname+'?v='+UPD.build+location.hash);return}
@@ -1098,7 +1098,7 @@ function updateModal(){
     fetch(APP.base+APP.path+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.blob():Promise.reject()).then(bl=>{
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bl],{type:'text/html'}));a.download=APP.file;document.body.append(a);a.click();a.remove();
       closeModal();toast('İndirildi: İndirilenler klasörüne bakın','ok');
-    }).catch(()=>{b.disabled=false;b.textContent='Güncellemeyi indir';toast('İndirilemedi, internet bağlantısını denetleyin','bad')});
+    }).catch(()=>{b.disabled=false;b.textContent='Yükle';toast('İndirilemedi, internet bağlantısını denetleyin','bad')});
   };
 }
 
