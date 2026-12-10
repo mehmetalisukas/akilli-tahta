@@ -1,60 +1,89 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Akıllı Tahta Ders Materyalleri</title>
+<title>Akıllı Tahta Ders Materyalleri · Mehmet Ali Sukas</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f1ec;color:#222;padding:20px 14px 40px}
-h1{text-align:center;margin:6px 0 2px;font-size:1.7rem;color:#2a2a4a}
-.s{text-align:center;color:#7a6a4a;margin:0 0 14px}
-.sy{max-width:640px;margin:0 auto 18px;display:flex;gap:10px}
-.sy div{flex:1;background:#fff;border:2px solid #c9a24a;border-radius:12px;padding:8px;text-align:center;font-size:.9rem;color:#8a5a00}
-.sy b{display:block;font-size:1.5rem;color:#2a2a4a}
-.lb{text-align:center;color:#5f6b7a;font-weight:700;margin:18px 0 10px}
-.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
-.row button{font:inherit;font-weight:800;font-size:1.1rem;padding:14px 26px;border-radius:18px;border:4px solid var(--c);background:var(--l);color:var(--c);cursor:pointer;transition:.15s}
-.row button:hover{transform:translateY(-2px)}
-.row button.on{background:var(--c);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.22)}
-#bas{text-align:center;font-size:1.6rem;font-weight:800;margin:26px 0 16px;color:#2a4a3a}
-.big{max-width:900px;margin:0 auto;background:#fffaf2;border:4px solid var(--c);border-radius:22px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.big .tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:8px 18px;font-size:.95rem;margin-bottom:10px}
-.vr{text-align:center;margin:6px 0 0;font-weight:800;color:#2a2a6e;font-size:1.05rem}.big .vk{margin-top:8px;font-weight:700;color:#5a4a1a;font-size:1rem}.big h3{margin:0;font-size:1.5rem;color:#1d2b3a}
-.big .bt{display:flex;gap:14px;flex:1;min-width:300px;justify-content:flex-end}
-.bt a{flex:1;max-width:240px;text-align:center;text-decoration:none;font-weight:800;font-size:1.1rem;padding:14px 10px;border-radius:14px;border:4px solid var(--c)}
-.bt a small{display:block;font-weight:600;font-size:.78rem;margin-top:3px;opacity:.9}
+:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#c9a24a}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#1f2a44,#2d3d63);color:#fff;text-align:center;padding:34px 16px 30px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.5rem,3.2vw,2.2rem);letter-spacing:.01em}
+header p{margin:8px 0 0;color:#d9deea;font-size:1rem}
+header .vr{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.92rem;color:#ffe3a3}
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 16px 40px}
+.stats{display:flex;gap:14px;justify-content:center;margin:0 auto 26px;max-width:520px}
+.stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mut);font-size:.9rem;box-shadow:0 2px 6px rgba(20,30,50,.05)}
+.stats b{display:block;font-size:1.6rem;color:var(--ink);margin-top:2px}
+h2.t{text-align:center;font-size:1.25rem;margin:0 0 18px;color:var(--ink)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.grid .card{flex:0 1 190px;min-width:170px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px 20px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 10px rgba(20,30,50,.06);overflow:hidden;font:inherit;color:inherit;width:100%}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,50,.12);outline:none}
+.card .ic{width:68px;height:68px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--l)}
+.card h3{margin:0;font-size:1.08rem;min-height:2.6em;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.card p{margin:6px 0 14px;color:var(--mut);font-size:.92rem}
+.card .go{display:inline-block;font-weight:800;font-size:.95rem;color:#fff;background:var(--c);border-radius:999px;padding:8px 20px}
+.bar{display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 22px;min-height:46px}
+.back{position:absolute;left:0;top:50%;transform:translateY(-50%);font:inherit;font-weight:800;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink);box-shadow:0 2px 6px rgba(20,30,50,.06)}
+.back:hover{background:#faf8f4}
+.ch{display:flex;align-items:center;gap:12px}
+.ch .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--l)}
+.ch h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--c)}
+.gr{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.gr .g{flex:0 1 300px;min-width:260px}
+.g{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 10px rgba(20,30,50,.06);display:flex;flex-direction:column;gap:12px;text-align:center;border-top:6px solid var(--c)}
+.g .n{font-size:2rem;font-weight:900;color:var(--c);line-height:1}
+.g h4{margin:0;font-size:1.02rem;color:var(--ink)}
+.g .vk{font-size:.82rem;color:var(--mut);min-height:1.1em}
+.bt{display:flex;gap:10px}
+.bt a{flex:1;text-decoration:none;font-weight:800;font-size:1rem;padding:11px 8px;border-radius:12px;border:2px solid var(--c);transition:filter .15s}
+.bt a:hover{filter:brightness(1.08)}
+.bt a small{display:block;font-weight:600;font-size:.72rem;margin-top:2px;opacity:.9}
 .bt .a{background:var(--c);color:#fff}.bt .i{background:#fff;color:var(--c)}
-.n{max-width:900px;margin:22px auto 0;background:#fff;border:2px solid #c9a24a;border-radius:14px;padding:12px 16px;font-size:.95rem;color:#4a3a1a}
+.note{margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
+footer b{color:var(--ink)}
+@media (max-width:620px){.bar{flex-direction:column;gap:12px}.back{position:static;transform:none}}
 </style></head><body>
-<h1>Akıllı Tahta Ders Materyalleri</h1><p class="s">Mehmet Ali Sukas · Önce dersi, sonra sınıfı seçin</p><p class="vr" id="vr"></p>
-<div class="sy"><div>▶ Toplam açılma<b id="sAc">…</b></div><div>⬇ Toplam indirme<b id="sIn">…</b></div></div>
-<div class="lb">1. Ders seçin</div><div class="row" id="ders"></div>
-<div class="lb" id="l2" style="display:none">2. Sınıf seçin</div><div class="row" id="sinif"></div>
-<div id="bas"></div><div id="kart"></div>
-<div class="n"><b>Not:</b> “İndir”den sonra dosya <b>İndirilenler</b> klasörüne iner. Bilgisayarda çift tıklayarak tarayıcıda açın; internet olmadan da çalışır. Telefonda “Aç” düğmesi daha kolaydır.</div>
+<header>
+ <h1>Akıllı Tahta Ders Materyalleri</h1>
+ <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · LGS</p>
+ <span class="vr" id="vr">Sürüm bilgisi yükleniyor…</span>
+</header>
+<main>
+ <div class="stats"><div>▶ Toplam açılma<b id="sAc">…</b></div><div>⬇ Toplam indirme<b id="sIn">…</b></div></div>
+ <section id="home">
+  <h2 class="t">Ders seçin</h2>
+  <div class="grid" id="dersler"></div>
+ </section>
+ <section id="ders" hidden>
+  <div class="bar"><button class="back" id="geri" type="button">← Tüm Dersler</button><div class="ch" id="baslik"></div></div>
+  <div class="gr" id="siniflar"></div>
+ </section>
+ <div class="note"><b>Not:</b> “İndir”den sonra dosya <b>İndirilenler</b> klasörüne iner. Bilgisayarda çift tıklayarak tarayıcıda açın; internet olmadan da çalışır. Telefonda “Aç” düğmesi daha kolaydır.</div>
+</main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
-var TON={'#3d7a5c':['#6fae8c','#4f9a74','#3d7a5c','#2e6048','#1f4733'],'#a83a32':['#d9776f','#c0524a','#a83a32','#862a24'],'#2a2a6e':['#6a6ab8','#4a4a98','#2a2a6e','#1b1b4d'],'#6b4aa8':['#9a7fd0','#6b4aa8'],'#16767f':['#16767f']};
 var DATA=[
- {ad:'Din Kültürü (DKAB)',c:'#3d7a5c',l:'#eaf4ee',tur:'Üniteler',s:[4,5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Din Kültürü ve Ahlak Bilgisi',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
- {ad:'Peygamberimizin Hayatı',c:'#a83a32',l:'#fbeceb',tur:'Üniteler',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Peygamberimizin Hayatı',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
- {ad:'Kur’an-ı Kerim',c:'#2a2a6e',l:'#e9eaf5',tur:'Temalar',s:[5,6,7,8].map(function(g){return{ad:g+'. Sınıf',t:g+'. Sınıf Kur’an-ı Kerim',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
- {ad:'Temel Dini Bilgiler',c:'#6b4aa8',l:'#f1ecf8',tur:'Üniteler',s:[1,2].map(function(g){return{ad:'Temel Dini Bilgiler '+g,t:'Temel Dini Bilgiler '+g,f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
- {ad:'LGS Soruları',c:'#16767f',l:'#e2eff0',tur:'Sorular',s:[{ad:'8. Sınıf',t:'LGS Din Kültürü · Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
+ {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–8. sınıflar',ic:'🕌',c:'#2f7a57',l:'#e6f2ec',s:[4,5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
+ {id:'siyer',ad:'Peygamberimizin Hayatı',kisa:'5–8. sınıflar',ic:'🕋',c:'#a3392f',l:'#f8e9e7',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
+ {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#2b3a8c',l:'#e8eaf6',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Temalar',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
+ {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#6a48a6',l:'#efe9f7',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
+ {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#137580',l:'#e1f0f1',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
 ];
-var B='https://abacus.jasoncameron.dev/',NS='mehmetalisukas-akilli-tahta',cd=null,cs=null;
+var VER=null;
+function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
+function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · '+vtar(VER[p]);}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function home(){var h=document.getElementById('dersler');h.innerHTML='';DATA.forEach(function(d){var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
+function ders(d){var b=document.getElementById('baslik');b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.innerHTML='<div class="ic">'+d.ic+'</div><h2>'+d.ad+'</h2>';
+ var g=document.getElementById('siniflar');g.innerHTML='';d.s.forEach(function(s){var fn=s.f.split('/').pop();var k=el('div','g','<div class="n">'+s.n+'</div><h4>'+(typeof s.n==='number'?s.t:s.ad+' · '+s.t)+'</h4><div class="vk" data-f="'+s.f+'">'+vtxt(s.f)+'</div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>İnternetsiz çalışır</small></a></div>');k.style.setProperty('--c',d.c);g.appendChild(k);});}
+function route(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];document.getElementById('home').hidden=!!d;document.getElementById('ders').hidden=!d;if(d)ders(d);window.scrollTo(0,0);}
+document.getElementById('geri').onclick=function(){location.hash='';};
+window.addEventListener('hashchange',route);home();route();
+function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k.charAt(0)!=='_'&&k.indexOf('LGS/')!==0&&j[k]>m)m=j[k];}document.getElementById('vr').textContent='Güncel sürüm '+(j._label||'')+' · Son güncelleme '+vtar(m);[].forEach.call(document.querySelectorAll('.vk[data-f]'),function(e){e.textContent=vtxt(e.getAttribute('data-f'))});}).catch(function(){});}catch(e){}}
+vyukle();
+var B='https://abacus.jasoncameron.dev/',NS='mehmetalisukas-akilli-tahta';
 function f(u,cb){try{fetch(B+u,{keepalive:true}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb&&cb(j.value||0);}).catch(function(){cb&&cb(null);});}catch(e){cb&&cb(null);}}
 function show(id,v){var e=document.getElementById(id);if(e)e.textContent=v===null?'–':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-function btn(host,txt,c,l,on,fn){var b=document.createElement('button');b.textContent=txt;b.style.setProperty('--c',c);b.style.setProperty('--l',l);if(on)b.className='on';b.onclick=fn;host.appendChild(b);}
-function drawDers(){var h=document.getElementById('ders');h.innerHTML='';DATA.forEach(function(d,i){btn(h,d.ad,d.c,d.l,cd===i,function(){cd=i;cs=d.s.length===1?0:null;draw();});});}
-function tn(d,i){var t=TON[d.c];return t[Math.min(i,t.length-1)];}
-function lt(c){var n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return 'rgb('+[r,g,b].map(function(x){return Math.round(x+(255-x)*.88)}).join(',')+')';}
-function drawSinif(){var h=document.getElementById('sinif');h.innerHTML='';document.getElementById('l2').style.display=(cd===null||DATA[cd].s.length===1)?'none':'';if(cd===null)return;var d=DATA[cd];if(d.s.length===1)return;d.s.forEach(function(s,i){var c=tn(d,i);btn(h,s.ad,c,lt(c),cs===i,function(){cs=i;draw();});});}
-function drawKart(){var k=document.getElementById('kart'),b=document.getElementById('bas');k.innerHTML='';b.textContent='';if(cd===null||cs===null)return;var d=DATA[cd],s=d.s[cs],fn=s.f.split('/').pop();
- b.textContent=d.s.length===1?d.ad:d.ad+' · '+s.ad;
- k.innerHTML='<div class="big" style="--c:'+tn(d,cs)+'"><div><span class="tag">📚 Tüm '+d.tur+'</span><h3>'+s.t+'</h3><div class="vk">'+vtxt(s.f)+'</div></div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>Sonra internetsiz çalışır</small></a></div></div>';}
-var VER=null;function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4)+' '+t.slice(8,10)+':'+t.slice(10,12):'';}
-function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · Güncelleme: '+vtar(VER[p]);}
-function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k.charAt(0)!=='_'&&j[k]>m)m=j[k];}var e=document.getElementById('vr');if(e)e.textContent='Güncel sürüm: '+(j._label||'')+' · Son güncelleme: '+vtar(m);drawKart();}).catch(function(){});}catch(e){}}
-function draw(){drawDers();drawSinif();drawKart();}
-draw();vyukle();
 f('get/'+NS+'/ac',function(v){show('sAc',v);});f('get/'+NS+'/indir',function(v){show('sIn',v);});
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.bt a');if(!a)return;var t=a.getAttribute('data-t'),n=a.getAttribute('data-n').replace(/[^A-Za-z0-9_]/g,'_').slice(0,60);
  f('hit/'+NS+'/'+t);f('hit/'+NS+'/'+t+'_'+n);var e=document.getElementById(t==='ac'?'sAc':'sIn');if(e&&/^[\d.]+$/.test(e.textContent))e.textContent=String(parseInt(e.textContent.replace(/\./g,''),10)+1);});
