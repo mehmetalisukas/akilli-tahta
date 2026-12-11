@@ -249,7 +249,7 @@ window.addEventListener('message',function(e){if(e.data&&e.data.hubSkin)hubSkin(
 try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),st=AC.currentTime;o.frequency.setValueAtTime(1150,st);g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.035,st+.012);g.gain.exponentialRampToValueAtTime(.0001,st+.05);o.connect(g).connect(AC.destination);o.start(st);o.stop(st+.1)}catch(x){}},true)})();
 /* ---- otomatik güncelleme kontrolü (internet varsa) ---- */
 (function(){
-var V='202612111010',LB='5.0',FN='TDB_1_Tum_Uniteler.html',REPO='mehmetalisukas/akilli-tahta',PATH='TDB/TDB_1_Tum_Uniteler.html';
+var V='202612111100',LB='5.0',FN='TDB_1_Tum_Uniteler.html',REPO='mehmetalisukas/akilli-tahta',PATH='TDB/TDB_1_Tum_Uniteler.html';
 var NL='';function show(){
  if(document.getElementById('upd'))return;
  var d=document.createElement('div');d.id='upd';
