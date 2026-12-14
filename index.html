@@ -37,7 +37,7 @@ h2.t{text-align:center;font-size:1.25rem;margin:0 0 18px;color:var(--ink)}
 .bt a{flex:1;text-decoration:none;font-weight:800;font-size:1rem;padding:11px 8px;border-radius:12px;border:2px solid var(--c);transition:filter .15s}
 .bt a:hover{filter:brightness(1.08)}
 .bt a small{display:block;font-weight:600;font-size:.72rem;margin-top:2px;opacity:.9}
-.bt .a{background:var(--c);color:#fff}.bt .i{background:#fff;color:var(--c)}
+.bt .a{background:var(--c);color:#fff}.bt a .sy{display:block;font-weight:700;font-size:.74rem;margin-top:4px;padding-top:4px;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.35);min-height:1.1em}.bt .i{background:#fff;color:var(--c)}
 .note{margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
 footer b{color:var(--ink)}
@@ -83,9 +83,27 @@ window.addEventListener('hashchange',route);home();route();
 function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k.charAt(0)!=='_'&&k.indexOf('LGS/')!==0&&j[k]>m)m=j[k];}document.getElementById('vr').textContent='Güncel sürüm '+(j._label||'')+' · Son güncelleme '+vtar(m);[].forEach.call(document.querySelectorAll('.vk[data-f]'),function(e){e.textContent=vtxt(e.getAttribute('data-f'))});}).catch(function(){});}catch(e){}}
 vyukle();
 var B='https://abacus.jasoncameron.dev/',NS='mehmetalisukas-akilli-tahta';
-function f(u,cb){try{fetch(B+u,{keepalive:true}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb&&cb(j.value||0);}).catch(function(){cb&&cb(null);});}catch(e){cb&&cb(null);}}
-function show(id,v){var e=document.getElementById(id);if(e)e.textContent=v===null?'–':String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-f('get/'+NS+'/ac',function(v){show('sAc',v);});f('get/'+NS+'/indir',function(v){show('sIn',v);});
-document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.bt a');if(!a)return;var t=a.getAttribute('data-t'),n=a.getAttribute('data-n').replace(/[^A-Za-z0-9_]/g,'_').slice(0,60);
- f('hit/'+NS+'/'+t);f('hit/'+NS+'/'+t+'_'+n);var e=document.getElementById(t==='ac'?'sAc':'sIn');if(e&&/^[\d.]+$/.test(e.textContent))e.textContent=String(parseInt(e.textContent.replace(/\./g,''),10)+1);});
+/* Sayaç: her sınıf dosyasının "Aç" ve "İndir" düğmesi ayrı sayılır (ac_<dosya>, indir_<dosya>).
+   Üstteki toplamlar bu dosya sayılarının toplamıdır. Sayılar 5 dk tarayıcıda saklanır; istekler sırayla gider (servis sınırı 30 istek/10 sn). */
+function nk(fn){return fn.replace(/[^A-Za-z0-9_]/g,'_').slice(0,60);}
+var SY={},SQ=[],SB=false,SA={};
+function sOku(k){try{var j=JSON.parse(sessionStorage.getItem('at:'+k));if(j&&Date.now()-j.t<300000)return j.v;}catch(e){}return null;}
+function sYaz(k,v){SY[k]=v;try{sessionStorage.setItem('at:'+k,JSON.stringify({v:v,t:Date.now()}));}catch(e){}}
+function fmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function sPump(){if(SB||!SQ.length)return;SB=true;var k=SQ.shift();
+ try{fetch(B+'get/'+NS+'/'+k).then(function(r){return r.status==404?{value:0}:(r.ok?r.json():null);}).then(function(j){if(j){sYaz(k,j.value||0);sGoster();}}).catch(function(){}).then(function(){setTimeout(function(){SB=false;sPump();},380);});}catch(e){SB=false;}}
+function sIste(k,once){if(SA[k])return;SA[k]=1;var c=sOku(k);if(c!==null){SY[k]=c;return;}if(once)SQ.unshift(k);else SQ.push(k);}
+function tumDosyalar(){var L=[];DATA.forEach(function(d){d.s.forEach(function(s){L.push(nk(s.f.split('/').pop()));});});return L;}
+function sGoster(){
+ [].forEach.call(document.querySelectorAll('.bt a[data-n]'),function(a){var k=a.getAttribute('data-t')+'_'+nk(a.getAttribute('data-n')),sp=a.querySelector('.sy');if(!sp){sp=el('span','sy');a.appendChild(sp);}
+  if(k in SY){var v=SY[k],ac=a.getAttribute('data-t')==='ac';sp.textContent=v>0?fmt(v)+(ac?' açılma':' indirme'):(ac?'Henüz açılmadı':'Henüz indirilmedi');}});
+ var L=tumDosyalar(),ta=0,ti=0,tam=true;L.forEach(function(n){if(('ac_'+n) in SY)ta+=SY['ac_'+n];else tam=false;if(('indir_'+n) in SY)ti+=SY['indir_'+n];else tam=false;});
+ document.getElementById('sAc').textContent=tam?fmt(ta):'…';document.getElementById('sIn').textContent=tam?fmt(ti):'…';}
+function sYukle(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];
+ if(d)d.s.slice().reverse().forEach(function(s){var n=nk(s.f.split('/').pop());sIste('indir_'+n,1);sIste('ac_'+n,1);});
+ tumDosyalar().forEach(function(n){sIste('ac_'+n);sIste('indir_'+n);});sGoster();sPump();}
+window.addEventListener('hashchange',function(){setTimeout(sYukle,0);});sYukle();
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.bt a[data-n]');if(!a)return;var t=a.getAttribute('data-t'),k=t+'_'+nk(a.getAttribute('data-n'));
+ try{fetch(B+'hit/'+NS+'/'+k,{keepalive:true}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j){sYaz(k,j.value);sGoster();}}).catch(function(){});}catch(e){}
+ if(k in SY){SY[k]++;sGoster();}});
 </script></body></html>
