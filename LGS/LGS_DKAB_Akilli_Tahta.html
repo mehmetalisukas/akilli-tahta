@@ -661,6 +661,12 @@ body.focus .side{display:none}
 .tb-rs{color:var(--ok);font-weight:800}
 .tb-m{margin-left:6px}
 .tb-mrow{display:flex;align-items:center;gap:10px;min-height:46px;color:var(--ink);font-weight:600;font-size:1rem}.tb-mrow input{width:24px;height:24px}
+.tb-ib.b3{width:auto;min-width:150px;min-height:44px;padding:4px 14px;font-size:.9rem;margin:0 0 4px}.tb-ib.b3[aria-pressed="true"]{--b:var(--accent);--bi:var(--accent-ink)}
+.tb-im{display:grid;gap:8px}.tb-ig{background:var(--stage);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.tb-igh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.tb-igh b{font-size:1.05rem}
+.tb-igc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.tb-igc .tb-c.b3{width:100%;min-width:0;min-height:40px;padding:2px 2px;font-size:.74rem;letter-spacing:-.01em;margin:0 0 3px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-im,.tb-ig{min-width:0}.tb-igh .tb-c.b3{width:auto;min-height:38px;padding:2px 12px;font-size:.85rem;margin:0 0 3px}
+.tb-igc .tb-c[data-e]:not([aria-pressed="true"]){opacity:.55}
+.tb-igc .tb-c.b3.tb-l{font-size:.66rem}
 /* /TABAN-CSS */
 </style>
 </head>
@@ -753,7 +759,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.9',build:'202612180500',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'3.0',build:'202612180530',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1456,7 +1462,7 @@ function mebShare(){
 function LNKX(){return LNK.kart.map(k=>({t:k.t,s:k.s,l:k.l.filter(x=>x[1][0]!=='#')})).filter(k=>k.l.length)}
 /* /LINKLER-JS */
 /* TABAN-JS: Taban Puan Tablom (öğretmenin girdiği okullar; internetsiz, localStorage) 17 Ara 2026 */
-const TB={il:'all',yaka:'all',tur:[],metro:'all',sort:'desc',pg:0,puan:'',per:7};
+const TB={il:'all',ilce:[],yaka:'all',tur:[],metro:'all',sort:'desc',pg:0,puan:'',per:7};
 const TB_IL=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
 const TB_AN=['Adalar','Ataşehir','Beykoz','Çekmeköy','Kadıköy','Kartal','Maltepe','Pendik','Sancaktepe','Sultanbeyli','Şile','Tuzla','Ümraniye','Üsküdar'];
 const TB_AV=['Arnavutköy','Avcılar','Bağcılar','Bahçelievler','Bakırköy','Başakşehir','Bayrampaşa','Beşiktaş','Beylikdüzü','Beyoğlu','Büyükçekmece','Çatalca','Esenler','Esenyurt','Eyüpsultan','Fatih','Gaziosmanpaşa','Güngören','Kağıthane','Küçükçekmece','Sarıyer','Silivri','Sultangazi','Şişli','Zeytinburnu'];
@@ -1474,7 +1480,7 @@ function tbYaka(il,ilce){if(il!=='İstanbul')return '';return TB_AN.includes(ilc
 const tbE=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const tbN=(v,d)=>v===''||v==null||isNaN(v)?'':(+v).toLocaleString('tr-TR',{minimumFractionDigits:d||2,maximumFractionDigits:d||4});
 function tbList(){const a=tbAll().map((r,i)=>({...r,_i:i}));
-  return a.filter(r=>(TB.il==='all'||r.il===TB.il)&&(TB.yaka==='all'||r.yaka===TB.yaka)&&(!TB.tur.length||TB.tur.includes(r.tur))&&(TB.metro==='all'||r.metro)).sort((x,y)=>{const a=x.puan===''?-1:+x.puan,b=y.puan===''?-1:+y.puan;return TB.sort==='asc'?a-b:b-a})}
+  return a.filter(r=>(TB.il==='all'||r.il===TB.il)&&(TB.yaka==='all'||r.yaka===TB.yaka)&&(!TB.ilce.length||TB.ilce.includes(r.ilce))&&(!TB.tur.length||TB.tur.includes(r.tur))&&(TB.metro==='all'||r.metro)).sort((x,y)=>{const a=x.puan===''?-1:+x.puan,b=y.puan===''?-1:+y.puan;return TB.sort==='asc'?a-b:b-a})}
 function tabanView(){
   tbSeed();
   view.className='view listv tbv';crumbs([{t:'Önemli Linkler',go:'linkler'},{t:'Taban Puan Tablom'}]);
@@ -1490,6 +1496,7 @@ function tabanView(){
     <div class="mb-acts"><button class="b3 pri" id="tbAdd">＋ Okul ekle</button><button class="b3" id="tbPr" ${all.length?'':'disabled'}>${HZI.print}Yazdır</button><button class="b3" id="tbMore">${HZI.save}Yedekle</button></div></div>
    ${all.length?`<div class="tb-bar">
      <div class="tb-f"><span>İl</span><select id="tbIl"><option value="all">Tüm iller (${ils.length})</option>${ils.map(x=>`<option ${TB.il===x?'selected':''}>${tbE(x)}</option>`).join('')}</select></div>
+     ${TB.il!=='all'?`<div class="tb-f"><span>İlçe</span><button class="b3 tb-ib" id="tbIlce" aria-pressed="${TB.ilce.length>0}">${TB.ilce.length?(TB.ilce.length<=2?TB.ilce.join(', '):TB.ilce.length+' ilçe seçili'):'Tüm ilçeler'} ▾</button></div>`:''}
      ${hasI&&(TB.il==='all'||TB.il==='İstanbul')?`<div class="tb-f"><span>Yaka</span>${chip('yaka','all','Tümü')}${chip('yaka','Anadolu','Anadolu')}${chip('yaka','Avrupa','Avrupa')}</div>`:''}
      <div class="tb-f"><span>Ulaşım</span>${chip('metro','all','Hepsi')}${chip('metro','1','🚇 Metroya yakın')}</div>
      <div class="tb-f"><span>Sıralama</span>${chip('sort','desc','Yüksekten düşüğe ↓')}${chip('sort','asc','Düşükten yükseğe ↑')}</div>
@@ -1502,13 +1509,28 @@ function tabanView(){
   const re=()=>tabanView();
   $('#tbAdd').onclick=()=>tbForm(-1);if($('#tbAdd2'))$('#tbAdd2').onclick=()=>tbForm(-1);
   $('#tbPr').onclick=tbPrint;$('#tbMore').onclick=tbBackup;
-  if($('#tbIl'))$('#tbIl').onchange=e=>{TB.il=e.target.value;if(TB.il!=='İstanbul'&&TB.il!=='all')TB.yaka='all';TB.pg=0;re()};
+  if($('#tbIlce'))$('#tbIlce').onclick=tbIlceModal;
+  if($('#tbIl'))$('#tbIl').onchange=e=>{TB.il=e.target.value;TB.ilce=[];if(TB.il!=='İstanbul'&&TB.il!=='all')TB.yaka='all';TB.pg=0;re()};
   $$('.tb-c',view).forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;
     if(g==='tur'){if(v==='all')TB.tur=[];else TB.tur=TB.tur.includes(v)?TB.tur.filter(x=>x!==v):[...TB.tur,v]}else TB[g]=v;TB.pg=0;re()});
   if($('#tbPuan')){const i=$('#tbPuan');i.onchange=()=>{TB.puan=i.value.trim();re()};i.onkeydown=e=>{if(e.key==='Enter')i.blur()}}
   if($('#tbP'))$('#tbP').onclick=()=>{TB.pg--;re()};if($('#tbN'))$('#tbN').onclick=()=>{TB.pg++;re()};
   $$('.tb-t tbody tr[data-i]',view).forEach(t=>t.onclick=()=>tbForm(+t.dataset.i));
   requestAnimationFrame(fitHome);
+}
+function tbIlceModal(){
+  const il=TB.il,have=[...new Set(tbAll().filter(r=>r.il===il&&r.ilce).map(r=>r.ilce))];
+  const groups=il==='İstanbul'?[['Anadolu yakası',TB_AN],['Avrupa yakası',TB_AV]]:[['İlçeler',have.sort((a,b)=>a.localeCompare(b,'tr'))]];
+  let sel=new Set(TB.ilce);
+  const draw=()=>{m.innerHTML=`<div class="tb-im">${groups.map(([g,L])=>`<div class="tb-ig"><div class="tb-igh"><b>${g}</b>${L.length>1?`<button class="b3 tb-c" data-all="${g}">Hepsini seç</button>`:''}</div>
+     <div class="tb-igc">${L.length?L.map(x=>`<button class="b3 tb-c${x.length>12?' tb-l':''}" data-v="${x}" aria-pressed="${sel.has(x)}" ${have.includes(x)?'':'data-e="1"'}>${x}</button>`).join(''):'<span class="note">Bu ilde ilçesi girilmiş okul yok.</span>'}</div></div>`).join('')}
+     <p class="note">Birden çok ilçe seçebilirsiniz. Soluk ilçelerde henüz okul girilmedi.</p>
+     <div class="mfoot"><button class="b3" id="tiClr">Tüm ilçeler</button><button class="b3 pri" id="tiOk">Listele (${sel.size||'tümü'})</button></div></div>`;
+    $$('.tb-igc .tb-c',m).forEach(b=>b.onclick=()=>{const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);draw()});
+    $$('[data-all]',m).forEach(b=>b.onclick=()=>{const L=groups.find(g=>g[0]===b.dataset.all)[1];const on=L.every(x=>sel.has(x));L.forEach(x=>on?sel.delete(x):sel.add(x));draw()});
+    $('#tiClr',m).onclick=()=>{TB.ilce=[];TB.pg=0;closeModal();tabanView()};
+    $('#tiOk',m).onclick=()=>{TB.ilce=[...sel];TB.pg=0;closeModal();tabanView()};};
+  const m=openModal(il+' · İlçe seç',TBI,'',{wide:true});draw();
 }
 function tbForm(i){
   const a=tbAll(),r=i>=0?a[i]:{il:TB.il!=='all'?TB.il:'',ilce:'',okul:'',tur:'Anadolu Lisesi',yil:String(new Date().getFullYear()>2026?2026:new Date().getFullYear()),puan:'',yuz:''};
@@ -1538,7 +1560,7 @@ function tbForm(i){
 }
 function tbDoc(){
   const l=tbList(),p=parseFloat(String(TB.puan).replace(',','.'));
-  const f=[TB.il!=='all'?TB.il:'Tüm iller',TB.yaka!=='all'?TB.yaka+' yakası':'',TB.tur.length?TB.tur.map(x=>TB_TK[x]).join(' + '):'',TB.metro!=='all'?'Metroya yakın':'',TB.sort==='asc'?'Düşükten yükseğe':'Yüksekten düşüğe'].filter(Boolean).join(' · ');
+  const f=[TB.il!=='all'?TB.il:'Tüm iller',TB.ilce.length?TB.ilce.join(', '):'',TB.yaka!=='all'?TB.yaka+' yakası':'',TB.tur.length?TB.tur.map(x=>TB_TK[x]).join(' + '):'',TB.metro!=='all'?'Metroya yakın':'',TB.sort==='asc'?'Düşükten yükseğe':'Yüksekten düşüğe'].filter(Boolean).join(' · ');
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>LGS_Taban_Puanlari</title><style>@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans",sans-serif;font-size:10pt;color:#111;margin:0}
 h1{font-size:14pt;text-align:center;margin:0 0 2px}.s{text-align:center;color:#444;margin:0 0 8px;font-size:9pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;text-align:left}th{background:#eee}td.n,th.n{text-align:right}tr.ok td{background:#e3f3e6}
 .ft{margin-top:10px;font-size:8.5pt;color:#444;border-top:1px solid #999;padding-top:4px;text-align:center}.by{text-align:center;font-size:10pt;margin:3px 0 0}</style></head><body>
