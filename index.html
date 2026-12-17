@@ -68,11 +68,11 @@ var DATA=[
  {id:'siyer',ad:'Peygamberimizin Hayatı',kisa:'5–8. sınıflar',ic:'🕋',c:'#a3392f',l:'#f8e9e7',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#2b3a8c',l:'#e8eaf6',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Temalar',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#6a48a6',l:'#efe9f7',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
- {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#137580',l:'#e1f0f1',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]}
+ {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#137580',l:'#e1f0f1',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'},{n:'TEST',ad:'Test ve Sınav Merkezi',t:'Test hazırla, optik oku',f:'LGS/LGS_Test_Merkezi.html'}]}
 ];
 var VER=null;
 function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
-function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · '+vtar(VER[p]);}
+function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p==='LGS/LGS_Test_Merkezi.html'?VER._lgs_tm_label:p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · '+vtar(VER[p]);}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 function home(){var h=document.getElementById('dersler');h.innerHTML='';DATA.forEach(function(d){var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
 function ders(d){var b=document.getElementById('baslik');b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.innerHTML='<div class="ic">'+d.ic+'</div><h2>'+d.ad+'</h2>';
