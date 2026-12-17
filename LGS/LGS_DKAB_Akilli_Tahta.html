@@ -626,6 +626,9 @@ body.focus .side{display:none}
 .hz-pb .b3,.hz-pr .mfoot .b3{flex-direction:row;gap:8px;min-height:54px;height:54px;font-size:1rem;margin:0 0 4px}
 .hz-pb .b3 svg,.hz-pr .mfoot .b3 svg{width:22px!important;height:22px!important;flex:none}
 @media (max-width:800px){.hz-pc,.hz-pf{grid-template-columns:1fr}}
+.hz-st{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hz-st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--stage);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:1rem;line-height:1.4}
+.hz-st li>b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:1.2rem}
 /* /HAVUZ-CSS */
 </style>
 </head>
@@ -718,7 +721,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.7',build:'202612180400',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'2.8',build:'202612180430',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1340,7 +1343,8 @@ function hzRes(){
 /* Yazdırılabilir test + ayrı cevap anahtarı (17 Ara 2026, öğretmen isteği) */
 const HZI={print:sv('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
   save:sv('<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>'),
-  word:sv('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12l1.5 6 1.5-4 1.5 4 1.5-6"/>')};
+  word:sv('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12l1.5 6 1.5-4 1.5 4 1.5-6"/>'),
+  share:sv('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>')};
 function hzLS(k,v){try{if(v===undefined)return localStorage.getItem('hz_'+k)||'';localStorage.setItem('hz_'+k,v)}catch(e){return ''}}
 function hzNewSet(){HZ.pr={l:hzShuf(hzPool()).slice(0,HZ.sel.n),kod:String(1000+Math.floor(Math.random()*9000))}}
 function hzPrModal(fresh){
@@ -1356,14 +1360,16 @@ function hzPrModal(fresh){
     <div class="hz-pk"><h4>Cevap anahtarı</h4><p>Ayrı sayfa; aynı test koduyla. <label class="hz-ck"><input type="checkbox" id="hzCz" ${hzLS('cozum')==='0'?'':'checked'}> Çözümleri de ekle</label></p>
      <div class="hz-pb"><button class="b3 pri" data-a="key-p">${HZI.print}Yazdır</button><button class="b3" data-a="key-h">${HZI.save}Kaydet</button><button class="b3" data-a="key-w">${HZI.word}Word</button></div></div>
    </div>
-   <div class="mfoot one"><button class="b3" id="hzRe">${IC.shuffle}Başka sorular seç (yeni test kodu)</button></div></div>`,{wide:true});
+   <div class="mfoot"><button class="b3" id="hzSh">${HZI.share}PDF olarak paylaş</button><button class="b3" id="hzRe">${IC.shuffle}Başka sorular seç</button></div></div>`,{wide:true});
   const keep=()=>{hzLS('okul',$('#hzOk',m).value.trim());hzLS('baslik',$('#hzBs',m).value.trim());hzLS('cozum',$('#hzCz',m).checked?'1':'0')};
   $$('.hz-pb .b3',m).forEach(b=>b.onclick=()=>{keep();const[w,h]=b.dataset.a.split('-');const o={okul:hzLS('okul'),baslik:hzLS('baslik')||'LGS Din Kültürü ve Ahlak Bilgisi Testi',cozum:hzLS('cozum')!=='0'};
     if(h==='p')hzPrint(w,o);else hzDown(w,o,h==='w')});
   $('#hzRe',m).onclick=()=>{keep();hzPrModal(true);toast('Yeni sorular seçildi','ok')};
+  $('#hzSh',m).onclick=()=>{keep();hzShare()};
 }
 function hzE(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function hzDate(){const d=new Date();return d.toLocaleDateString('tr-TR')}
+const HZBY='<p class="by">Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p>';
 const HZCSS=`@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans","Liberation Sans",sans-serif;color:#111;font-size:10.5pt;margin:0}
 .hd{border:1.5px solid #222;border-radius:6px;padding:6px 10px;margin-bottom:8px}.hd h1{font-size:13pt;margin:0;text-align:center}.hd .ok{text-align:center;font-size:10pt;margin:0 0 2px}
 .inf{width:100%;border-collapse:collapse;margin-top:5px;font-size:9.5pt}.inf td{border:1px solid #888;padding:5px 6px}.inf td b{white-space:nowrap}
@@ -1374,7 +1380,7 @@ const HZCSS=`@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans","Lib
 .ck{break-inside:avoid;page-break-inside:avoid;border:1.5px solid #222;border-radius:6px;padding:6px 8px;margin-top:10px}.ck h3{margin:0 0 4px;font-size:10pt}
 .ck table{border-collapse:collapse}.ck td{padding:2px 4px;font-size:9pt;text-align:center}.ck .c{display:inline-block;width:14px;height:14px;border:1px solid #333;border-radius:50%;line-height:14px;font-size:7pt}
 .key{width:100%;border-collapse:collapse;margin-top:6px}.key th,.key td{border:1px solid #888;padding:5px 7px;text-align:left;vertical-align:top;font-size:10pt}.key th{background:#eee}.key td.a{text-align:center;font-weight:bold;font-size:12pt}
-.ft{margin-top:10px;font-size:8.5pt;color:#444;border-top:1px solid #999;padding-top:4px}`;
+.ft{margin-top:10px;font-size:8.5pt;color:#444;border-top:1px solid #999;padding-top:4px;text-align:center}.by{text-align:center;font-size:10pt;margin:3px 0 0}`;
 function hzHead(o,pr,key){return `<div class="hd">${o.okul?`<p class="ok">${hzE(o.okul)}</p>`:''}<h1>${hzE(o.baslik)}${key?' · CEVAP ANAHTARI':''}</h1>
  ${key?`<p class="yn">Test kodu: ${pr.kod} · ${pr.l.length} soru · ${hzDate()}</p>`:`<table class="inf"><tr><td><b>Adı Soyadı:</b></td><td style="width:38%"></td><td><b>Sınıf / No:</b></td><td style="width:16%"></td><td><b>Tarih:</b></td><td style="width:14%"></td></tr></table>
  <p class="yn">${pr.l.length} soru · Her sorunun yalnız bir doğru cevabı vardır · 3 yanlış 1 doğruyu götürür · Test kodu: ${pr.kod}</p>`}</div>`}
@@ -1383,13 +1389,13 @@ function hzTestDoc(o,word){
   const qs=pr.l.map((q,i)=>{const m=hzE(q.m).split('\n');return `<div class="q"><p><span class="n">${i+1}.</span> ${m[0]}</p>${m.slice(1).map(x=>`<p>${x}</p>`).join('')}<p class="kk">${hzE(q.kk)}</p><ol>${q.o.map((x,j)=>`<li><b>${L[j]})</b> ${hzE(x)}</li>`).join('')}</ol></div>`}).join('');
   const per=Math.ceil(pr.l.length/2),row=(a,b)=>{let r='';for(let i=a;i<b;i++)r+=`<tr><td><b>${i+1}</b></td>${[...L].map(x=>`<td><span class="c">${x}</span></td>`).join('')}</tr>`;return r};
   const ck=`<div class="ck"><h3>Cevaplarım</h3><table style="width:100%"><tr><td style="vertical-align:top"><table>${row(0,per)}</table></td><td style="vertical-align:top"><table>${row(per,pr.l.length)}</table></td></tr></table></div>`;
-  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${hzE(o.baslik)}</title><style>${HZCSS}${word?'.cols{column-count:1}':''}</style></head><body>${hzHead(o,pr,false)}<div class="cols">${qs}</div>${ck}<p class="ft">Sorular LGS tarzında özgün olarak hazırlanmıştır.</p></body></html>`;
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>LGS_Test_${pr.kod}</title><style>${HZCSS}${word?'.cols{column-count:1}':''}</style></head><body>${hzHead(o,pr,false)}<div class="cols">${qs}</div>${ck}<p class="ft">Sorular LGS tarzında özgün olarak hazırlanmıştır.</p>${HZBY}</body></html>`;
 }
 function hzKeyDoc(o,word){
   const pr=HZ.pr,zn=HZN;
   const short=`<p><b>Cevaplar:</b> ${pr.l.map((q,i)=>`${i+1}-${q.a}`).join(' &nbsp; ')}</p>`;
   const tb=`<table class="key"><tr><th style="width:7%">No</th><th style="width:9%">Cevap</th><th style="width:12%">Kazanım</th><th style="width:10%">Zorluk</th>${o.cozum?'<th>Çözüm</th>':''}</tr>${pr.l.map((q,i)=>`<tr><td>${i+1}</td><td class="a">${q.a}</td><td>${q.k}</td><td>${zn[q.z]}</td>${o.cozum?`<td>${hzE(q.c)}</td>`:''}</tr>`).join('')}</table>`;
-  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Cevap Anahtarı ${pr.kod}</title><style>${HZCSS}</style></head><body>${hzHead(o,pr,true)}${short}${tb}<p class="ft">Bu anahtar yalnız test kodu ${pr.kod} olan kâğıt içindir.</p></body></html>`;
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Cevap_Anahtari_${pr.kod}</title><style>${HZCSS}</style></head><body>${hzHead(o,pr,true)}${short}${tb}<p class="ft">Bu anahtar yalnız test kodu ${pr.kod} olan kâğıt içindir.</p>${HZBY}</body></html>`;
 }
 function hzPrint(w,o){
   const html=w==='key'?hzKeyDoc(o,false):hzTestDoc(o,false);
@@ -1403,6 +1409,17 @@ function hzDown(w,o,word){
   const bl=new Blob(['\ufeff'+html],{type:word?'application/msword':'text/html'});
   const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=(w==='key'?'Cevap_Anahtari_':'LGS_Test_')+HZ.pr.kod+'.'+(word?'doc':'html');document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast((word?'Word dosyası':'Dosya')+' İndirilenler klasörüne kaydedildi','ok');
+}
+function hzShare(){
+  const o={okul:hzLS('okul'),baslik:hzLS('baslik')||'LGS Din Kültürü ve Ahlak Bilgisi Testi',cozum:hzLS('cozum')!=='0'},kod=HZ.pr.kod;
+  const m=openModal('PDF olarak paylaş',HZI.share,`<div class="hz-pr hz-sh">
+   <ol class="hz-st"><li><b>1</b><span>Aşağıdan <b>Testi PDF yap</b> ya da <b>Cevap anahtarını PDF yap</b> düğmesine basın.</span></li>
+    <li><b>2</b><span>Açılan pencerede <b>Hedef</b> kısmından <b>PDF olarak kaydet</b> seçeneğini seçip <b>Kaydet</b>'e basın. Dosya adı hazır gelir: <b>LGS_Test_${kod}.pdf</b></span></li>
+    <li><b>3</b><span>Kaydedilen PDF'i sosyal medyada, e-postada ya da mesajlaşma uygulamasında paylaşın.</span></li></ol>
+   <div class="mfoot"><button class="b3 pri" id="hzSt">${HZI.print}Testi PDF yap</button><button class="b3" id="hzSk">${HZI.print}Cevap anahtarını PDF yap</button></div>
+   <p class="note">PDF yapmak için internet gerekmez. Kâğıtların altında ortada Hazırlayan satırı yer alır.</p></div>`,{wide:true});
+  $('#hzSt',m).onclick=()=>hzPrint('test',o);
+  $('#hzSk',m).onclick=()=>hzPrint('key',o);
 }
 /* /HAVUZ-JS */
 /* ---------- boş tahta ---------- */
