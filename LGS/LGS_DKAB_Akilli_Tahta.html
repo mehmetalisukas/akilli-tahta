@@ -512,6 +512,56 @@ body.focus .side{display:none}
 .bye p{color:var(--muted);font-size:1.15rem;line-height:1.6;margin:0 0 22px}
 .bye .b3{min-height:60px;padding:0 28px;font-size:1.05rem}
 .cver{display:inline-block;vertical-align:middle;margin-left:.45em;padding:.12em .6em;border-radius:999px;background:#16767f;color:#fff;font-size:.72em;font-weight:700;letter-spacing:.02em;line-height:1.35}</style>
+<style id="havuz">
+/* HAVUZ-CSS */
+.hzv .wrap{max-width:1400px}
+.hz-panel{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--accent) 35%,var(--line)),0 14px 24px rgba(0,0,0,.1)}
+.hz-row{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
+.hz-l{font-weight:800;color:var(--muted);font-size:.95rem}
+.hz-cs{display:flex;flex-wrap:wrap;gap:10px}
+.hz-c.b3{width:auto;min-height:48px;padding:6px 16px;flex-direction:row;gap:8px;font-size:.92rem;white-space:normal;text-align:left;margin:0 0 4px}
+.hz-c i{font-style:normal;background:rgba(0,0,0,.12);border-radius:999px;padding:1px 8px;font-size:.78rem}
+.hz-go{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;font-size:1.05rem}
+.hz-go .b3{width:auto;min-width:220px;min-height:62px;flex-direction:row;gap:10px;font-size:1.15rem}
+.hz-go .b3 svg{width:24px;height:24px}
+.hz-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hz-meta .mb-chip{--c:var(--accent)}
+.hz-meta .hz-kolay{--c:#1f8a4c}.hz-meta .hz-orta{--c:#b8742a}.hz-meta .hz-zor{--c:#c2402f}
+.hz-x.b3{margin-left:auto;width:auto;min-height:40px;padding:4px 14px;font-size:.85rem}
+.hz-card{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--stage);border:1px solid var(--line);border-radius:22px;padding:20px 24px;box-shadow:0 6px 0 var(--line),0 14px 24px rgba(0,0,0,.08)}
+.hz-no{width:52px;height:52px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.hz-txt p{margin:0 0 8px;font-size:1.22rem;line-height:1.5;font-weight:500}
+.hz-txt .hz-kok{font-weight:700;margin-top:10px}
+.hz-opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.hz-o.b3{width:auto;min-height:56px;flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 16px;text-align:left;white-space:normal;font-size:1.08rem;font-weight:500;margin:0 0 4px}
+.hz-o b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-weight:800}
+.hz-o.ok{--b:var(--ok);--bi:#fff}.hz-o.bad{--b:var(--bad);--bi:#fff}
+.hz-o.ok,.hz-o.bad,.hz-o:disabled{opacity:1}
+.hz-o:disabled:not(.ok):not(.bad){opacity:.55}
+.hz-sol{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:1.02rem;line-height:1.45;border-left:6px solid var(--accent)}
+.hz-sol b{color:var(--accent)}
+.hz-tiles .tile.hz-tok{--tc:var(--ok)}.hz-tiles .tile.hz-tbad{--tc:var(--bad)}
+@media (max-width:700px){.hz-row{grid-template-columns:1fr}.hz-go{flex-direction:column}}
+.hz-gob{display:flex;gap:12px}
+.hz-go .hz-gob .b3:not(.pri){min-width:200px}
+.hz-pr{display:grid;gap:14px}
+.hz-pi{margin:0;font-size:1rem;text-align:center}
+.hz-pf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hz-pf label{display:grid;gap:4px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.hz-pf input{font:inherit;font-weight:500;color:var(--ink);font-size:1rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--stage)}
+.hz-pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hz-pk{background:var(--stage);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--line)}
+.hz-pk h4{margin:0 0 4px;font-size:1.1rem}.hz-pk p{margin:0 0 10px;font-size:.9rem;color:var(--muted);min-height:2.6em}
+.hz-ck{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;margin-left:4px}.hz-ck input{width:20px;height:20px}
+.hz-pb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.hz-pb .b3,.hz-pr .mfoot .b3{flex-direction:row;gap:8px;min-height:54px;height:54px;font-size:1rem;margin:0 0 4px}
+.hz-pb .b3 svg,.hz-pr .mfoot .b3 svg{width:22px!important;height:22px!important;flex:none}
+@media (max-width:800px){.hz-pc,.hz-pf{grid-template-columns:1fr}}
+.hz-st{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hz-st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--stage);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:1rem;line-height:1.4}
+.hz-st li>b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:1.2rem}
+/* /HAVUZ-CSS */
+</style>
 <style id="linkler">
 /* LINKLER-CSS: MEB Örnek Soruları sayfası (17 Ara 2026) */
 .lnkv .wrap{max-width:1500px}
@@ -581,55 +631,37 @@ body.focus .side{display:none}
 .hs-note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
 /* /LINKLER-CSS */
 </style>
-<style id="havuz">
-/* HAVUZ-CSS */
-.hzv .wrap{max-width:1400px}
-.hz-panel{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--accent) 35%,var(--line)),0 14px 24px rgba(0,0,0,.1)}
-.hz-row{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
-.hz-l{font-weight:800;color:var(--muted);font-size:.95rem}
-.hz-cs{display:flex;flex-wrap:wrap;gap:10px}
-.hz-c.b3{width:auto;min-height:48px;padding:6px 16px;flex-direction:row;gap:8px;font-size:.92rem;white-space:normal;text-align:left;margin:0 0 4px}
-.hz-c i{font-style:normal;background:rgba(0,0,0,.12);border-radius:999px;padding:1px 8px;font-size:.78rem}
-.hz-go{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;font-size:1.05rem}
-.hz-go .b3{width:auto;min-width:220px;min-height:62px;flex-direction:row;gap:10px;font-size:1.15rem}
-.hz-go .b3 svg{width:24px;height:24px}
-.hz-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.hz-meta .mb-chip{--c:var(--accent)}
-.hz-meta .hz-kolay{--c:#1f8a4c}.hz-meta .hz-orta{--c:#b8742a}.hz-meta .hz-zor{--c:#c2402f}
-.hz-x.b3{margin-left:auto;width:auto;min-height:40px;padding:4px 14px;font-size:.85rem}
-.hz-card{display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--stage);border:1px solid var(--line);border-radius:22px;padding:20px 24px;box-shadow:0 6px 0 var(--line),0 14px 24px rgba(0,0,0,.08)}
-.hz-no{width:52px;height:52px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}
-.hz-txt p{margin:0 0 8px;font-size:1.22rem;line-height:1.5;font-weight:500}
-.hz-txt .hz-kok{font-weight:700;margin-top:10px}
-.hz-opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
-.hz-o.b3{width:auto;min-height:56px;flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 16px;text-align:left;white-space:normal;font-size:1.08rem;font-weight:500;margin:0 0 4px}
-.hz-o b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-weight:800}
-.hz-o.ok{--b:var(--ok);--bi:#fff}.hz-o.bad{--b:var(--bad);--bi:#fff}
-.hz-o.ok,.hz-o.bad,.hz-o:disabled{opacity:1}
-.hz-o:disabled:not(.ok):not(.bad){opacity:.55}
-.hz-sol{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:1.02rem;line-height:1.45;border-left:6px solid var(--accent)}
-.hz-sol b{color:var(--accent)}
-.hz-tiles .tile.hz-tok{--tc:var(--ok)}.hz-tiles .tile.hz-tbad{--tc:var(--bad)}
-@media (max-width:700px){.hz-row{grid-template-columns:1fr}.hz-go{flex-direction:column}}
-.hz-gob{display:flex;gap:12px}
-.hz-go .hz-gob .b3:not(.pri){min-width:200px}
-.hz-pr{display:grid;gap:14px}
-.hz-pi{margin:0;font-size:1rem;text-align:center}
-.hz-pf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hz-pf label{display:grid;gap:4px;font-weight:700;font-size:.9rem;color:var(--muted)}
-.hz-pf input{font:inherit;font-weight:500;color:var(--ink);font-size:1rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--stage)}
-.hz-pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hz-pk{background:var(--stage);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--line)}
-.hz-pk h4{margin:0 0 4px;font-size:1.1rem}.hz-pk p{margin:0 0 10px;font-size:.9rem;color:var(--muted);min-height:2.6em}
-.hz-ck{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;margin-left:4px}.hz-ck input{width:20px;height:20px}
-.hz-pb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
-.hz-pb .b3,.hz-pr .mfoot .b3{flex-direction:row;gap:8px;min-height:54px;height:54px;font-size:1rem;margin:0 0 4px}
-.hz-pb .b3 svg,.hz-pr .mfoot .b3 svg{width:22px!important;height:22px!important;flex:none}
-@media (max-width:800px){.hz-pc,.hz-pf{grid-template-columns:1fr}}
-.hz-st{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.hz-st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--stage);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:1rem;line-height:1.4}
-.hz-st li>b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:1.2rem}
-/* /HAVUZ-CSS */
+<style id="taban">
+/* TABAN-CSS */
+.tbv .wrap{max-width:1400px}
+.tb-bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:12px;box-shadow:0 5px 0 var(--line)}
+.tb-f{display:flex;align-items:center;gap:8px}.tb-f>span{font-weight:800;color:var(--muted);font-size:.9rem}
+.tb-f select,.tb-f input,.tb-form input,.tb-form select{font:inherit;font-size:1rem;font-weight:500;color:var(--ink);padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--stage);min-height:46px}
+.tb-p input{width:130px}
+.tb-c.b3{width:auto;min-height:44px;padding:4px 14px;font-size:.9rem;margin:0 0 4px}
+.tb-t{width:100%;border-collapse:separate;border-spacing:0;background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 0 var(--line),0 12px 22px rgba(0,0,0,.08)}
+.tb-t th{background:var(--soft);text-align:left;padding:10px 12px;font-size:.88rem;color:var(--muted)}
+.tb-t td{padding:9px 12px;border-top:1px solid var(--line);font-size:1rem;vertical-align:middle}
+.tb-t .n{text-align:right;white-space:nowrap}
+.tb-t tbody tr[data-i]{cursor:pointer}.tb-t tbody tr[data-i]:active{background:var(--soft)}
+.tb-t td small{display:block;color:var(--muted);font-size:.8rem}
+.tb-t tr.tb-ok td{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.tb-gir{color:var(--ok);font-weight:800;white-space:nowrap}
+.tb-y{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:800;color:#fff;background:#2d6fa8}.tb-y.av{background:#b8742a}
+.tb-none{text-align:center;color:var(--muted);padding:24px!important}
+.tb-pg{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;color:var(--muted);font-weight:600}
+.tb-pg .b3{width:56px;min-height:48px;margin:0 0 4px}
+.tb-empty{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 7px 0 var(--line)}
+.tb-ei svg{width:64px;height:64px;color:var(--accent)}.tb-empty h3{margin:6px 0}.tb-empty p{max-width:760px;margin:0 auto 16px;font-size:1.05rem;line-height:1.5}
+.tb-ea{display:flex;gap:12px;justify-content:center}.tb-ea .b3{width:auto;min-width:220px;min-height:56px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.tb-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tb-form .w2{grid-column:1/-1}
+.tb-form label{display:grid;gap:4px;font-weight:700;font-size:.9rem;color:var(--muted)}.tb-form em{font-style:normal;color:var(--accent)}
+.tb-form #tfIlceW>*{width:100%}
+.tb-tur{flex-basis:100%;flex-wrap:wrap}.tb-tur small{color:var(--muted);font-size:.8rem}
+.tb-rs{color:var(--ok);font-weight:800}
+.tb-m{margin-left:6px}
+.tb-mrow{display:flex;align-items:center;gap:10px;min-height:46px;color:var(--ink);font-weight:600;font-size:1rem}.tb-mrow input{width:24px;height:24px}
+/* /TABAN-CSS */
 </style>
 </head>
 <body>
@@ -721,7 +753,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.8',build:'202612180430',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'2.9',build:'202612180500',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -846,6 +878,7 @@ function route(){
   else if(h==='board')boardView();
   else if(h==='havuz')havuzView();
   else if(h==='linkler')lnkView();
+  else if(h==='taban')tabanView();
   else if(h==='result'&&exam&&exam.done)resultView();
   else homeView();
   ink.setKey(h);view.scrollTop=0;syncChrome();
@@ -860,7 +893,7 @@ function crumbs(parts){
 function setNav(html){$('#qnav').innerHTML=html}
 function syncChrome(){
   const h=location.hash.slice(1)||'home';
-  let on='home';if(h==='review')on='review';else if(h==='board')on='board';else if(h==='havuz')on='havuz';else if(h==='linkler')on='linkler';else if(h==='result')on='exam';
+  let on='home';if(h==='review')on='review';else if(h==='board')on='board';else if(h==='havuz')on='havuz';else if(h==='linkler')on='linkler';else if(h==='taban')on='linkler';else if(h==='result')on='exam';
   else if(h.startsWith('q')&&ctx)on={exam:'exam',examrev:'exam',mix:'random',rev:'review'}[ctx.type]||'home';
   $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.r===on));
   const nb=Object.values(RES).filter(v=>v==='bad').length;const rb=$('.rb[data-r="review"]');let bd=$('.badge',rb);
@@ -1148,140 +1181,6 @@ function reviewView(){
 }
 function twoStep(b,fn){if(b.dataset.arm){fn();return}b.dataset.arm=1;const t=b.textContent;b.textContent='Emin misiniz? Tekrar dokunun';b.classList.add('badb');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=t;b.classList.remove('badb')}},3000)}
 
-/* LINKLER-JS: Önemli Linkler sayfası + internetsiz LGS puan hesaplayıcı (17 Ara 2026) */
-const LNK={
- kontrol:'17 Aralık 2026', sinav:'2027-06-13',
- kart:[
-  {t:'Taban Puanları ve Okullar',s:'MEB · Rota Maarif',c:'#16767f',i:'school',ch:['Taban puan','Yüzdelik dilim','Okul karşılaştırma'],
-   d:'Okulların taban yerleşme puanı, yüzdelik dilimi ve kontenjanı. Okul karşılaştırıp taslak tercih listesi yapılır.',
-   l:[['Rota Maarif\'i aç','https://rotamaarif.meb.gov.tr/'],['MEB duyurusu','https://www.meb.gov.tr/lgs-tercih-surecinde-rehber-olacak-rota-maarif-erisime-acildi/haber/41334/tr']]},
-  {t:'LGS Puan Hesapla',s:'İnternetsiz çalışır',c:'#2d6fa8',i:'calc',ch:['Net hesaplama','Tahmini puan'],
-   d:'Her dersin doğru ve yanlış sayısını girin; net ve yaklaşık LGS puanı hemen çıksın. 3 yanlış 1 doğruyu götürür.',
-   l:[['Hesaplayıcıyı aç','#hesap'],['Nasıl hesaplanır?','#hesapbilgi']]},
-  {t:'LGS 2027 Sınav Tarihi',s:'13 Haziran 2027 Pazar',c:'#c2402f',i:'clock',ch:['Sözel + Sayısal oturum'],cd:1,
-   d:'Sınav tarihi MEB\'in 2027 sınav takviminde açıklandı. Başvuru tarihleri kılavuzla duyurulacak.',
-   l:[['MEB duyurusu','https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinavin-tarihi-belli-oldu/haber/42348/tr'],['ÖDSGM','https://odsgm.meb.gov.tr/']]},
-  {t:'Sonuç ve Yerleştirme',s:'Sınav sonucu ve yerleşilen okul',c:'#2f8a5f',i:'check',ch:['T.C. kimlik ile','e-Okul'],
-   d:'Sınav sonuç belgesi ve tercih sonrası yerleştirme sonucu bu ekranlardan sorgulanır.',
-   l:[['Sonuç ekranı','https://sonuc.meb.gov.tr/'],['e-Okul','https://e-okul.meb.gov.tr/']]},
-  {t:'Tercih Kılavuzları',s:'Öğrenci ve veli için',c:'#b8742a',i:'book',ch:['2026 kılavuzu','Sık sorulanlar'],
-   d:'Tercih süreci, okul türleri, yüzdelik dilim ve yerleştirme kuralları adım adım anlatılıyor.',
-   l:[['Öğrenci-veli kılavuzu','https://www.meb.gov.tr/meb_iys_dosyalar/2026_07/09181142_LGSKATALOG_DuYzeltme_2.pdf'],['Sık sorulan sorular','https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-iliskin-sikca-sorulan-sorular-yanitlandi/haber/36796/tr']]},
-  {t:'Çıkmış Soru Kitapçıkları',s:'Tüm dersler · resmî PDF',c:'#7a4fa3',i:'exam',ch:['2026','2025','Cevap anahtarı'],
-   d:'Son iki LGS\'nin sözel ve sayısal kitapçıkları ile cevap anahtarları.',
-   l:[['2026 LGS','https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinavin-soru-kitapciklari-ve-cevap-anahtarlari-yayimlandi/icerik/1678'],['2025 LGS','https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinav-tamamlandi-soru-kitapciklari-yayimlandi/icerik/1446']]}
- ],
- /* yaklaşık katsayılar: 2024 sonuçlarından geriye hesaplanmış (MEB resmî katsayı yayımlamaz) */
- ders:[['Türkçe',20,4.107],['Matematik',20,4.632],['Fen Bilimleri',20,3.889],['T.C. İnkılap Tarihi',10,1.729],['Din Kültürü',10,1.818],['Yabancı Dil',10,1.531]],
- taban:196.62
-};
-const LI={
- school:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20L24 9l20 11-20 11z" fill="rgba(255,255,255,.22)"/><path d="M12 25v10c6 5 18 5 24 0V25M42 21v12"/></svg>',
- calc:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="10" y="5" width="28" height="38" rx="5" fill="rgba(255,255,255,.2)"/><rect x="16" y="11" width="16" height="8" rx="2"/><path d="M17 27h2M24 27h2M31 27h0M17 34h2M24 34h2M30 31v6"/></svg>',
- link:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M20 28l8-8"/><path d="M22 14l3-3a8 8 0 0 1 12 12l-3 3M26 34l-3 3a8 8 0 0 1-12-12l3-3"/></svg>'
-};
-function lnkDays(){const t=new Date(LNK.sinav+'T09:30:00'),n=new Date();return Math.max(0,Math.ceil((t-n)/864e5))}
-function lnkCard(k){const ic=LI[k.i]||MBI[k.i];
-  const cd=k.cd?`<div class="mb-count"><b>${lnkDays()}</b><span>gün kaldı</span></div>`:'';
-  return `<article class="mb-card" style="--c:${k.c}"><div class="mb-top"><div class="mb-ico">${ic}</div><div><h3>${k.t}</h3><small>${k.s}</small></div></div>
-  <div class="mb-body"><div class="mb-chips">${k.ch.map(c=>`<span class="mb-chip">${c}</span>`).join('')}</div>${cd}<p class="mb-desc">${k.d}</p>
-  <div class="mb-links l2">${k.l.map((x,j)=>x[1][0]==='#'?`<button class="b3 mb-ln${j?' alt':''}" data-act="${x[1].slice(1)}">${j?MBI.info:LI.calc.replace(/stroke="#fff"/,'stroke="currentColor"').replace('fill="rgba(255,255,255,.2)"','fill="none"')}<span>${x[0]}</span></button>`
-    :`<a class="b3 mb-ln${j?' alt':''}" href="${x[1]}" target="_blank" rel="noopener noreferrer">${MBI.ext}<span>${x[0]}</span></a>`).join('')}</div></div></article>`}
-function lnkView(){
-  view.className='view listv lnkv';crumbs([{t:'Önemli Linkler'}]);
-  setNav(`<span class="hint">Bağlantılar MEB'in resmî sayfalarını açar · Puan hesaplayıcı internetsiz çalışır</span>`);
-  view.innerHTML=`<div class="wrap">
-   <div class="phead"><div class="pic">${LI.link.replace(/stroke="#fff"/,'stroke="currentColor"')}</div><div><h2>Önemli Linkler</h2><p>LGS ile ilgili resmî sayfalar ve puan hesaplayıcı tek yerde. Bağlantılar ${LNK.kontrol} tarihinde denetlendi.</p></div>
-    <div class="mb-acts"><button class="b3" id="mbPr">${MBI.print}Yazdır</button><button class="b3" id="mbSv">${MBI.save}Kaydet</button><button class="b3" id="mbWd">${MBI.word}Word</button><button class="b3 pri" id="mbSh">${MBI.share}Paylaş</button></div></div>
-   <div class="mb-grid g3">${LNK.kart.map(lnkCard).join('')}</div>
-   <div class="mb-note">${MBI.info}<span>Bağlantılar için internet gerekir. Taban puanlar ve yüzdelik dilimler her yıl değişir; tercihte her zaman <b>Rota Maarif</b>'teki güncel bilgiye bakın.</span></div></div>`;
-  $$('a.mb-ln',view).forEach(a=>a.addEventListener('click',()=>{if(navigator.onLine===false)toast('İnternet bağlantısı yok; sayfa açılamayabilir','bad')}));
-  $$('button.mb-ln',view).forEach(b=>b.onclick=()=>b.dataset.act==='hesap'?hesapModal():hesapBilgi());
-  $('#mbPr').onclick=mebPrint;$('#mbSv').onclick=()=>mebDown('html');$('#mbWd').onclick=()=>mebDown('doc');$('#mbSh').onclick=mebShare;
-  requestAnimationFrame(fitHome);
-}
-let HS=LNK.ders.map(()=>[0,0]);
-function hesapCalc(){let w=0,tn=0;const nets=LNK.ders.map(([n,q,k],i)=>{const v=HS[i][0]-HS[i][1]/3;tn+=v;w+=v*k;return v});const p=LNK.taban+w;return {nets,tn,p:p>499.9?500:Math.max(0,p)}}
-function hesapModal(){
-  const m=openModal('LGS Puan Hesapla',LI.calc.replace(/stroke="#fff"/,'stroke="currentColor"').replace('fill="rgba(255,255,255,.2)"','fill="none"'),`<div class="hs-grid"><span class="h">Ders</span><span class="h">Soru</span><span class="h">Doğru</span><span class="h">Yanlış</span><span class="h">Net</span>
-   ${LNK.ders.map(([n,q],i)=>`<span class="hs-ders">${n}</span><span class="hs-n">${q}</span>${[0,1].map(j=>`<div class="hs-st"><button class="b3" data-i="${i}" data-j="${j}" data-d="-1">−</button><b id="hs${i}_${j}">0</b><button class="b3" data-i="${i}" data-j="${j}" data-d="1">+</button></div>`).join('')}<span class="hs-net" id="hn${i}">0</span>`).join('')}</div>
-   <div class="hs-sum"><div class="hs-box"><small>Toplam net</small><b id="hsT">0</b></div><div class="hs-box big"><small>Tahmini LGS puanı</small><b id="hsP">0</b></div></div>
-   <p class="hs-note">3 yanlış 1 doğruyu götürür. Puan, 2024 sonuçlarından hesaplanmış yaklaşık katsayılarla tahmin edilir; MEB gerçek puanı o yılın ortalamasına göre hesaplar.</p>
-   <div class="mfoot"><button class="b3" id="hsR">Sıfırla</button><button class="b3 pri" id="hsF">Tümü doğru</button></div>`,{wide:true});
-  const fmt=v=>(Math.round(v*100)/100).toLocaleString('tr-TR');
-  const upd=()=>{const r=hesapCalc();LNK.ders.forEach((d,i)=>{$('#hs'+i+'_0',m).textContent=HS[i][0];$('#hs'+i+'_1',m).textContent=HS[i][1];$('#hn'+i,m).textContent=fmt(r.nets[i])});$('#hsT',m).textContent=fmt(r.tn);$('#hsP',m).textContent=fmt(r.p)};
-  $$('.hs-st .b3',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j,q=LNK.ders[i][1];let v=HS[i][j]+(+b.dataset.d);
-    if(v<0)v=0;if(v+HS[i][1-j]>q){toast('Doğru + yanlış, soru sayısını geçemez','bad');return}HS[i][j]=v;upd()});
-  $('#hsR',m).onclick=()=>{HS=LNK.ders.map(()=>[0,0]);upd()};$('#hsF',m).onclick=()=>{HS=LNK.ders.map(d=>[d[1],0]);upd()};
-  upd();
-}
-function hesapBilgi(){openModal('LGS puanı nasıl hesaplanır?',MBI.info,`<div class="mb-share"><p class="note" style="font-size:1rem;line-height:1.5;text-align:left">
- <b>1. Net:</b> Her derste <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru puanı düşürmez.<br>
- <b>2. Ağırlık:</b> Türkçe, Matematik ve Fen Bilimleri netleri daha çok puan getirir. İnkılap Tarihi, Din Kültürü ve Yabancı Dil netleri daha az puan getirir.<br>
- <b>3. Puan:</b> MEB, netleri o yılki tüm öğrencilerin ortalamasına göre standart puana çevirir. En yüksek puan 500'dür.<br>
- <b>4. Yüzdelik dilim:</b> Öğrencinin Türkiye genelindeki sırasını gösterir. Tercihte okulların yüzdelik dilimine bakılır.</p>
- <div class="mfoot one"><button class="b3 pri" id="hbGo">Hesaplayıcıyı aç</button></div></div>`);$('#hbGo').onclick=()=>{closeModal();hesapModal()}}
-const MBI={
- globe:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg>',
- book:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M24 12c-5-3-12-4-18-2v26c6-2 13-1 18 2zM24 12c5-3 12-4 18-2v26c-6-2-13-1-18 2z" fill="rgba(255,255,255,.2)"/></svg>',
- exam:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="7" width="28" height="35" rx="4" fill="rgba(255,255,255,.2)"/><path d="M17 17l3 3 6-6M17 28h14M17 34h9"/></svg>',
- star:'<svg viewBox="0 0 48 48"><polygon fill="#fff" points="24,4 28.6,12.9 38.1,10.9 36.1,20.4 45,24 36.1,27.6 38.1,37.1 28.6,35.1 24,44 19.4,35.1 9.9,37.1 11.9,27.6 3,24 11.9,20.4 9.9,10.9 19.4,12.9"/><circle cx="24" cy="24" r="7" fill="rgba(0,0,0,.18)"/></svg>',
- clock:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="8" y="10" width="32" height="30" rx="5" fill="rgba(255,255,255,.2)"/><path d="M8 19h32M16 6v8M32 6v8"/><path d="M17 27h4M27 27h4M17 33h4"/></svg>',
- tr:'<svg viewBox="0 0 48 48"><path d="M24 13c-5-3-12-4-18-2v26c6-2 13-1 18 2zM24 13c5-3 12-4 18-2v26c-6-2-13-1-18 2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><text x="14" y="30" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Georgia,serif">A</text><text x="34" y="30" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Georgia,serif">ç</text></svg>',
- mat:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M10 15h10M15 10v10M28 15h10M10 33l8 8M18 33l-8 8M28 34h10M28 40h10"/></svg>',
- fen:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 18V6"/><path d="M14 31h20" /><circle cx="21" cy="36" r="2" fill="#fff"/><circle cx="28" cy="34" r="1.6" fill="#fff"/></svg>',
- ink:'<svg viewBox="0 0 48 48"><path d="M10 6v38" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="11" y="8" width="30" height="20" rx="2" fill="#fff"/><circle cx="23" cy="18" r="6" fill="#9b1c1c"/><circle cx="25" cy="18" r="4.8" fill="#fff"/><polygon fill="#9b1c1c" points="31,14.5 31.9,17 34.5,17 32.4,18.6 33.2,21.1 31,19.6 28.8,21.1 29.6,18.6 27.5,17 30.1,17"/></svg>',
- dkab:'<svg viewBox="0 0 48 48" fill="#fff"><rect x="6" y="14" width="4" height="28" rx="1"/><path d="M5.5 14L8 6l2.5 8z"/><rect x="38" y="14" width="4" height="28" rx="1"/><path d="M37.5 14L40 6l2.5 8z"/><path d="M13 42V30c0-8 5-13 11-15 6 2 11 7 11 15v12z" fill="rgba(255,255,255,.9)"/><path d="M24 11v4" stroke="#fff" stroke-width="2"/><path d="M21 42v-6a3 3 0 0 1 6 0v6z" fill="#1f7a72"/></svg>',
- en:'<svg viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><text x="24" y="27" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">ABC</text></svg>',
- check:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17" fill="rgba(255,255,255,.2)"/><path d="M15 24l6 6 12-12"/></svg>',
- bank:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="9" y="8" width="22" height="30" rx="3" fill="rgba(255,255,255,.2)"/><rect x="17" y="12" width="22" height="30" rx="3" fill="rgba(255,255,255,.25)"/><path d="M23 22h10M23 28h10M23 34h6" stroke-linecap="round"/></svg>',
- phone:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="14" y="5" width="20" height="38" rx="4" fill="rgba(255,255,255,.2)"/><path d="M21 37h6"/></svg>',
- ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
- print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
- save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>',
- word:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M8.5 11l1.5 6 2-4.5 2 4.5 1.5-6"/></svg>',
- share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
- info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
-};
-function mebDoc(word){
-  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const sec=(h,L)=>`<h2>${h}</h2><table><tr><th style="width:30%">Kaynak</th><th style="width:22%">Bağlantı</th><th>Adres</th></tr>${L.map(k=>k.l.map((x,j)=>`<tr>${j?'':`<td rowspan="${k.l.length}"><b>${esc(k.t)}</b><br><small>${esc(k.s)}</small></td>`}<td>${esc(x[0])}</td><td><a href="${x[1]}">${x[1]}</a></td></tr>`).join('')).join('')}</table>`;
-  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>LGS Önemli Linkler</title><style>
-@page{size:A4;margin:14mm}body{font-family:Arial,"DejaVu Sans",sans-serif;color:#15262b;font-size:10.5pt;margin:${word?'0':'24px'}}
-h1{font-size:17pt;margin:0 0 2px;color:#16767f}h2{font-size:12.5pt;margin:16px 0 6px;padding:4px 10px;background:#e2eff0;border-left:5px solid #16767f;border-radius:4px}
-.s{color:#5b6b70;margin:0 0 6px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #c9d6d8;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f2f7f7}
-a{color:#1f5fbf;word-break:break-all}small{color:#5b6b70}.f{margin-top:14px;font-size:9pt;color:#5b6b70;border-top:1px solid #c9d6d8;padding-top:6px}</style></head><body>
-<h1>LGS · Önemli Linkler</h1><p class="s">Resmî bağlantılar · Denetim tarihi: ${LNK.kontrol}</p>
-${sec('Önemli Linkler',LNKX())}
-<p class="f">Taban puanlar her yıl değişir; güncel bilgi için Rota Maarif'e bakın. Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p></body></html>`;
-}
-function mebPrint(){
-  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
-  const d=f.contentWindow.document;d.open();d.write(mebDoc(false));d.close();
-  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Yazdırma açılamadı','bad')}setTimeout(()=>f.remove(),60000)},300);
-}
-function mebDown(kind){
-  const word=kind==='doc',html=word?mebDoc(true).replace('<html lang="tr">','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr">'):mebDoc(false);
-  const bl=new Blob(['\ufeff'+html],{type:word?'application/msword':'text/html'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='LGS_Onemli_Linkler.'+(word?'doc':'html');document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(word?'Word dosyası İndirilenler klasörüne kaydedildi':'Liste İndirilenler klasörüne kaydedildi','ok');
-}
-function mebText(){
-  return 'LGS · Önemli Linkler (resmî bağlantılar)\n\n'+LNKX().map(k=>'• '+k.t+' ('+k.s+')\n'+k.l.map(x=>'   '+x[0]+': '+x[1]).join('\n')).join('\n');
-}
-function mebShare(){
-  const txt=mebText();
-  if(navigator.share){navigator.share({title:'LGS Önemli Linkler',text:txt}).catch(()=>{});return}
-  const m=openModal('Bağlantıları paylaş',MBI.share,`<div class="mb-share"><p class="note">Aşağıdaki listeyi kopyalayıp öğrencilere ya da veli grubuna gönderebilirsiniz.</p><textarea id="mbTx" readonly></textarea>
-   <div class="mfoot"><button class="b3" id="mbSv2">${MBI.save}Dosya olarak kaydet</button><button class="b3 pri" id="mbCp">Kopyala</button></div></div>`,{wide:true});
-  const ta=$('#mbTx',m);ta.value=txt;
-  $('#mbSv2',m).onclick=()=>mebDown('html');
-  $('#mbCp',m).onclick=()=>{const ok=()=>toast('Bağlantılar kopyalandı','ok');
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopyalanamadı; metni seçip kopyalayın','bad')}});
-    else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopyalanamadı','bad')}}};
-}
-function LNKX(){return LNK.kart.map(k=>({t:k.t,s:k.s,l:k.l.filter(x=>x[1][0]!=='#')})).filter(k=>k.l.length)}
-/* /LINKLER-JS */
 const HAVUZ=[{"id": "8.2.2-1", "k": "8.2.2", "u": 1, "z": "kolay", "t": "cikarim", "m": "Zekât, belirli şartları taşıyan Müslümanın malının belirli bir kısmını yılda bir kez ihtiyaç sahiplerine vermesidir. Sadaka ise Allah rızası için yapılan her türlü maddi ve manevi iyiliği kapsar; miktarı ve zamanı belli değildir.", "kk": "Bu metinden zekât ve sadaka ile ilgili aşağıdakilerin hangisine ulaşılabilir?", "o": ["Sadaka yalnız maddi yardımlarla yapılır.", "Zekât, dileyen her Müslümanın istediği zaman verdiği bir yardımdır.", "Zekâtın miktarı ve zamanı belirlidir.", "Sadakanın miktarı ve verileceği zaman bellidir."], "a": "C", "c": "Metinde zekâtın malın belirli bir kısmı olduğu ve yılda bir kez verildiği söyleniyor; yani miktarı ve zamanı bellidir. Sadakanın ise maddi ve manevi olabileceği, miktarı ve zamanının belli olmadığı yazıyor."}, {"id": "8.2.2-2", "k": "8.2.2", "u": 1, "z": "kolay", "t": "anafikir", "m": "Peygamberimiz (sav) şöyle buyurmuştur: “Kardeşine tebessüm etmen sadakadır. İyiliği emredip kötülükten sakındırman sadakadır. Yolunu kaybetmiş birine yol göstermen sadakadır.” (Tirmizî, Birr 36)", "kk": "Bu hadiste aşağıdakilerden hangisi vurgulanmaktadır?", "o": ["Sadaka yalnızca ihtiyaç sahiplerine verilir.", "Sadaka vermek için zengin olmak gerekir.", "Sadakanın gizli verilmesi daha faziletlidir.", "Sadaka, maddi yardımın yanında güzel davranışları da kapsar."], "a": "D", "c": "Hadiste tebessüm, iyiliği öğütlemek ve yol göstermek sadaka sayılıyor. Yani sadaka yalnız para ya da mal vermek değildir."}, {"id": "8.2.2-3", "k": "8.2.2", "u": 1, "z": "kolay", "t": "bilgi", "m": "“Zekatlar; Allah'tan bir farz olarak yoksullara, düşkünlere, onu toplayan memurlara, kalbleri Müslümanlığa ısındırılacaklara verilir; kölelerin, borçluların, Allah yolunda olanların ve yolda kalanların uğrunda sarfedilir. Allah bilendir, hakimdir.” (Tevbe suresi, 60. ayet)", "kk": "Bu ayete göre aşağıdakilerden hangisi zekât verilebilecek kişilerdendir?", "o": ["Ticaretten çok kazanç elde eden tüccar", "Geniş arazileri olan zengin çiftçi", "Yolculukta parası çalındığı için memleketine dönemeyen kişi", "Yüksek maaşla çalışan ve borcu olmayan memur"], "a": "C", "c": "Ayette “yolda kalanlar” zekât verilecekler arasında sayılıyor. Parası çalınan yolcu, evinde zengin olsa bile yolda kalmış sayılır. Diğerleri ihtiyaç sahibi değildir."}, {"id": "8.2.2-4", "k": "8.2.2", "u": 1, "z": "kolay", "t": "anafikir", "m": "“Mallarını Allah yolunda sarfedenlerin durumu, her başağında yüz tane olmak üzere yedi başak veren tanenin durumu gibidir. Allah dilediğine kat kat verir. Allah'ın lütfü geniştir, O her şeyi bilendir.” (Bakara suresi, 261. ayet)", "kk": "Bu ayette asıl anlatılmak istenen aşağıdakilerden hangisidir?", "o": ["Tarım, insanlar için önemli bir geçim kaynağıdır.", "Mal biriktirmek bereketi artırır.", "Allah yolunda yapılan harcamaların karşılığı kat kat verilir.", "Zekât yılda bir kez verilir."], "a": "C", "c": "Ayette bir tanenin yedi yüz taneye dönüşmesi örneği verilerek Allah yolunda harcananın karşılığının kat kat olacağı anlatılıyor."}, {"id": "8.2.2-5", "k": "8.2.2", "u": 1, "z": "kolay", "t": "kavram", "m": "Peygamberimiz (sav) şöyle buyurmuştur: “İnsan ölünce üç şey dışında amelinin sevabı kesilir: Sadaka-i câriye, kendisinden faydalanılan ilim ve kendisine dua eden hayırlı evlat.” (Müslim, Vasiyye 14) Sadaka-i câriye; çeşme, okul, kütüphane gibi insanların uzun süre faydalandığı hayırlardır.", "kk": "Buna göre aşağıdakilerden hangisi sadaka-i câriyeye örnektir?", "o": ["Bayramda bir yoksula yemek ısmarlamak", "Köyüne, öğrencilerin yıllarca kullanacağı bir kütüphane yaptırmak", "Yolda düşen birinin kalkmasına yardım etmek", "Ramazan bayramından önce fitre vermek"], "a": "B", "c": "Sadaka-i câriye, sevabı uzun süre devam eden kalıcı hayırdır. Kütüphane yıllarca kullanılır. Diğerleri güzel ama bir defalık iyiliklerdir."}, {"id": "8.2.2-6", "k": "8.2.2", "u": 1, "z": "kolay", "t": "anafikir", "m": "Peygamberimiz (sav) şöyle buyurmuştur: “Üstteki el alttaki elden daha hayırlıdır. Üstteki el veren, alttaki el ise isteyendir.” (Buhârî, Zekât 18)", "kk": "Bu hadiste aşağıdakilerden hangisi vurgulanmaktadır?", "o": ["Yardımlar gizlice yapılmalıdır.", "Müslüman, yardım alan değil yardım eden olmaya çalışmalıdır.", "Zekât belirli mallardan verilir.", "Yardım edilen kişinin onuru korunmalıdır."], "a": "B", "c": "Hadiste veren el, isteyen elden daha hayırlı sayılıyor. Bu, Müslümanı çalışıp veren taraf olmaya teşvik eder."}, {"id": "8.2.2-7", "k": "8.2.2", "u": 1, "z": "orta", "t": "cikarim", "m": "Zekât, zenginin malındaki yoksulun hakkıdır. Kur'an-ı Kerim'de “Onların mallarında muhtaç ve yoksullar için bir hak vardı, onu verirlerdi.” (Zâriyât suresi, 19. ayet) buyrulur. Zekât veren kişi, malın asıl sahibinin Allah olduğunu hatırlar ve cimrilikten arınır. Zekât alan kişi ise topluma karşı kin ve kıskançlık duymaz. Böylece zenginle yoksul arasında sevgi bağı kurulur.", "kk": "Bu metinden zekâtla ilgili aşağıdakilerin hangisine ulaşılamaz?", "o": ["Toplumsal barışa katkı sağlar.", "Veren kişiyi cimrilikten arındırır.", "Hangi mallardan verileceği ayetle belirlenmiştir.", "Yoksulların zenginin malında hakkı vardır."], "a": "C", "c": "Metinde zekâtın hangi mallardan verileceğinden hiç söz edilmiyor. Diğer üç yargı metinde açıkça geçiyor."}, {"id": "8.2.2-8", "k": "8.2.2", "u": 1, "z": "orta", "t": "onculu", "m": "Zekâtla ilgili,\nI. Zekât verilecek malın üzerinden bir yıl geçmiş olması gerekir.\nII. Zekât, temel ihtiyaçlar ve borçlar dışındaki maldan verilir.\nIII. Kişi zekâtını kendi anne ve babasına verebilir.\nIV. Toprak ürünlerinden verilen zekâta öşür denir.", "kk": "bilgilerinden hangileri doğrudur?", "o": ["I ve III", "I, II ve IV", "II ve III", "III ve IV"], "a": "B", "c": "Kişi zekâtını anne, baba, dede, nine, çocuk, torun ve eşine veremez; çünkü onlara bakmakla zaten yükümlüdür. Diğer üç bilgi doğrudur."}, {"id": "8.2.2-9", "k": "8.2.2", "u": 1, "z": "orta", "t": "anafikir", "m": "Yusuf, okulundaki yardım kampanyasına eski ve yırtık kıyafetlerini vermek istedi. Annesi ona şu ayeti okudu: “Ey İnananlar! Kazandıklarınızın temizlerinden ve size yerden çıkardıklarımızdan sarfedin; iğrenmeden alamıyacağınız pis şeyleri vermeye kalkmayın...” (Bakara suresi, 267. ayet) Yusuf biraz düşündü, sonra yeni aldığı montunu da paketin içine koydu.", "kk": "Bu metinde asıl anlatılmak istenen aşağıdakilerden hangisidir?", "o": ["Yardımda, insanın kendisinin de kullanmak isteyeceği güzel şeyler verilmelidir.", "İhtiyaç fazlası eşyalar başkalarıyla paylaşılmalıdır.", "Yardımlar ihtiyaç sahiplerine gizlice ulaştırılmalıdır.", "Aile, çocuğa yardımlaşma bilinci kazandırmada etkilidir."], "a": "A", "c": "Ayet, insanın kendisinin almak istemeyeceği kötü şeyleri vermemesini öğütlüyor; Yusuf da bu yüzden yeni montunu ekliyor. “İhtiyaç fazlası eşya” şıkkı, metnin tam tersi bir anlayışı anlatır."}, {"id": "8.2.2-10", "k": "8.2.2", "u": 1, "z": "orta", "t": "cikarim", "m": "“Ey İnananlar! Allah'a ve ahiret gününe inanmayıp, insanlara gösteriş için malını sarfeden kimse gibi, sadakalarınızı başa kakma ve eza etmekle boşa çıkarmayın...” (Bakara suresi, 264. ayet)", "kk": "Bu ayetten aşağıdaki yargılardan hangisine ulaşılabilir?", "o": ["Sadaka yalnızca Müslümanlara verilir.", "Sadaka belirli bir miktarı geçmemelidir.", "Açıkça yapılan yardım başkalarına örnek olur.", "Yapılan iyiliği başa kakmak, o iyiliğin değerini yok eder."], "a": "D", "c": "Ayet, sadakaları başa kakma ve incitmeyle “boşa çıkarmayın” diyor. Yani başa kakılan iyilik değerini kaybeder. Diğer yargılar ayette yok."}, {"id": "8.2.2-11", "k": "8.2.2", "u": 1, "z": "orta", "t": "cikarim", "m": "Ramazan ayının sonunda, temel ihtiyaçlarından fazla nisap miktarı mala sahip Müslümanların bayram namazından önce ihtiyaç sahiplerine vermesi gereken sadakaya fitre (sadaka-i fıtır) denir. Fitre, oruç ibadetini tamamlar ve yoksulların da bayram sevincine ortak olmasını sağlar.", "kk": "Bu metinden fitre ile ilgili aşağıdakilerin hangisine ulaşılamaz?", "o": ["Fitrenin verileceği zaman bellidir.", "Fitrenin miktarı her yıl Diyanet İşleri Başkanlığı tarafından belirlenir.", "Fitrenin oruç ibadetini tamamlayan bir yönü vardır.", "Fitre, yoksulların bayram sevincini paylaşmasına katkı sağlar."], "a": "B", "c": "Fitrenin miktarının her yıl Diyanet tarafından belirlenmesi doğru bir bilgidir ama metinde geçmez. Diğer üç yargı metinde açıkça yer alıyor."}, {"id": "8.2.2-12", "k": "8.2.2", "u": 1, "z": "orta", "t": "ayet", "m": "Zekât, hem malı hem de kişiyi arındıran bir ibadettir. Zekât veren kişi mal sevgisinin esiri olmaktan kurtulur; kalbi cimrilik ve bencillikten temizlenir.", "kk": "Bu metinde anlatılanları destekleyen ayet aşağıdakilerden hangisidir?", "o": ["“Sadakaları açıkça verirseniz o ne güzel! Eğer onları yoksullara gizlice verirseniz sizin için daha iyidir...” (Bakara suresi, 271. ayet)", "“Zekatlar; Allah'tan bir farz olarak yoksullara, düşkünlere, onu toplayan memurlara... verilir...” (Tevbe suresi, 60. ayet)", "“Birine ölüm gelip de: “Rabbim! Beni yakın bir süreye kadar ertelesen de, sadaka versem...” diyeceği zaman gelmezden önce, size verdiğimiz rızıklardan sarfedin.” (Münâfikûn suresi, 10. ayet)", "“Mallarının bir kısmını, kendilerini temizleyip arıtacak sadaka olarak al, onlara dua et; senin duan onlar için bir güvendir. Allah işitir ve bilir.” (Tevbe suresi, 103. ayet)"], "a": "D", "c": "Metin zekâtın kişiyi arındırdığını anlatıyor. Tevbe suresi 103. ayette de sadakanın insanları “temizleyip arıtacağı” bildiriliyor."}, {"id": "8.2.2-13", "k": "8.2.2", "u": 1, "z": "orta", "t": "cikarim", "m": "Tarih boyunca Müslümanlar, sadaka anlayışını vakıflar aracılığıyla yaşatmıştır. Kurulan vakıflar sayesinde yolcular için hanlar, susuzlar için çeşmeler, öğrenciler için medreseler yapılmıştır. Hatta kışın aç kalan kuşlara yem dağıtan vakıflar bile kurulmuştur.", "kk": "Bu metinden aşağıdakilerin hangisine ulaşılamaz?", "o": ["Vakıflar yalnızca devlet tarafından kurulmuştur.", "Sadaka anlayışı toplum hayatına yön vermiştir.", "Müslümanların yardımlaşması yalnız insanlarla sınırlı kalmamıştır.", "Vakıflar eğitime de katkı sağlamıştır."], "a": "A", "c": "Metinde vakıfları kimin kurduğundan söz edilmiyor. Kuşlara yem dağıtılması yardımın hayvanları da kapsadığını, medreseler de eğitime katkıyı gösteriyor."}, {"id": "8.2.2-14", "k": "8.2.2", "u": 1, "z": "orta", "t": "onculu", "m": "Peygamberimiz (sav) “Sadaka malı eksiltmez.” buyurmuştur (Müslim, Birr 69). Başka bir hadisinde de “Kardeşine tebessüm etmen sadakadır.” demiştir (Tirmizî, Birr 36).\nBu hadislerden,\nI. Sadaka vermek, kişiyi maddi açıdan kayba uğratmaz.\nII. Sadaka yalnızca maddi yardımlarla yapılır.\nIII. Gülümsemek de sadaka sayılan bir iyiliktir.", "kk": "yargılarından hangilerine ulaşılabilir?", "o": ["I ve III", "Yalnız I", "Yalnız II", "II ve III"], "a": "A", "c": "Birinci hadis sadakanın malı eksiltmediğini (I), ikinci hadis tebessümün de sadaka olduğunu (III) söylüyor. Tebessüm maddi bir yardım olmadığı için II'ye ulaşılamaz."}, {"id": "8.2.2-15", "k": "8.2.2", "u": 1, "z": "orta", "t": "ayet", "m": "Bilal, aldığı harçlığın bir kısmını her ay biriktirip mahallelerindeki yaşlı bir teyzenin market ihtiyaçlarını karşılıyordu. Bunu kimseye söylemiyor, teyzeyi mahcup etmemek için alışverişi kapısına bırakıyordu.", "kk": "Bilal'in davranışı aşağıdaki ayetlerden hangisiyle ilişkilendirilemez?", "o": ["“Sadakaları açıkça verirseniz o ne güzel! Eğer onları yoksullara gizlice verirseniz sizin için daha iyidir...” (Bakara suresi, 271. ayet)", "“Ey İnananlar! Oruç, sizden öncekilere farz kılındığı gibi, Allah'a karşı gelmekten sakınasınız diye, size sayılı günlerde farz kılındı...” (Bakara suresi, 183. ayet)", "“...sadakalarınızı başa kakma ve eza etmekle boşa çıkarmayın...” (Bakara suresi, 264. ayet)", "“Gece gündüz, açık gizli, mallarını sarfedenlerin mükafatlarını Rab'leri verecektir. Onlara korku yoktur ve onlar üzülmeyeceklerdir.” (Bakara suresi, 274. ayet)"], "a": "B", "c": "Bilal gizlice ve kimseyi incitmeden yardım ediyor; bu, 271, 264 ve 274. ayetlerle ilgilidir. Bakara 183. ayet oruç ibadetini anlatır."}, {"id": "8.2.2-16", "k": "8.2.2", "u": 1, "z": "zor", "t": "onculu", "m": "Aşağıda bazı kişilerin durumu verilmiştir.\nI. Kemal Bey'in temel ihtiyaçları dışında nisap miktarı parası vardır ancak bu para eline iki ay önce geçmiştir.\nII. Zehra Hanım'ın temel ihtiyaçlarından ve borçlarından fazla, nisap miktarını aşan altını bir yıldır elinde bulunmaktadır.\nIII. Murat Bey'in nisap miktarı kadar birikimi vardır ama aynı miktarda borcu bulunmaktadır.\nIV. Elif Hanım'ın satmak için aldığı ticaret malları, borçları dışında nisap miktarını aşmış ve üzerinden bir yıl geçmiştir.", "kk": "Bu kişilerden hangilerinin bu yıl zekât vermesi gerekir?", "o": ["I ve II", "I ve III", "III ve IV", "II ve IV"], "a": "D", "c": "Zekât için mal, borç ve temel ihtiyaçlardan fazla olmalı ve üzerinden bir yıl geçmelidir. Kemal Bey'in parasının üzerinden bir yıl geçmemiştir; Murat Bey'in borcu birikimine eşittir."}, {"id": "8.2.2-17", "k": "8.2.2", "u": 1, "z": "zor", "t": "cikarim", "m": "Bir şehirde zekâtlar düzenli olarak verildiğinde dilenciliğin azaldığı, borcunu ödeyemeyen esnafın yeniden iş kurabildiği, okul masraflarını karşılayamayan öğrencilerin eğitimine devam edebildiği görülür. Zekât bu yönüyle sadece bireysel bir ibadet değil, toplumun yaralarını saran bir dayanışma kurumudur.", "kk": "Bu metne göre zekât ile ilgili aşağıdakilerden hangisi söylenemez?", "o": ["Toplumdaki ekonomik farklılıkları tamamen ortadan kaldırır.", "Eğitime katkı sağlar.", "Ekonomik hayatın canlanmasına yardımcı olur.", "Toplumsal dayanışmayı güçlendirir."], "a": "A", "c": "Metin zekâtın yaraları sardığını söylüyor ama farklılıkları “tamamen ortadan kaldırdığını” söylemiyor. Bu şık metnin ötesine geçen bir genellemedir."}, {"id": "8.2.2-18", "k": "8.2.2", "u": 1, "z": "zor", "t": "anafikir", "m": "Zekât sadece verenin malını değil, gönlünü de arındırır. Çünkü insan mala karşı aşırı sevgi duyabilir ve sahip olduklarını yalnız kendi emeğinin sonucu sanabilir. Oysa mülkün gerçek sahibi Allah'tır; insan mala geçici olarak sahip olur. Bu bilinçle zekât veren kişi, kendisine emanet edilenin bir kısmını sahibinin istediği yere ulaştırmış olur.", "kk": "Bu metinde asıl anlatılmak istenen aşağıdakilerden hangisidir?", "o": ["Malın asıl sahibinin Allah olduğunu bilerek zekât vermek, insanın gönlünü mal sevgisinden arındırır.", "Zekât yılda bir kez ve belirli oranlarda verilir.", "İnsan mala karşı aşırı sevgi duyabilir.", "Çalışarak kazanmak, İslam'ın teşvik ettiği bir davranıştır."], "a": "A", "c": "Metnin bütünü zekâtın gönlü arındırdığını ve bunun malın emanet olduğu bilinciyle olduğunu anlatıyor. “Mala aşırı sevgi” yalnız bir ayrıntıdır; zekâtın oranı doğru ama metinde yok."}, {"id": "8.2.2-19", "k": "8.2.2", "u": 1, "z": "zor", "t": "anafikir", "m": "“Sevdiğiniz şeylerden sarfetmedikçe iyiliğe erişemezsiniz. Her ne sarfederseniz, şüphesiz Allah onu bilir.” (Âl-i İmrân suresi, 92. ayet) Bu ayet inince sahabeden Ebû Talha, Medine'deki en sevdiği malı olan Beyruha bahçesini Allah yolunda vermek istediğini Peygamberimize (sav) bildirdi. Peygamberimiz de bahçeyi yoksul akrabalarına vermesini tavsiye etti.", "kk": "Bu metinde aşağıdakilerden hangisi vurgulanmaktadır?", "o": ["Yardımda önce yakın akrabalar gözetilmelidir.", "Sahabeler, ayetlerin nasıl uygulanacağını Peygamberimize sorardı.", "Bahçe ve tarlaların zekâtı ürün alındığında verilir.", "Gerçek iyilik, insanın değer verdiği şeyleri paylaşabilmesidir."], "a": "D", "c": "Ayet ve Ebû Talha'nın davranışı, sevilen şeyi Allah için verebilmeyi anlatıyor. Akrabaya verme tavsiyesi metnin yalnız bir ayrıntısıdır."}, {"id": "8.2.2-20", "k": "8.2.2", "u": 1, "z": "zor", "t": "cikarim", "m": "• “Allah faizi eksiltir, sadakaları bereketlendirir. Allah pek nankör olan hiçbir günahkarı sevmez.” (Bakara suresi, 276. ayet)\n• “Sadaka malı eksiltmez.” (Müslim, Birr 69)", "kk": "Bu ayet ve hadisten ulaşılabilecek ortak sonuç aşağıdakilerden hangisidir?", "o": ["Sadaka, ihtiyaç sahibinin onurunu korur.", "Faiz, toplumda ekonomik adaletsizliğe yol açar.", "Allah için yapılan harcamalar malı azaltmaz, aksine bereketlendirir.", "Yardımın gizli yapılması daha faziletlidir."], "a": "C", "c": "Ayette sadakaların bereketlendirildiği, hadiste de sadakanın malı eksiltmediği bildiriliyor. Faizle ilgili yargı yalnız ayette geçer, ortak sonuç değildir."}];
 /* HAVUZ-JS: Soru Havuzu (özgün sorular; 17 Ara 2026 pilot 8.2.2) */
 const HZ={sel:{u:'all',k:'all',z:'all',n:10},run:null};
@@ -1422,6 +1321,243 @@ function hzShare(){
   $('#hzSk',m).onclick=()=>hzPrint('key',o);
 }
 /* /HAVUZ-JS */
+/* LINKLER-JS: Önemli Linkler sayfası + internetsiz LGS puan hesaplayıcı (17 Ara 2026) */
+const LNK={
+ kontrol:'17 Aralık 2026', sinav:'2027-06-13',
+ kart:[
+  {t:'Taban Puanları ve Okullar',s:'MEB · Rota Maarif',c:'#16767f',i:'school',ch:['Taban puan','Yüzdelik dilim','Okul karşılaştırma'],
+   d:'Güncel taban puan ve yüzdelik dilim Rota Maarif\'te. Önemli okulları kendi tablonuza girin; tahtada internetsiz kalsın.',
+   l:[['Taban puan tablom','#taban'],['Rota Maarif\'i aç','https://rotamaarif.meb.gov.tr/']]},
+  {t:'LGS Puan Hesapla',s:'İnternetsiz çalışır',c:'#2d6fa8',i:'calc',ch:['Net hesaplama','Tahmini puan'],
+   d:'Her dersin doğru ve yanlış sayısını girin; net ve yaklaşık LGS puanı hemen çıksın. 3 yanlış 1 doğruyu götürür.',
+   l:[['Hesaplayıcıyı aç','#hesap'],['Nasıl hesaplanır?','#hesapbilgi']]},
+  {t:'LGS 2027 Sınav Tarihi',s:'13 Haziran 2027 Pazar',c:'#c2402f',i:'clock',ch:['Sözel + Sayısal oturum'],cd:1,
+   d:'Sınav tarihi MEB\'in 2027 sınav takviminde açıklandı. Başvuru tarihleri kılavuzla duyurulacak.',
+   l:[['MEB duyurusu','https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinavin-tarihi-belli-oldu/haber/42348/tr'],['ÖDSGM','https://odsgm.meb.gov.tr/']]},
+  {t:'Sonuç ve Yerleştirme',s:'Sınav sonucu ve yerleşilen okul',c:'#2f8a5f',i:'check',ch:['T.C. kimlik ile','e-Okul'],
+   d:'Sınav sonuç belgesi ve tercih sonrası yerleştirme sonucu bu ekranlardan sorgulanır.',
+   l:[['Sonuç ekranı','https://sonuc.meb.gov.tr/'],['e-Okul','https://e-okul.meb.gov.tr/']]},
+  {t:'Tercih Kılavuzları',s:'Öğrenci ve veli için',c:'#b8742a',i:'book',ch:['2026 kılavuzu','Sık sorulanlar'],
+   d:'Tercih süreci, okul türleri, yüzdelik dilim ve yerleştirme kuralları adım adım anlatılıyor.',
+   l:[['Öğrenci-veli kılavuzu','https://www.meb.gov.tr/meb_iys_dosyalar/2026_07/09181142_LGSKATALOG_DuYzeltme_2.pdf'],['Sık sorulan sorular','https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-iliskin-sikca-sorulan-sorular-yanitlandi/haber/36796/tr']]},
+  {t:'Çıkmış Soru Kitapçıkları',s:'Tüm dersler · resmî PDF',c:'#7a4fa3',i:'exam',ch:['2026','2025','Cevap anahtarı'],
+   d:'Son iki LGS\'nin sözel ve sayısal kitapçıkları ile cevap anahtarları.',
+   l:[['2026 LGS','https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinavin-soru-kitapciklari-ve-cevap-anahtarlari-yayimlandi/icerik/1678'],['2025 LGS','https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinav-tamamlandi-soru-kitapciklari-yayimlandi/icerik/1446']]}
+ ],
+ /* yaklaşık katsayılar: 2024 sonuçlarından geriye hesaplanmış (MEB resmî katsayı yayımlamaz) */
+ ders:[['Türkçe',20,4.107],['Matematik',20,4.632],['Fen Bilimleri',20,3.889],['T.C. İnkılap Tarihi',10,1.729],['Din Kültürü',10,1.818],['Yabancı Dil',10,1.531]],
+ taban:196.62
+};
+const LI={
+ school:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20L24 9l20 11-20 11z" fill="rgba(255,255,255,.22)"/><path d="M12 25v10c6 5 18 5 24 0V25M42 21v12"/></svg>',
+ calc:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="10" y="5" width="28" height="38" rx="5" fill="rgba(255,255,255,.2)"/><rect x="16" y="11" width="16" height="8" rx="2"/><path d="M17 27h2M24 27h2M31 27h0M17 34h2M24 34h2M30 31v6"/></svg>',
+ link:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M20 28l8-8"/><path d="M22 14l3-3a8 8 0 0 1 12 12l-3 3M26 34l-3 3a8 8 0 0 1-12-12l3-3"/></svg>'
+};
+function lnkDays(){const t=new Date(LNK.sinav+'T09:30:00'),n=new Date();return Math.max(0,Math.ceil((t-n)/864e5))}
+function lnkCard(k){const ic=LI[k.i]||MBI[k.i];
+  const cd=k.cd?`<div class="mb-count"><b>${lnkDays()}</b><span>gün kaldı</span></div>`:'';
+  return `<article class="mb-card" style="--c:${k.c}"><div class="mb-top"><div class="mb-ico">${ic}</div><div><h3>${k.t}</h3><small>${k.s}</small></div></div>
+  <div class="mb-body"><div class="mb-chips">${k.ch.map(c=>`<span class="mb-chip">${c}</span>`).join('')}</div>${cd}<p class="mb-desc">${k.d}</p>
+  <div class="mb-links l2">${k.l.map((x,j)=>x[1][0]==='#'?`<button class="b3 mb-ln${j?' alt':''}" data-act="${x[1].slice(1)}">${x[1]==='#taban'?LI.school.replace(/stroke="#fff"/,'stroke="currentColor"').replace('fill="rgba(255,255,255,.22)"','fill="none"'):j?MBI.info:LI.calc.replace(/stroke="#fff"/,'stroke="currentColor"').replace('fill="rgba(255,255,255,.2)"','fill="none"')}<span>${x[0]}</span></button>`
+    :`<a class="b3 mb-ln${j?' alt':''}" href="${x[1]}" target="_blank" rel="noopener noreferrer">${MBI.ext}<span>${x[0]}</span></a>`).join('')}</div></div></article>`}
+function lnkView(){
+  view.className='view listv lnkv';crumbs([{t:'Önemli Linkler'}]);
+  setNav(`<span class="hint">Bağlantılar MEB'in resmî sayfalarını açar · Puan hesaplayıcı internetsiz çalışır</span>`);
+  view.innerHTML=`<div class="wrap">
+   <div class="phead"><div class="pic">${LI.link.replace(/stroke="#fff"/,'stroke="currentColor"')}</div><div><h2>Önemli Linkler</h2><p>LGS ile ilgili resmî sayfalar ve puan hesaplayıcı tek yerde. Bağlantılar ${LNK.kontrol} tarihinde denetlendi.</p></div>
+    <div class="mb-acts"><button class="b3" id="mbPr">${MBI.print}Yazdır</button><button class="b3" id="mbSv">${MBI.save}Kaydet</button><button class="b3" id="mbWd">${MBI.word}Word</button><button class="b3 pri" id="mbSh">${MBI.share}Paylaş</button></div></div>
+   <div class="mb-grid g3">${LNK.kart.map(lnkCard).join('')}</div>
+   <div class="mb-note">${MBI.info}<span>Bağlantılar için internet gerekir. Taban puanlar ve yüzdelik dilimler her yıl değişir; tercihte her zaman <b>Rota Maarif</b>'teki güncel bilgiye bakın.</span></div></div>`;
+  $$('a.mb-ln',view).forEach(a=>a.addEventListener('click',()=>{if(navigator.onLine===false)toast('İnternet bağlantısı yok; sayfa açılamayabilir','bad')}));
+  $$('button.mb-ln',view).forEach(b=>b.onclick=()=>b.dataset.act==='taban'?go('taban'):b.dataset.act==='hesap'?hesapModal():hesapBilgi());
+  $('#mbPr').onclick=mebPrint;$('#mbSv').onclick=()=>mebDown('html');$('#mbWd').onclick=()=>mebDown('doc');$('#mbSh').onclick=mebShare;
+  requestAnimationFrame(fitHome);
+}
+let HS=LNK.ders.map(()=>[0,0]);
+function hesapCalc(){let w=0,tn=0;const nets=LNK.ders.map(([n,q,k],i)=>{const v=HS[i][0]-HS[i][1]/3;tn+=v;w+=v*k;return v});const p=LNK.taban+w;return {nets,tn,p:p>499.9?500:Math.max(0,p)}}
+function hesapModal(){
+  const m=openModal('LGS Puan Hesapla',LI.calc.replace(/stroke="#fff"/,'stroke="currentColor"').replace('fill="rgba(255,255,255,.2)"','fill="none"'),`<div class="hs-grid"><span class="h">Ders</span><span class="h">Soru</span><span class="h">Doğru</span><span class="h">Yanlış</span><span class="h">Net</span>
+   ${LNK.ders.map(([n,q],i)=>`<span class="hs-ders">${n}</span><span class="hs-n">${q}</span>${[0,1].map(j=>`<div class="hs-st"><button class="b3" data-i="${i}" data-j="${j}" data-d="-1">−</button><b id="hs${i}_${j}">0</b><button class="b3" data-i="${i}" data-j="${j}" data-d="1">+</button></div>`).join('')}<span class="hs-net" id="hn${i}">0</span>`).join('')}</div>
+   <div class="hs-sum"><div class="hs-box"><small>Toplam net</small><b id="hsT">0</b></div><div class="hs-box big"><small>Tahmini LGS puanı</small><b id="hsP">0</b></div></div>
+   <p class="hs-note">3 yanlış 1 doğruyu götürür. Puan, 2024 sonuçlarından hesaplanmış yaklaşık katsayılarla tahmin edilir; MEB gerçek puanı o yılın ortalamasına göre hesaplar.</p>
+   <div class="mfoot"><button class="b3" id="hsR">Sıfırla</button><button class="b3 pri" id="hsF">Tümü doğru</button></div>`,{wide:true});
+  const fmt=v=>(Math.round(v*100)/100).toLocaleString('tr-TR');
+  const upd=()=>{const r=hesapCalc();LNK.ders.forEach((d,i)=>{$('#hs'+i+'_0',m).textContent=HS[i][0];$('#hs'+i+'_1',m).textContent=HS[i][1];$('#hn'+i,m).textContent=fmt(r.nets[i])});$('#hsT',m).textContent=fmt(r.tn);$('#hsP',m).textContent=fmt(r.p)};
+  $$('.hs-st .b3',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j,q=LNK.ders[i][1];let v=HS[i][j]+(+b.dataset.d);
+    if(v<0)v=0;if(v+HS[i][1-j]>q){toast('Doğru + yanlış, soru sayısını geçemez','bad');return}HS[i][j]=v;upd()});
+  $('#hsR',m).onclick=()=>{HS=LNK.ders.map(()=>[0,0]);upd()};$('#hsF',m).onclick=()=>{HS=LNK.ders.map(d=>[d[1],0]);upd()};
+  upd();
+}
+function hesapBilgi(){openModal('LGS puanı nasıl hesaplanır?',MBI.info,`<div class="mb-share"><p class="note" style="font-size:1rem;line-height:1.5;text-align:left">
+ <b>1. Net:</b> Her derste <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru puanı düşürmez.<br>
+ <b>2. Ağırlık:</b> Türkçe, Matematik ve Fen Bilimleri netleri daha çok puan getirir. İnkılap Tarihi, Din Kültürü ve Yabancı Dil netleri daha az puan getirir.<br>
+ <b>3. Puan:</b> MEB, netleri o yılki tüm öğrencilerin ortalamasına göre standart puana çevirir. En yüksek puan 500'dür.<br>
+ <b>4. Yüzdelik dilim:</b> Öğrencinin Türkiye genelindeki sırasını gösterir. Tercihte okulların yüzdelik dilimine bakılır.</p>
+ <div class="mfoot one"><button class="b3 pri" id="hbGo">Hesaplayıcıyı aç</button></div></div>`);$('#hbGo').onclick=()=>{closeModal();hesapModal()}}
+const MBI={
+ globe:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg>',
+ book:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M24 12c-5-3-12-4-18-2v26c6-2 13-1 18 2zM24 12c5-3 12-4 18-2v26c-6-2-13-1-18 2z" fill="rgba(255,255,255,.2)"/></svg>',
+ exam:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="7" width="28" height="35" rx="4" fill="rgba(255,255,255,.2)"/><path d="M17 17l3 3 6-6M17 28h14M17 34h9"/></svg>',
+ star:'<svg viewBox="0 0 48 48"><polygon fill="#fff" points="24,4 28.6,12.9 38.1,10.9 36.1,20.4 45,24 36.1,27.6 38.1,37.1 28.6,35.1 24,44 19.4,35.1 9.9,37.1 11.9,27.6 3,24 11.9,20.4 9.9,10.9 19.4,12.9"/><circle cx="24" cy="24" r="7" fill="rgba(0,0,0,.18)"/></svg>',
+ clock:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="8" y="10" width="32" height="30" rx="5" fill="rgba(255,255,255,.2)"/><path d="M8 19h32M16 6v8M32 6v8"/><path d="M17 27h4M27 27h4M17 33h4"/></svg>',
+ tr:'<svg viewBox="0 0 48 48"><path d="M24 13c-5-3-12-4-18-2v26c6-2 13-1 18 2zM24 13c5-3 12-4 18-2v26c-6-2-13-1-18 2z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><text x="14" y="30" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Georgia,serif">A</text><text x="34" y="30" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Georgia,serif">ç</text></svg>',
+ mat:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M10 15h10M15 10v10M28 15h10M10 33l8 8M18 33l-8 8M28 34h10M28 40h10"/></svg>',
+ fen:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 18V6"/><path d="M14 31h20" /><circle cx="21" cy="36" r="2" fill="#fff"/><circle cx="28" cy="34" r="1.6" fill="#fff"/></svg>',
+ ink:'<svg viewBox="0 0 48 48"><path d="M10 6v38" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="11" y="8" width="30" height="20" rx="2" fill="#fff"/><circle cx="23" cy="18" r="6" fill="#9b1c1c"/><circle cx="25" cy="18" r="4.8" fill="#fff"/><polygon fill="#9b1c1c" points="31,14.5 31.9,17 34.5,17 32.4,18.6 33.2,21.1 31,19.6 28.8,21.1 29.6,18.6 27.5,17 30.1,17"/></svg>',
+ dkab:'<svg viewBox="0 0 48 48" fill="#fff"><rect x="6" y="14" width="4" height="28" rx="1"/><path d="M5.5 14L8 6l2.5 8z"/><rect x="38" y="14" width="4" height="28" rx="1"/><path d="M37.5 14L40 6l2.5 8z"/><path d="M13 42V30c0-8 5-13 11-15 6 2 11 7 11 15v12z" fill="rgba(255,255,255,.9)"/><path d="M24 11v4" stroke="#fff" stroke-width="2"/><path d="M21 42v-6a3 3 0 0 1 6 0v6z" fill="#1f7a72"/></svg>',
+ en:'<svg viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><text x="24" y="27" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">ABC</text></svg>',
+ check:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17" fill="rgba(255,255,255,.2)"/><path d="M15 24l6 6 12-12"/></svg>',
+ bank:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="9" y="8" width="22" height="30" rx="3" fill="rgba(255,255,255,.2)"/><rect x="17" y="12" width="22" height="30" rx="3" fill="rgba(255,255,255,.25)"/><path d="M23 22h10M23 28h10M23 34h6" stroke-linecap="round"/></svg>',
+ phone:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="14" y="5" width="20" height="38" rx="4" fill="rgba(255,255,255,.2)"/><path d="M21 37h6"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
+ save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>',
+ word:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M8.5 11l1.5 6 2-4.5 2 4.5 1.5-6"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
+};
+function mebDoc(word){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const sec=(h,L)=>`<h2>${h}</h2><table><tr><th style="width:30%">Kaynak</th><th style="width:22%">Bağlantı</th><th>Adres</th></tr>${L.map(k=>k.l.map((x,j)=>`<tr>${j?'':`<td rowspan="${k.l.length}"><b>${esc(k.t)}</b><br><small>${esc(k.s)}</small></td>`}<td>${esc(x[0])}</td><td><a href="${x[1]}">${x[1]}</a></td></tr>`).join('')).join('')}</table>`;
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>LGS Önemli Linkler</title><style>
+@page{size:A4;margin:14mm}body{font-family:Arial,"DejaVu Sans",sans-serif;color:#15262b;font-size:10.5pt;margin:${word?'0':'24px'}}
+h1{font-size:17pt;margin:0 0 2px;color:#16767f}h2{font-size:12.5pt;margin:16px 0 6px;padding:4px 10px;background:#e2eff0;border-left:5px solid #16767f;border-radius:4px}
+.s{color:#5b6b70;margin:0 0 6px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #c9d6d8;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f2f7f7}
+a{color:#1f5fbf;word-break:break-all}small{color:#5b6b70}.f{margin-top:14px;font-size:9pt;color:#5b6b70;border-top:1px solid #c9d6d8;padding-top:6px}</style></head><body>
+<h1>LGS · Önemli Linkler</h1><p class="s">Resmî bağlantılar · Denetim tarihi: ${LNK.kontrol}</p>
+${sec('Önemli Linkler',LNKX())}
+<p class="f">Taban puanlar her yıl değişir; güncel bilgi için Rota Maarif'e bakın. Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p></body></html>`;
+}
+function mebPrint(){
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
+  const d=f.contentWindow.document;d.open();d.write(mebDoc(false));d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Yazdırma açılamadı','bad')}setTimeout(()=>f.remove(),60000)},300);
+}
+function mebDown(kind){
+  const word=kind==='doc',html=word?mebDoc(true).replace('<html lang="tr">','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr">'):mebDoc(false);
+  const bl=new Blob(['\ufeff'+html],{type:word?'application/msword':'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='LGS_Onemli_Linkler.'+(word?'doc':'html');document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(word?'Word dosyası İndirilenler klasörüne kaydedildi':'Liste İndirilenler klasörüne kaydedildi','ok');
+}
+function mebText(){
+  return 'LGS · Önemli Linkler (resmî bağlantılar)\n\n'+LNKX().map(k=>'• '+k.t+' ('+k.s+')\n'+k.l.map(x=>'   '+x[0]+': '+x[1]).join('\n')).join('\n');
+}
+function mebShare(){
+  const txt=mebText();
+  if(navigator.share){navigator.share({title:'LGS Önemli Linkler',text:txt}).catch(()=>{});return}
+  const m=openModal('Bağlantıları paylaş',MBI.share,`<div class="mb-share"><p class="note">Aşağıdaki listeyi kopyalayıp öğrencilere ya da veli grubuna gönderebilirsiniz.</p><textarea id="mbTx" readonly></textarea>
+   <div class="mfoot"><button class="b3" id="mbSv2">${MBI.save}Dosya olarak kaydet</button><button class="b3 pri" id="mbCp">Kopyala</button></div></div>`,{wide:true});
+  const ta=$('#mbTx',m);ta.value=txt;
+  $('#mbSv2',m).onclick=()=>mebDown('html');
+  $('#mbCp',m).onclick=()=>{const ok=()=>toast('Bağlantılar kopyalandı','ok');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopyalanamadı; metni seçip kopyalayın','bad')}});
+    else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopyalanamadı','bad')}}};
+}
+function LNKX(){return LNK.kart.map(k=>({t:k.t,s:k.s,l:k.l.filter(x=>x[1][0]!=='#')})).filter(k=>k.l.length)}
+/* /LINKLER-JS */
+/* TABAN-JS: Taban Puan Tablom (öğretmenin girdiği okullar; internetsiz, localStorage) 17 Ara 2026 */
+const TB={il:'all',yaka:'all',tur:[],metro:'all',sort:'desc',pg:0,puan:'',per:7};
+const TB_IL=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
+const TB_AN=['Adalar','Ataşehir','Beykoz','Çekmeköy','Kadıköy','Kartal','Maltepe','Pendik','Sancaktepe','Sultanbeyli','Şile','Tuzla','Ümraniye','Üsküdar'];
+const TB_AV=['Arnavutköy','Avcılar','Bağcılar','Bahçelievler','Bakırköy','Başakşehir','Bayrampaşa','Beşiktaş','Beylikdüzü','Beyoğlu','Büyükçekmece','Çatalca','Esenler','Esenyurt','Eyüpsultan','Fatih','Gaziosmanpaşa','Güngören','Kağıthane','Küçükçekmece','Sarıyer','Silivri','Sultangazi','Şişli','Zeytinburnu'];
+const TB_TUR=['Fen Lisesi','Sosyal Bilimler Lisesi','Anadolu Lisesi','Anadolu İmam Hatip Lisesi','Mesleki ve Teknik Anadolu Lisesi','Diğer'];
+const TB_TK={'Fen Lisesi':'Fen','Sosyal Bilimler Lisesi':'Sosyal Bilimler','Anadolu Lisesi':'Anadolu','Anadolu İmam Hatip Lisesi':'İmam Hatip','Mesleki ve Teknik Anadolu Lisesi':'Meslek','Diğer':'Diğer'};
+const TBI=sv('<path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3.5 2.5 8.5 2.5 12 0v-5M21 10v6"/>');
+/* Resmî hazır veri: yalnız MEB kurumlarının yayımladığı listeler */
+const TB_HAZIR=[{v:1,kaynak:'Ordu – Altınordu İlçe MEM, LGS Planlama Defteri (Kasım 2026), s.12',url:'https://altinordu.meb.gov.tr/meb_iys_dosyalar/2026_11/6aec7910cdf9f218281918_LGS_Planlama_Defteri.pdf',okullar:[{"okul": "Ordu Fen Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Fen Lisesi", "not": "", "yil": "2026", "puan": 450.99, "yuz": 2.95, "src": "r"}, {"okul": "Fatsa Fen Lisesi", "il": "Ordu", "ilce": "Fatsa", "yaka": "", "tur": "Fen Lisesi", "not": "", "yil": "2026", "puan": 432.5208, "yuz": 5.11, "src": "r"}, {"okul": "Ünye Fen Lisesi", "il": "Ordu", "ilce": "Ünye", "yaka": "", "tur": "Fen Lisesi", "not": "", "yil": "2026", "puan": 414.7612, "yuz": 7.62, "src": "r"}, {"okul": "Aybastı Fen Lisesi", "il": "Ordu", "ilce": "Aybastı", "yaka": "", "tur": "Fen Lisesi", "not": "", "yil": "2026", "puan": 339.8279, "yuz": 23.27, "src": "r"}, {"okul": "Gölköy Fen Lisesi", "il": "Ordu", "ilce": "Gölköy", "yaka": "", "tur": "Fen Lisesi", "not": "", "yil": "2026", "puan": 273.0139, "yuz": 45.01, "src": "r"}, {"okul": "Ordu Sosyal Bilimler Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Sosyal Bilimler Lisesi", "not": "", "yil": "2026", "puan": 325.204, "yuz": 27.35, "src": "r"}, {"okul": "Ordu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu Lisesi", "not": "", "yil": "2026", "puan": 343.1578, "yuz": 22.41, "src": "r"}, {"okul": "Cahit Zarifoğlu Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu Lisesi", "not": "", "yil": "2026", "puan": 387.5333, "yuz": 12.33, "src": "r"}, {"okul": "Ünye Mustafa Rakım Anadolu Lisesi", "il": "Ordu", "ilce": "Ünye", "yaka": "", "tur": "Anadolu Lisesi", "not": "", "yil": "2026", "puan": 351.2405, "yuz": 20.31, "src": "r"}, {"okul": "Turnasuyu Kız Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu Lisesi", "not": "", "yil": "2026", "puan": 146.7763, "yuz": 99.76, "src": "r"}, {"okul": "Büyükşehir Belediyesi Ordu Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 385.3896, "yuz": 12.79, "src": "r"}, {"okul": "Büyükşehir Belediyesi Ordu Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "Hazırlık sınıfı bulunan", "yil": "2026", "puan": 367.7737, "yuz": 16.45, "src": "r"}, {"okul": "Fatsa Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "Fatsa", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 236.1858, "yuz": 62.62, "src": "r"}, {"okul": "Fatsa Kız Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "Fatsa", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 272.2022, "yuz": 45.33, "src": "r"}, {"okul": "Yusuf Bahri Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "Hazırlık sınıfı bulunan", "yil": "2026", "puan": 319.1515, "yuz": 29.15, "src": "r"}, {"okul": "Yusuf Bahri Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 279.7192, "yuz": 42.2, "src": "r"}, {"okul": "Kumru Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "Kumru", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 268.3735, "yuz": 46.88, "src": "r"}, {"okul": "Ünye Anadolu İmam Hatip Lisesi", "il": "Ordu", "ilce": "Ünye", "yaka": "", "tur": "Anadolu İmam Hatip Lisesi", "not": "", "yil": "2026", "puan": 245.9684, "yuz": 47.2, "src": "r"}, {"okul": "Ordu TOBB Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Endüstriyel Otomasyon Teknolojileri Alanı", "yil": "2026", "puan": 299.5123, "yuz": 35.39, "src": "r"}, {"okul": "Ordu TOBB Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Bilişim Teknolojileri Alanı", "yil": "2026", "puan": 285.2889, "yuz": 40.33, "src": "r"}, {"okul": "Ordu TOBB Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Elektrik-Elektronik Teknolojisi Alanı", "yil": "2026", "puan": 270.0366, "yuz": 46.14, "src": "r"}, {"okul": "Ulubey Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "Ulubey", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Ulaştırma Alanı", "yil": "2026", "puan": 220.7289, "yuz": 72.62, "src": "r"}, {"okul": "Gazi Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Elektrik-Elektronik Teknolojisi Alanı", "yil": "2026", "puan": 201.8649, "yuz": 85.45, "src": "r"}, {"okul": "Mehmet Necati Vidinli Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Teknik Programı / Tesisat Teknolojisi ve İklimlendirme Alanı", "yil": "2026", "puan": 180.7085, "yuz": 95.89, "src": "r"}, {"okul": "Ünye Turizm Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "Ünye", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Meslek Programı / Yiyecek İçecek Hizmetleri Alanı", "yil": "2026", "puan": 205.484, "yuz": 83.02, "src": "r"}, {"okul": "Ünye Turizm Mesleki ve Teknik Anadolu Lisesi", "il": "Ordu", "ilce": "Ünye", "yaka": "", "tur": "Mesleki ve Teknik Anadolu Lisesi", "not": "Anadolu Meslek Programı / Konaklama ve Seyahat Hizmetleri Alanı", "yil": "2026", "puan": 201.138, "yuz": 85.92, "src": "r"}]}];
+function tbSeed(){try{const done=JSON.parse(localStorage.getItem('lgs_taban_hazir')||'{}');let a=null;
+  TB_HAZIR.forEach((h,k)=>{if(done[k]>=h.v)return;if(!a)a=JSON.parse(localStorage.getItem('lgs_taban')||'[]');h.okullar.forEach(r=>a.push({...r,kay:k}));done[k]=h.v});
+  if(a){localStorage.setItem('lgs_taban',JSON.stringify(a));localStorage.setItem('lgs_taban_hazir',JSON.stringify(done))}}catch(e){}}
+function tbAll(){try{return JSON.parse(localStorage.getItem('lgs_taban')||'[]')}catch(e){return TB_HAZIR.flatMap(h=>h.okullar)}}
+function tbPut(a){try{localStorage.setItem('lgs_taban',JSON.stringify(a))}catch(e){toast('Kaydedilemedi','bad')}}
+function tbYaka(il,ilce){if(il!=='İstanbul')return '';return TB_AN.includes(ilce)?'Anadolu':TB_AV.includes(ilce)?'Avrupa':''}
+const tbE=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const tbN=(v,d)=>v===''||v==null||isNaN(v)?'':(+v).toLocaleString('tr-TR',{minimumFractionDigits:d||2,maximumFractionDigits:d||4});
+function tbList(){const a=tbAll().map((r,i)=>({...r,_i:i}));
+  return a.filter(r=>(TB.il==='all'||r.il===TB.il)&&(TB.yaka==='all'||r.yaka===TB.yaka)&&(!TB.tur.length||TB.tur.includes(r.tur))&&(TB.metro==='all'||r.metro)).sort((x,y)=>{const a=x.puan===''?-1:+x.puan,b=y.puan===''?-1:+y.puan;return TB.sort==='asc'?a-b:b-a})}
+function tabanView(){
+  tbSeed();
+  view.className='view listv tbv';crumbs([{t:'Önemli Linkler',go:'linkler'},{t:'Taban Puan Tablom'}]);
+  setNav(`<span class="hint">Bilgiler bu tahtada saklanır · İnternet gerekmez</span>`);
+  const all=tbAll(),l=tbList(),pgs=Math.max(1,Math.ceil(l.length/TB.per));if(TB.pg>=pgs)TB.pg=pgs-1;
+  const ils=[...new Set(all.map(r=>r.il))].sort((a,b)=>a.localeCompare(b,'tr')),hasI=all.some(r=>r.il==='İstanbul');
+  const chip=(g,v,t)=>`<button class="b3 tb-c" data-g="${g}" data-v="${tbE(v)}" aria-pressed="${g==='tur'?(v==='all'?!TB.tur.length:TB.tur.includes(v)):TB[g]===v}">${t}</button>`;
+  const p=parseFloat(String(TB.puan).replace(',','.'));
+  const rows=l.slice(TB.pg*TB.per,TB.pg*TB.per+TB.per).map((r,k)=>{const ok=!isNaN(p)&&r.puan!==''&&p>=+r.puan;
+    return `<tr class="${ok?'tb-ok':''}" data-i="${r._i}"><td>${TB.pg*TB.per+k+1}</td><td class="tb-ok-n"><b>${tbE(r.okul)}</b><small>${tbE(r.not||r.tur)}${r.src==='r'?' · <span class="tb-rs">Resmî liste</span>':''}</small></td><td>${tbE(r.il)}${r.ilce?' / '+tbE(r.ilce):''}${r.semt?' · '+tbE(r.semt):''}${r.metro?'<span class="tb-m" title="Metroya yakın">🚇</span>':''}${r.yaka?`<span class="tb-y ${r.yaka==='Anadolu'?'an':'av'}">${r.yaka} yakası</span>`:''}</td><td>${tbE(r.yil)}</td><td class="n"><b>${tbN(r.puan,4)}</b></td><td class="n">${r.yuz===''||r.yuz==null?'':'%'+tbN(r.yuz,2)}</td><td>${ok?'<span class="tb-gir">✓ Girebilir</span>':''}</td></tr>`}).join('');
+  view.innerHTML=`<div class="wrap">
+   <div class="phead"><div class="pic">${TBI}</div><div><h2>Taban Puan Tablom</h2><p>Önemli okulları Rota Maarif'ten bakarak girin. Liste bu tahtada internetsiz saklanır. İstanbul'da ilçeye göre yaka kendiliğinden yazılır.</p></div>
+    <div class="mb-acts"><button class="b3 pri" id="tbAdd">＋ Okul ekle</button><button class="b3" id="tbPr" ${all.length?'':'disabled'}>${HZI.print}Yazdır</button><button class="b3" id="tbMore">${HZI.save}Yedekle</button></div></div>
+   ${all.length?`<div class="tb-bar">
+     <div class="tb-f"><span>İl</span><select id="tbIl"><option value="all">Tüm iller (${ils.length})</option>${ils.map(x=>`<option ${TB.il===x?'selected':''}>${tbE(x)}</option>`).join('')}</select></div>
+     ${hasI&&(TB.il==='all'||TB.il==='İstanbul')?`<div class="tb-f"><span>Yaka</span>${chip('yaka','all','Tümü')}${chip('yaka','Anadolu','Anadolu')}${chip('yaka','Avrupa','Avrupa')}</div>`:''}
+     <div class="tb-f"><span>Ulaşım</span>${chip('metro','all','Hepsi')}${chip('metro','1','🚇 Metroya yakın')}</div>
+     <div class="tb-f"><span>Sıralama</span>${chip('sort','desc','Yüksekten düşüğe ↓')}${chip('sort','asc','Düşükten yükseğe ↑')}</div>
+     <div class="tb-f tb-p"><span>Öğrencinin puanı</span><input id="tbPuan" inputmode="decimal" placeholder="ör. 412,5" value="${tbE(TB.puan)}"></div>
+     <div class="tb-f tb-tur"><span>Okul türü</span>${chip('tur','all','Hepsi')}${TB_TUR.map(x=>chip('tur',x,TB_TK[x])).join('')}<small>Birden çok tür seçilebilir</small></div></div>
+    <table class="tb-t"><thead><tr><th>#</th><th>Okul</th><th>İl / İlçe / Semt</th><th>Yıl</th><th class="n">Taban puan</th><th class="n">Yüzdelik</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="tb-none">Bu seçime uyan okul yok.</td></tr>'}</tbody></table>
+    <div class="tb-pg"><button class="b3" id="tbP" ${TB.pg?'':'disabled'}>${IC.prev}</button><span>${l.length} okul · Sayfa ${TB.pg+1} / ${pgs} · Satıra dokunup düzenleyin</span><button class="b3" id="tbN" ${TB.pg<pgs-1?'':'disabled'}>${IC.next}</button></div>`
+   :`<div class="tb-empty"><div class="tb-ei">${TBI}</div><h3>Henüz okul eklenmedi</h3><p>1. Rota Maarif'te okulu bulun. 2. <b>Okul ekle</b>'ye basıp il, ilçe, okul adı, tür, yıl, taban puan ve yüzdeliği yazın. 3. Öğrencinin puanını girince girebileceği okullar yeşil görünür.</p>
+     <div class="tb-ea"><button class="b3 pri" id="tbAdd2">＋ İlk okulu ekle</button><a class="b3" href="https://rotamaarif.meb.gov.tr/" target="_blank" rel="noopener noreferrer">Rota Maarif'i aç</a></div></div>`}</div>`;
+  const re=()=>tabanView();
+  $('#tbAdd').onclick=()=>tbForm(-1);if($('#tbAdd2'))$('#tbAdd2').onclick=()=>tbForm(-1);
+  $('#tbPr').onclick=tbPrint;$('#tbMore').onclick=tbBackup;
+  if($('#tbIl'))$('#tbIl').onchange=e=>{TB.il=e.target.value;if(TB.il!=='İstanbul'&&TB.il!=='all')TB.yaka='all';TB.pg=0;re()};
+  $$('.tb-c',view).forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;
+    if(g==='tur'){if(v==='all')TB.tur=[];else TB.tur=TB.tur.includes(v)?TB.tur.filter(x=>x!==v):[...TB.tur,v]}else TB[g]=v;TB.pg=0;re()});
+  if($('#tbPuan')){const i=$('#tbPuan');i.onchange=()=>{TB.puan=i.value.trim();re()};i.onkeydown=e=>{if(e.key==='Enter')i.blur()}}
+  if($('#tbP'))$('#tbP').onclick=()=>{TB.pg--;re()};if($('#tbN'))$('#tbN').onclick=()=>{TB.pg++;re()};
+  $$('.tb-t tbody tr[data-i]',view).forEach(t=>t.onclick=()=>tbForm(+t.dataset.i));
+  requestAnimationFrame(fitHome);
+}
+function tbForm(i){
+  const a=tbAll(),r=i>=0?a[i]:{il:TB.il!=='all'?TB.il:'',ilce:'',okul:'',tur:'Anadolu Lisesi',yil:String(new Date().getFullYear()>2026?2026:new Date().getFullYear()),puan:'',yuz:''};
+  const ilceF=il=>il==='İstanbul'?`<select id="tfIlce"><option value="">İlçe seçin</option><optgroup label="Anadolu yakası">${TB_AN.map(x=>`<option ${r.ilce===x?'selected':''}>${x}</option>`).join('')}</optgroup><optgroup label="Avrupa yakası">${TB_AV.map(x=>`<option ${r.ilce===x?'selected':''}>${x}</option>`).join('')}</optgroup></select>`:`<input id="tfIlce" value="${tbE(r.ilce)}" placeholder="İlçe (isteğe bağlı)">`;
+  const m=openModal(i>=0?'Okulu düzenle':'Okul ekle',TBI,`<div class="tb-form">
+   <label class="w2">Okul adı<input id="tfOkul" value="${tbE(r.okul)}" placeholder="ör. Atatürk Fen Lisesi"></label>
+   <label>İl<select id="tfIl"><option value="">İl seçin</option>${TB_IL.map(x=>`<option ${r.il===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label><span>İlçe <em id="tfYaka"></em></span><span id="tfIlceW">${ilceF(r.il)}</span></label>
+   <label>Semt / mahalle (isteğe bağlı)<input id="tfSemt" value="${tbE(r.semt||'')}" placeholder="ör. Moda"></label>
+   <label class="tb-mc"><span>Ulaşım</span><span class="tb-mrow"><input type="checkbox" id="tfMetro" ${r.metro?'checked':''}> 🚇 Metroya / raylı sisteme yakın</span></label>
+   <label class="w2">Program / alan (isteğe bağlı)<input id="tfNot" value="${tbE(r.not||'')}" placeholder="ör. Hazırlık sınıfı bulunan, Bilişim Teknolojileri Alanı"></label>
+   <label>Okul türü<select id="tfTur">${TB_TUR.map(x=>`<option ${r.tur===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label>Yıl<input id="tfYil" inputmode="numeric" value="${tbE(r.yil)}"></label>
+   <label>Taban puan<input id="tfPuan" inputmode="decimal" value="${tbE(r.puan===''?'':String(r.puan).replace('.',','))}" placeholder="ör. 455,2154"></label>
+   <label>Yüzdelik dilim (%)<input id="tfYuz" inputmode="decimal" value="${tbE(r.yuz===''||r.yuz==null?'':String(r.yuz).replace('.',','))}" placeholder="ör. 2,35"></label>
+   <div class="mfoot w2">${i>=0?`<button class="b3" id="tfDel">Sil</button>`:`<button class="b3" id="tfCan">Vazgeç</button>`}<button class="b3 pri" id="tfOk">Kaydet</button></div></div>`,{wide:true});
+  const yk=()=>{const y=tbYaka($('#tfIl',m).value,$('#tfIlce',m).value);$('#tfYaka',m).textContent=y?'· '+y+' yakası':''};
+  $('#tfIl',m).onchange=()=>{r.il=$('#tfIl',m).value;r.ilce='';$('#tfIlceW',m).innerHTML=ilceF(r.il);$('#tfIlce',m).onchange=yk;yk()};
+  $('#tfIlce',m).onchange=yk;yk();
+  const num=v=>{v=String(v).trim().replace(/\s/g,'').replace(',','.');return v===''?'':(isNaN(+v)?null:+v)};
+  $('#tfOk',m).onclick=()=>{const o={okul:$('#tfOkul',m).value.trim(),il:$('#tfIl',m).value,ilce:$('#tfIlce',m).value.trim(),tur:$('#tfTur',m).value,yil:$('#tfYil',m).value.trim(),puan:num($('#tfPuan',m).value),yuz:num($('#tfYuz',m).value),not:$('#tfNot',m).value.trim(),semt:$('#tfSemt',m).value.trim(),metro:$('#tfMetro',m).checked};
+    if(!o.okul||!o.il){toast('Okul adı ve il gerekli','bad');return}
+    if(o.puan===null||o.yuz===null||(o.puan!==''&&(o.puan<0||o.puan>500))){toast('Puanı ya da yüzdeliği kontrol edin','bad');return}
+    o.yaka=tbYaka(o.il,o.ilce);if(i>=0&&r.src==='r'&&o.puan===r.puan&&o.yuz===r.yuz&&o.okul===r.okul){o.src='r';o.kay=r.kay}if(!o.metro)delete o.metro;if(!o.semt)delete o.semt;if(i>=0)a[i]=o;else a.push(o);tbPut(a);closeModal();toast(i>=0?'Okul güncellendi':'Okul eklendi','ok');tabanView()};
+  if($('#tfDel',m))$('#tfDel',m).onclick=()=>{if($('#tfDel',m).dataset.s){a.splice(i,1);tbPut(a);closeModal();toast('Okul silindi','ok');tabanView()}else{$('#tfDel',m).dataset.s=1;$('#tfDel',m).textContent='Silmek için tekrar basın'}};
+  if($('#tfCan',m))$('#tfCan',m).onclick=closeModal;
+}
+function tbDoc(){
+  const l=tbList(),p=parseFloat(String(TB.puan).replace(',','.'));
+  const f=[TB.il!=='all'?TB.il:'Tüm iller',TB.yaka!=='all'?TB.yaka+' yakası':'',TB.tur.length?TB.tur.map(x=>TB_TK[x]).join(' + '):'',TB.metro!=='all'?'Metroya yakın':'',TB.sort==='asc'?'Düşükten yükseğe':'Yüksekten düşüğe'].filter(Boolean).join(' · ');
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>LGS_Taban_Puanlari</title><style>@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans",sans-serif;font-size:10pt;color:#111;margin:0}
+h1{font-size:14pt;text-align:center;margin:0 0 2px}.s{text-align:center;color:#444;margin:0 0 8px;font-size:9pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;text-align:left}th{background:#eee}td.n,th.n{text-align:right}tr.ok td{background:#e3f3e6}
+.ft{margin-top:10px;font-size:8.5pt;color:#444;border-top:1px solid #999;padding-top:4px;text-align:center}.by{text-align:center;font-size:10pt;margin:3px 0 0}</style></head><body>
+<h1>LGS Taban Puanları</h1><p class="s">${tbE(f)}${!isNaN(p)?' · Öğrenci puanı: '+tbN(p)+' (yeşil satırlar girilebilir)':''} · ${new Date().toLocaleDateString('tr-TR')}</p>
+<table><tr><th>#</th><th>Okul</th><th>Tür</th><th>İl / İlçe / Semt</th>${l.some(r=>r.yaka)?'<th>Yaka</th>':''}<th>Yıl</th><th class="n">Taban puan</th><th class="n">Yüzdelik</th></tr>
+${l.map((r,k)=>`<tr class="${!isNaN(p)&&r.puan!==''&&p>=+r.puan?'ok':''}"><td>${k+1}</td><td>${tbE(r.okul)}</td><td>${tbE(r.not||r.tur)}</td><td>${tbE(r.il)}${r.ilce?' / '+tbE(r.ilce):''}${r.semt?' / '+tbE(r.semt):''}${r.metro?' (metroya yakın)':''}</td>${l.some(r=>r.yaka)?`<td>${tbE(r.yaka)}</td>`:''}<td>${tbE(r.yil)}</td><td class="n">${tbN(r.puan,4)}</td><td class="n">${r.yuz===''?'':'%'+tbN(r.yuz,2)}</td></tr>`).join('')}</table>
+<p class="ft">${l.some(r=>r.src==='r')?'Ordu verileri: '+TB_HAZIR[0].kaynak+'. Diğer bilgiler':'Bilgiler'} Rota Maarif'ten öğretmen tarafından girilmiştir. Tercihte güncel bilgi için rotamaarif.meb.gov.tr adresine bakın.</p>${HZBY}</body></html>`}
+function tbPrint(){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
+  const d=f.contentWindow.document;d.open();d.write(tbDoc());d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Yazdırma açılamadı','bad')}setTimeout(()=>f.remove(),60000)},300)}
+function tbBackup(){
+  const m=openModal('Yedekle ve taşı',HZI.save,`<div class="hz-pr"><p class="note" style="font-size:1rem">Liste yalnız bu tahtada durur. Başka bir tahtaya taşımak için yedek dosyası alın, öbür tahtada "Yedeği yükle" ile açın.</p>
+   <div class="mfoot"><button class="b3" id="tbExp" ${tbAll().length?'':'disabled'}>${HZI.save}Yedek dosyası al</button><button class="b3 pri" id="tbImp">Yedeği yükle</button></div><input type="file" id="tbFile" accept=".json,application/json" hidden></div>`);
+  $('#tbExp',m).onclick=()=>{const bl=new Blob([JSON.stringify({tur:'lgs_taban',v:1,okullar:tbAll()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='LGS_Taban_Puanlarim.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Yedek İndirilenler klasörüne kaydedildi','ok')};
+  $('#tbImp',m).onclick=()=>$('#tbFile',m).click();
+  $('#tbFile',m).onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),n=(j.okullar||[]).filter(r=>r&&r.okul&&r.il);if(!n.length)throw 0;
+    const a=tbAll(),key=r=>(r.okul+'|'+r.il+'|'+r.yil).toLocaleLowerCase('tr');const ks=new Set(a.map(key));let k=0;n.forEach(r=>{if(!ks.has(key(r))){r.yaka=tbYaka(r.il,r.ilce);a.push(r);k++}});tbPut(a);closeModal();toast(k+' okul eklendi','ok');tabanView()}catch(x){toast('Dosya okunamadı','bad')}};rd.readAsText(f)};
+}
+/* /TABAN-JS */
 /* ---------- boş tahta ---------- */
 function boardView(){
   view.className='view boardv';crumbs([{t:'Boş tahta'}]);
