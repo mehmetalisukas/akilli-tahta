@@ -722,6 +722,49 @@ body.focus .side{display:none}
 .sm-br.sup i{color:#b26a00}.sm-br.sup{background:#fff1dc;border-radius:10px}
 .sm-oz{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}.sm-oz img{width:100%;border-radius:10px;border:1px solid var(--line)}
 .sm-oz .sm-bub{grid-template-columns:repeat(2,auto)}.sm-oz .sm-bb{width:36px;height:36px;font-size:.85rem}
+/* ---- Optik form tasarlayıcı ---- */
+.modal.smx{width:min(1240px,97vw)}
+.smx-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.smx-l{display:flex;flex-direction:column;gap:9px;min-width:0}
+.smx-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.smx-r5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.smx-r3{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.smx .sm-lbl input,.smx .sm-lbl select,.smx-al input{min-height:40px;padding:6px 10px;font-size:.95rem}
+.sm-lbl select{font:inherit;font-size:.95rem;font-weight:500;color:var(--ink);padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--stage);min-height:40px;width:100%}
+.smx-t{font-weight:700;font-size:.9rem;color:var(--muted)}
+.smx-al{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.smx-al input{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--stage);color:var(--ink);flex:1;min-width:140px}
+.smx-ch{display:contents}
+.smx-c{border:1.5px solid var(--line);background:var(--stage);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.smx-c[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.smx-lg{display:flex;align-items:center;gap:6px}.smx-lg .b3{min-height:40px;width:44px;padding:0}
+.smx-li{width:40px;height:40px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden;font-size:.75rem}.smx-li img{max-width:100%;max-height:100%}
+.smx-sc{border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.smx-sh{display:flex;align-items:center;gap:10px;margin-bottom:4px}.smx-sh .b3{margin-left:auto;min-height:36px}
+.smx-st td,.smx-st th{padding:3px 6px}.smx-st input{font:inherit;font-size:.92rem;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:var(--stage);color:var(--ink)}
+.smx-st .b3{min-height:32px;padding:0 8px}
+.smx-p{background:#e9edf1;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 240px)}
+.smx-p #fxPv{flex:1;min-height:0;display:flex;justify-content:center}
+.smx-p svg{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:4px;width:100%;height:auto;max-height:calc(100vh - 300px)}
+.smx-p p{margin:0;text-align:center;color:#334}
+.smx-keys{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+.smx-keys input{letter-spacing:.18em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.smx-kt{margin-bottom:6px}
+.smx-map summary{cursor:pointer;font-weight:700;color:var(--muted)}.smx-map input{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--stage);color:var(--ink);margin-top:6px}
+.smx-ktr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sm-ktb,.smOK{min-height:36px;min-width:42px;padding:0 10px;font-weight:800}
+.smOK.sup{background:#ffd8a8}
+.smx-ms{margin:0 0 6px;font-size:.95rem}
+.smx-kot{color:var(--bad);font-weight:700}
+.smx-cel{font-size:.88rem}
+.smx-bt th small,.smx-bt td small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+.smx-ort td{background:var(--soft)}
+.smOW{font:inherit;font-size:.9rem;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--stage);color:var(--ink)}
+.modal .mfoot .b3{flex-direction:row;gap:8px}.modal .mfoot .b3 svg,.smx .b3 svg,.smx-st .b3 svg{width:22px;height:22px;flex:none}
+.mfoot.smx-f3{grid-template-columns:repeat(3,1fr)}
+.smx .sm-lbl{font-size:.82rem;gap:3px}.smx .smx-l{gap:7px}
+.smx-sc{max-height:calc(100vh - 545px);min-height:140px;overflow:auto}
+.smx-st input{padding:3px 7px}.smx-st td{height:34px}
+.smx-sh .b3{flex-direction:row;gap:6px;padding:0 12px}
+.smx .mfoot .b3{min-height:48px;height:48px}
 </style>
 <style id="merkez">#toolsR{visibility:hidden}</style>
 </head>
@@ -807,7 +850,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'1.5',build:'202612181700',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
+const APP={ver:'1.6',build:'202612181800',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1675,9 +1718,25 @@ function smTestFromCode(tam,meta){
   return{tam,kod:smKisa(tam),ids,l,eksik:l.some(x=>!x),ad:(meta&&meta.ad)||'LGS Din Kültürü ve Ahlak Bilgisi Testi',tarih:(meta&&meta.tarih)||hzDate()};
 }
 function smReg(pr,ad){if(!pr||!pr.tam)return;const d=smDB();if(!d.tests[pr.kod]){d.tests[pr.kod]={tam:pr.tam,ad:ad||'LGS Din Kültürü ve Ahlak Bilgisi Testi',tarih:hzDate(),n:pr.l.length,ts:Date.now()};smSave(d)}}
-function smTest(kod){const d=smDB(),t=d.tests[kod];if(!t)return null;const x=smTestFromCode(t.tam,t);return x}
-/* puanlama: '.' boş, '*' çift işaret (yanlış sayılır) */
-function smPuan(t,cev){let D=0,Y=0,B=0;const s=String(cev||'');t.l.forEach((q,i)=>{const c=s[i]||'.';if(!q)return;if(c==='.'||c===' ')B++;else if(c===q.a)D++;else Y++});const net=D-Y/3;return{D,Y,B,net,puan:t.l.length?net*100/t.l.length:0}}
+function smTest(kod){const d=smDB(),t=d.tests[kod];if(!t)return null;if(t.tip==='form')return smFTest(kod,t);const x=smTestFromCode(t.tam,t);if(x){x.sik=4;x.yg=3;x.kt=0;x.si=x.l.map(()=>0)}return x}
+/* tasarlanmış optik sınav: bölümler, kitapçıklar, kendi cevap anahtarı */
+function smFTest(kod,t){const f=t.f,K=t.key||{},ka=K.A||'',l=[],si=[];let i=0;
+  f.sec.forEach((s,j)=>{for(let k=0;k<s.n;k++,i++){l.push(ka[i]&&ka[i]!=='.'?{a:ka[i],k:s.ad||('Bölüm '+(j+1)),sj:j}:null);si.push(j)}});
+  return{tip:'form',kod,ad:t.ad,tarih:t.tarih,tam:'',l,si,f,sec:f.sec,sik:f.sik||4,yg:f.yg==null?3:f.yg,kt:f.kt||0,keys:K,map:t.map||{}}}
+const smHarf=t=>'ABCDE'.slice(0,(t&&t.sik)||4);
+const smKts=t=>'ABCD'.slice(0,(t&&t.kt)||0);
+/* kayıtlı cevap: 'ABCD.' (A kitapçığı) ya da 'B|ABCD.' */
+function smAyir(v){v=String(v||'');const m=/^([A-D])\|/.exec(v);return m?{kt:m[1],c:v.slice(2)}:{kt:'A',c:v}}
+function smBirles(kt,c){c=String(c||'');return !c.replace(/\./g,'')?'':(kt&&kt!=='A'?kt+'|':'')+c}
+/* A sırasına çevir (B kitapçığının A karşılıkları girilmişse); çevrilemezse null */
+function smCevA(t,v){const{kt,c}=smAyir(v);if(kt==='A')return c;const m=(t.map||{})[kt];if(!m||!m.length)return null;const a=Array(t.l.length).fill('.');for(let j=0;j<c.length;j++){const i=m[j];if(i>=0&&i<a.length)a[i]=c[j]}return a.join('').replace(/\.+$/,'')}
+function smKeyAt(t,kt,i){if(kt==='A'){const q=t.l[i];return q?q.a:''}const k=((t.keys||{})[kt])||'';return k[i]&&k[i]!=='.'?k[i]:''}
+/* puanlama: '.' boş, '*' çift işaret (yanlış sayılır); yg: kaç yanlış bir doğruyu götürür (0: götürmez); bölüm netleri ve ağırlıklı puan */
+function smPuan(t,cev){const A=smCevA(t,cev),ay=smAyir(cev),kt=A!=null?'A':ay.kt,s=A!=null?A:ay.c,S=(t.sec||[{n:t.l.length}]).map(()=>({D:0,Y:0,B:0,n:0}));let D=0,Y=0,B=0;
+  t.l.forEach((_,i)=>{const k=smKeyAt(t,kt,i);if(!k)return;const c=s[i]||'.',b=S[t.si?t.si[i]:0]||S[0];b.n++;if(c==='.'||c===' '){B++;b.B++}else if(c===k){D++;b.D++}else{Y++;b.Y++}});
+  const yg=t.yg==null?3:t.yg,nt=(d,y)=>yg?d-y/yg:d;S.forEach(b=>b.net=nt(b.D,b.Y));const net=nt(D,Y);
+  let pw=0,tw=0;S.forEach((b,j)=>{const w=t.sec&&t.sec[j]?(+t.sec[j].w||1):1;pw+=w*Math.max(0,b.net);tw+=w*b.n});
+  return{D,Y,B,net,puan:tw?pw*100/tw:0,sec:S,kt:ay.kt}}
 const smN=(v,d=2)=>(Math.round(v*100)/100).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:d});
 const smE=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function smUid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
@@ -1907,7 +1966,7 @@ function smView(){
       return `<tr><td><b class="sm-kod">${k}</b></td><td>${smE(t.ad)}</td><td>${t.n}</td><td>${smE(t.tarih)}</td><td>${sn.length?sn.map(smE).join(', '):'<span class="sm-mut">Henüz yok</span>'}</td>
        <td class="sm-act sm-act2"><button class="b3 pri" data-a="gir" data-k="${k}">${SMI.edit}Sonuç gir</button><button class="b3" data-a="rap" data-k="${k}" ${sn.length?'':'disabled'}>${SMI.chart}Rapor</button><button class="b3" data-a="opt" data-k="${k}">${SMI.form}Optik form</button><button class="b3" data-a="key" data-k="${k}">${SMI.key}Anahtar</button><button class="b3 sm-del" data-a="sil" data-k="${k}" title="Sil">${IC.trash}</button></td></tr>`}).join('')}</tbody></table>
       ${pgs>1?`<div class="sm-pg"><button class="b3" id="smP" ${SM.pg?'':'disabled'}>${IC.prev}</button><span>Sayfa ${SM.pg+1} / ${pgs}</span><button class="b3" id="smN" ${SM.pg<pgs-1?'':'disabled'}>${IC.next}</button></div>`:''}`
-     :`<div class="sm-empty"><div class="sm-ei">${HZI.print}</div><h3>Henüz test yok</h3><p>Soru Havuzu'nda <b>Yazdırılabilir test</b> ile bir test yazdırdığınızda ya da kaydettiğinizde test buraya kendiliğinden eklenir. Başka bilgisayarda hazırlanmış bir testi, cevap anahtarındaki <b>tam test kodu</b> ile ekleyebilirsiniz.</p></div>`;
+     :`<div class="sm-empty"><div class="sm-ei">${HZI.print}</div><h3>Henüz test yok</h3><p>Soru Havuzu'nda <b>Yazdırılabilir test</b> ile bir test yazdırdığınızda ya da kaydettiğinizde test buraya kendiliğinden eklenir. Başka bilgisayarda hazırlanmış bir testi, cevap anahtarındaki <b>tam test kodu</b> ile ekleyebilirsiniz. Kendi sınavınız ya da bir LGS denemesi için <b>Optik form tasarla</b>'ya basın.</p></div>`;
   }else{
     const S=d.siniflar,P2=8,pgs=Math.max(1,Math.ceil((S.length+1)/P2));if(SM.pg>=pgs)SM.pg=pgs-1;
     const items=[...S.map(s=>`<button class="sm-card" data-s="${s.id}"><span class="sm-ci">${SMI.cls}</span><b>${smE(s.ad)}</b><small>${s.ogr.length} öğrenci</small></button>`),`<button class="sm-card sm-new" id="smNewS"><span class="sm-ci">${SMI.add}</span><b>Yeni sınıf</b><small>8/A gibi</small></button>`];
@@ -1916,12 +1975,12 @@ function smView(){
   view.innerHTML=`<div class="wrap">
    <div class="phead"><div class="pic">${SMI.chart}</div><div><h2>Sınav Merkezi</h2><p>Testleriniz, sınıflarınız ve sonuçlarınız. Öğrenci listelerini Excel, Word, PDF ya da elle ekleyin; cevapları optik formdan okutun ya da elle girin; sonuç, karne ve soru analizini yazdırın.</p></div><span></span></div>
    <div class="sm-bar"><div class="sm-tabs">${tab('test','Testlerim',tests.length)}${tab('sinif','Sınıflarım',d.siniflar.length)}</div>
-    <div class="sm-tools">${SM.tab==='test'?`<button class="b3" id="smHv">${IC.pool}Havuzdan yeni test</button><button class="b3" id="smKod">${SMI.key}Kodla test ekle</button>`:''}<button class="b3" id="smOku">${SMI.cam}Optik oku</button><button class="b3" id="smYed">${HZI.save}Yedek</button></div></div>
+    <div class="sm-tools">${SM.tab==='test'?`<button class="b3" id="smHv">${IC.pool}Havuzdan yeni test</button><button class="b3" id="smKod">${SMI.key}Kodla test ekle</button><button class="b3" id="smTs">${SMI.form}Optik form tasarla</button>`:''}<button class="b3" id="smOku">${SMI.cam}Optik oku</button><button class="b3" id="smYed">${HZI.save}Yedek</button></div></div>
    ${body}</div>`;
   $$('.sm-tab',view).forEach(b=>b.onclick=()=>{SM.tab=b.dataset.t;SM.pg=0;smView()});
   if($('#smP'))$('#smP').onclick=()=>{SM.pg--;smView()};if($('#smN'))$('#smN').onclick=()=>{SM.pg++;smView()};
   if($('#smHv'))$('#smHv').onclick=()=>go('havuz');
-  if($('#smKod'))$('#smKod').onclick=smKodEkle;
+  if($('#smKod'))$('#smKod').onclick=smKodEkle;if($('#smTs'))$('#smTs').onclick=()=>smTasarla();
   $('#smYed').onclick=smYedek;$('#smOku').onclick=()=>typeof smOptikOku==='function'?smOptikOku():toast('Optik okuma hazırlanıyor','ok');
   $$('.sm-card[data-s]',view).forEach(c=>c.onclick=()=>{SM.sinif=c.dataset.s;SM.spg=0;smView()});
   if($('#smNewS'))$('#smNewS').onclick=()=>smSinifAd();
@@ -1929,7 +1988,7 @@ function smView(){
     if(a==='gir')smSinifSec(k,sid=>{SM.giris={kod:k,sid,pg:0};smView()});
     else if(a==='rap')smSinifSec(k,sid=>{SM.rapor={kod:k,sid,tab:'liste',pg:0};smView()},true);
     else if(a==='opt')smSinifSec(k,sid=>typeof smOptikForm==='function'?smOptikForm(k,sid):toast('Optik form hazırlanıyor','ok'),false,true);
-    else if(a==='key')smAnahtar(k);
+    else if(a==='key')(smDB().tests[k].tip==='form'?smAnahtarF:smAnahtar)(k);
     else if(a==='sil'){const m=openModal('Testi sil',IC.trash,`<p style="margin:0;font-size:1.1rem">Test <b>${k}</b> ve bu teste girilmiş tüm sonuçlar silinsin mi? Bu işlem geri alınamaz.</p><div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smYes">Sil</button></div>`);
       $('#smNo',m).onclick=closeModal;$('#smYes',m).onclick=()=>{const d=smDB();delete d.tests[k];delete d.sonuc[k];smSave(d);closeModal();smView();toast('Test silindi','ok')}}});
   requestAnimationFrame(fitHome);
@@ -2028,39 +2087,43 @@ function smAnahtar(kod){
   $('#smKP',m).onclick=()=>hzPrint('key',ac());$('#smKT',m).onclick=()=>hzPrint('test',ac());
 }
 /* ---- Cevap girişi ---- */
-function smCevTemiz(v,n){return String(v).toUpperCase().replace(/[ÇĞİÖŞÜ]/g,c=>({'Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ş':'S','Ü':'U'})[c]).replace(/[^ABCD.*\- _]/g,'').replace(/[\-_ ]/g,'.').slice(0,n)}
+function smCevTemiz(v,n,sik){return String(v).toUpperCase().replace(/[ÇĞİÖŞÜ]/g,c=>({'Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ş':'S','Ü':'U'})[c]).replace(sik===5?/[^ABCDE.*\- _]/g:/[^ABCD.*\- _]/g,'').replace(/[\-_ ]/g,'.').slice(0,n)}
 function smGiris(){
   const g=SM.giris,d=smDB(),t=smTest(g.kod),s=d.siniflar.find(x=>x.id===g.sid);if(!t||!s){SM.giris=null;return smView()}
   const so=(d.sonuc[g.kod]||{})[g.sid]||{},L=smSortOgr(s.ogr),PER=8,pgs=Math.max(1,Math.ceil(L.length/PER));if(g.pg>=pgs)g.pg=pgs-1;
   view.className='view listv smv';crumbs([{t:'Sınav Merkezi',go:'sinav'},{t:`${t.kod} · ${s.ad}`},{t:'Sonuç girişi'}]);
-  setNav(`<button class="b3 navb" id="smBk">${IC.prev}Testlerim</button><span class="hint">Cevapları sırayla yazın: A, B, C, D · boş için nokta (.) · çift işaret için yıldız (*)</span><button class="b3 navb pri" id="smRp">${SMI.chart}Rapor</button>`);
+  setNav(`<button class="b3 navb" id="smBk">${IC.prev}Testlerim</button><span class="hint">Cevapları sırayla yazın: ${smHarf(t).split('').join(', ')} · boş için nokta (.) · çift işaret için yıldız (*)</span><button class="b3 navb pri" id="smRp">${SMI.chart}Rapor</button>`);
   const girilen=L.filter(o=>so[o.id]).length;
-  const row=(o,i)=>{const c=so[o.id]||'',p=c?smPuan(t,c):null;return `<tr><td>${g.pg*PER+i+1}</td><td><b>${smE(o.no)}</b></td><td class="sm-ad">${smE(o.ad)}</td>
+  const KTS=smKts(t);
+  const row=(o,i)=>{const v=so[o.id]||'',ay=smAyir(v),c=ay.c,p=v?smPuan(t,v):null;return `<tr><td>${g.pg*PER+i+1}</td><td><b>${smE(o.no)}</b></td><td class="sm-ad">${smE(o.ad)}</td>${KTS?`<td><button class="b3 sm-ktb" data-o="${o.id}" data-k="${ay.kt}" title="Kitapçık türü (değiştirmek için dokunun)">${ay.kt}</button></td>`:''}
     <td><input class="sm-cev" data-o="${o.id}" value="${smE(c)}" maxlength="${t.l.length}" autocomplete="off" spellcheck="false" placeholder="${'·'.repeat(Math.min(t.l.length,20))}"></td>
     <td class="n sm-d">${p?p.D:''}</td><td class="n sm-y">${p?p.Y:''}</td><td class="n">${p?p.B:''}</td><td class="n"><b>${p?smN(p.net):''}</b></td>
     <td class="sm-act"><button class="b3" data-t="${o.id}" title="Dokunarak gir">${IC.pen}</button>${c?`<button class="b3 sm-del" data-x="${o.id}" title="Sil">${IC.trash}</button>`:''}</td></tr>`};
-  view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${SMI.edit}</div><div><h2>Sonuç girişi · ${smE(s.ad)}</h2><p>Test <b>${t.kod}</b> · ${t.l.length} soru · ${girilen} / ${L.length} öğrencinin cevabı girildi. Her satır yazarken kaydedilir. 3 yanlış 1 doğruyu götürür.</p></div><span></span></div>
-   ${L.length?`<table class="sm-t sm-gt"><thead><tr><th style="width:5%">Sıra</th><th style="width:8%">No</th><th style="width:22%">Adı Soyadı</th><th>Cevaplar (${t.l.length})</th><th class="n" style="width:5%">D</th><th class="n" style="width:5%">Y</th><th class="n" style="width:5%">B</th><th class="n" style="width:7%">Net</th><th style="width:10%"></th></tr></thead><tbody>${L.slice(g.pg*PER,g.pg*PER+PER).map(row).join('')}</tbody></table>
+  view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${SMI.edit}</div><div><h2>Sonuç girişi · ${smE(s.ad)}</h2><p>Test <b>${t.kod}</b> · ${t.l.length} soru · ${girilen} / ${L.length} öğrencinin cevabı girildi. Her satır yazarken kaydedilir. ${t.yg?t.yg+' yanlış 1 doğruyu götürür.':'Yanlış doğruyu götürmez.'}${t.tip==='form'&&!t.l.some(Boolean)?' <b style="color:var(--bad)">Cevap anahtarı henüz girilmedi.</b>':''}</p></div><span></span></div>
+   ${L.length?`<table class="sm-t sm-gt"><thead><tr><th style="width:5%">Sıra</th><th style="width:8%">No</th><th style="width:22%">Adı Soyadı</th>${KTS?'<th style="width:7%">Kitapçık</th>':''}<th>Cevaplar (${t.l.length})</th><th class="n" style="width:5%">D</th><th class="n" style="width:5%">Y</th><th class="n" style="width:5%">B</th><th class="n" style="width:7%">Net</th><th style="width:10%"></th></tr></thead><tbody>${L.slice(g.pg*PER,g.pg*PER+PER).map(row).join('')}</tbody></table>
    ${pgs>1?`<div class="sm-pg"><button class="b3" id="smP" ${g.pg?'':'disabled'}>${IC.prev}</button><span>Sayfa ${g.pg+1} / ${pgs}</span><button class="b3" id="smN" ${g.pg<pgs-1?'':'disabled'}>${IC.next}</button></div>`:''}`
    :`<div class="sm-empty"><h3>Bu sınıfta öğrenci yok</h3><p>Önce Sınıflarım bölümünden öğrenci listesini ekleyin.</p></div>`}</div>`;
   $('#smBk').onclick=()=>{SM.giris=null;SM.tab='test';smView()};
   $('#smRp').onclick=()=>{SM.giris=null;SM.rapor={kod:g.kod,sid:g.sid,tab:'liste',pg:0};smView()};
   if($('#smP'))$('#smP').onclick=()=>{g.pg--;smGiris()};if($('#smN'))$('#smN').onclick=()=>{g.pg++;smGiris()};
   $$('.sm-cev',view).forEach(inp=>{
-    inp.oninput=()=>{const pos=inp.selectionStart;const v=smCevTemiz(inp.value,t.l.length);if(v!==inp.value){inp.value=v;try{inp.setSelectionRange(pos,pos)}catch(e){}}
-      smKaydet(g.kod,g.sid,inp.dataset.o,v);const p=smPuan(t,v),tr=inp.closest('tr'),td=tr.querySelectorAll('td.n');td[0].textContent=v?p.D:'';td[1].textContent=v?p.Y:'';td[2].textContent=v?p.B:'';td[3].innerHTML=v?'<b>'+smN(p.net)+'</b>':''};
+    inp.oninput=()=>{const pos=inp.selectionStart;const c=smCevTemiz(inp.value,t.l.length,t.sik);if(c!==inp.value){inp.value=c;try{inp.setSelectionRange(pos,pos)}catch(e){}}
+      const kb=inp.closest('tr').querySelector('.sm-ktb'),v=smBirles(kb?kb.dataset.k:'A',c);smKaydet(g.kod,g.sid,inp.dataset.o,v);const p=smPuan(t,v),tr=inp.closest('tr'),td=tr.querySelectorAll('td.n');td[0].textContent=v?p.D:'';td[1].textContent=v?p.Y:'';td[2].textContent=v?p.B:'';td[3].innerHTML=v?'<b>'+smN(p.net)+'</b>':''};
     inp.onkeydown=e=>{if(e.key==='Enter'){const all=$$('.sm-cev',view),i=all.indexOf(inp);if(all[i+1])all[i+1].focus();else inp.blur()}}});
   $$('[data-t]',view).forEach(b=>b.onclick=()=>smDokun(g.kod,g.sid,b.dataset.t));
+  $$('.sm-ktb',view).forEach(b=>b.onclick=()=>{b.dataset.k=KTS[(KTS.indexOf(b.dataset.k)+1)%KTS.length];b.textContent=b.dataset.k;const inp=b.closest('tr').querySelector('.sm-cev');if(inp.value)inp.oninput()});
   $$('[data-x]',view).forEach(b=>b.onclick=()=>{smKaydet(g.kod,g.sid,b.dataset.x,'');smGiris()});
   requestAnimationFrame(fitHome);
 }
 function smKaydet(kod,sid,oid,v){const d=smDB();d.sonuc[kod]=d.sonuc[kod]||{};const o=d.sonuc[kod][sid]=d.sonuc[kod][sid]||{};if(v)o[oid]=v;else delete o[oid];if(!Object.keys(o).length)delete d.sonuc[kod][sid];smSave(d)}
 function smDokun(kod,sid,oid){
-  const d=smDB(),t=smTest(kod),s=d.siniflar.find(x=>x.id===sid),o=s.ogr.find(x=>x.id===oid);let c=(((d.sonuc[kod]||{})[sid]||{})[oid]||'').padEnd(t.l.length,'.').split('');
-  const draw=()=>`<div class="sm-bub" style="grid-auto-flow:column;grid-template-rows:repeat(${Math.ceil(t.l.length/3)},auto)">${t.l.map((q,i)=>`<div class="sm-br"><i>${i+1}</i>${'ABCD'.split('').map(L=>`<button class="sm-bb ${c[i]===L?'on':''}" data-i="${i}" data-l="${L}">${L}</button>`).join('')}</div>`).join('')}</div>`;
+  const d=smDB(),t=smTest(kod),s=d.siniflar.find(x=>x.id===sid),o=s.ogr.find(x=>x.id===oid),ay=smAyir(((d.sonuc[kod]||{})[sid]||{})[oid]||''),HR=smHarf(t),KTS=smKts(t);let c=ay.c.padEnd(t.l.length,'.').split(''),kt=ay.kt;
+  const rows=Math.ceil(t.l.length/(t.l.length>60?4:3));
+  const draw=()=>`${KTS?`<div class="smx-ktr"><b>Kitapçık:</b>${KTS.split('').map(k=>`<button class="sm-bb ${kt===k?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>`:''}<div class="sm-bub" style="grid-auto-flow:column;grid-template-rows:repeat(${rows},auto)">${t.l.map((q,i)=>`<div class="sm-br"><i>${i+1}</i>${HR.split('').map(L=>`<button class="sm-bb ${c[i]===L?'on':''}" data-i="${i}" data-l="${L}">${L}</button>`).join('')}</div>`).join('')}</div>`;
   const m=openModal(o.ad,IC.pen,`<div class="sm-imp"><p>Öğrencinin işaretlediği şıklara dokunun. İkinci dokunuş siler.</p><div id="smBW">${draw()}</div><div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smOk">Kaydet</button></div></div>`,{wide:true});
-  const bind=()=>$$('.sm-bb',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;c[i]=c[i]===b.dataset.l?'.':b.dataset.l;$('#smBW',m).innerHTML=draw();bind()});bind();
-  $('#smNo',m).onclick=closeModal;$('#smOk',m).onclick=()=>{const v=c.join('').replace(/\.+$/,'');smKaydet(kod,sid,oid,v.replace(/\./g,'')?v:'');closeModal();smGiris()};
+  const bind=()=>{$$('.sm-bb[data-i]',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;c[i]=c[i]===b.dataset.l?'.':b.dataset.l;$('#smBW',m).innerHTML=draw();bind()});
+    $$('.sm-bb[data-k]',m).forEach(b=>b.onclick=()=>{kt=b.dataset.k;$('#smBW',m).innerHTML=draw();bind()})};bind();
+  $('#smNo',m).onclick=closeModal;$('#smOk',m).onclick=()=>{smKaydet(kod,sid,oid,smBirles(kt,c.join('').replace(/\.+$/,'')));closeModal();smGiris()};
 }
 /* ---- Yedek ---- */
 function smYedek(){
@@ -2074,30 +2137,59 @@ function smYedek(){
 }
 /* ---- Raporlar ve çıktılar ---- */
 function smHesap(kod,sid){
-  const d=smDB(),t=smTest(kod),s=d.siniflar.find(x=>x.id===sid),so=(d.sonuc[kod]||{})[sid]||{};
-  const R=smSortOgr(s.ogr).filter(o=>so[o.id]).map(o=>({...o,c:so[o.id],...smPuan(t,so[o.id])}));
+  const d=smDB(),t=smTest(kod),s=d.siniflar.find(x=>x.id===sid),so=(d.sonuc[kod]||{})[sid]||{},HR=smHarf(t),lgs=t.f&&t.f.lgs;
+  const R=smSortOgr(s.ogr).filter(o=>so[o.id]).map(o=>{const v=so[o.id],ay=smAyir(v),p=smPuan(t,v);const r={...o,v,c:ay.c,ca:smCevA(t,v),...p,kt:ay.kt};
+    if(lgs)r.lgs=Math.min(500,SMF_LGS_TABAN+p.sec.reduce((a,b,j)=>a+Math.max(0,b.net)*(+t.sec[j].w||0),0));return r});
   const sira=R.slice().sort((a,b)=>b.net-a.net);R.forEach(r=>r.sira=sira.findIndex(x=>x.net===r.net)+1);
-  const Q=t.l.map((q,i)=>{const n={A:0,B:0,C:0,D:0,bos:0,cift:0};R.forEach(r=>{const c=r.c[i]||'.';if(c==='.')n.bos++;else if(c==='*')n.cift++;else n[c]++});return{q,i,n,dog:q?n[q.a]:0,oran:R.length&&q?n[q.a]/R.length:0}});
-  const K={};Q.forEach(x=>{if(!x.q)return;const k=K[x.q.k]=K[x.q.k]||{k:x.q.k,s:0,d:0,top:0};k.s++;k.d+=x.dog;k.top+=R.length});
-  const ort=R.length?R.reduce((a,r)=>a+r.net,0)/R.length:0;
-  return{t,s,R,Q,K:Object.values(K).sort((a,b)=>a.k.localeCompare(b.k,'tr',{numeric:true})),ort,max:R.length?sira[0].net:0,min:R.length?sira[sira.length-1].net:0};
+  /* madde analizi: A sırasına çevrilebilen cevaplar; üst ve alt %27'lik gruplar */
+  const A=R.filter(r=>r.ca!=null),N=A.length,srt=A.slice().sort((a,b)=>b.net-a.net),g=N>=4?Math.max(1,Math.round(N*.27)):0,U=srt.slice(0,g),Lw=g?srt.slice(N-g):[];
+  const Q=t.l.map((q,i)=>{const n={bos:0,cift:0};HR.split('').forEach(l=>n[l]=0);A.forEach(r=>{const c=r.ca[i]||'.';if(c==='.')n.bos++;else if(c==='*')n.cift++;else if(n[c]!=null)n[c]++});
+    const dog=q?n[q.a]:0,p=N&&q?dog/N:0;let r=null,cel=[];
+    if(q&&g){const du=U.filter(x=>x.ca[i]===q.a).length,da=Lw.filter(x=>x.ca[i]===q.a).length;r=(du-da)/g;
+      cel=HR.split('').filter(l=>l!==q.a).map(l=>({l,n:n[l],u:U.filter(x=>x.ca[i]===l).length,a:Lw.filter(x=>x.ca[i]===l).length}))}
+    return{q,i,no:smQNo(t,i),sj:t.si?t.si[i]:0,n,dog,oran:p,p,r,cel,N}});
+  const K={};Q.forEach(x=>{if(!x.q)return;const k=K[x.q.k]=K[x.q.k]||{k:x.q.k,s:0,d:0,top:0,o:x.sj};k.s++;k.d+=x.dog;k.top+=N});
+  const BL=t.sec&&t.sec.length>1?t.sec.map((sc,j)=>{const L=R.map(r=>r.sec[j]);const m=k=>L.length?L.reduce((a,b)=>a+b[k],0)/L.length:0;const n=L.length?L[0].n:0;return{ad:sc.ad||('Bölüm '+(j+1)),n:sc.n,kn:n,D:m('D'),Y:m('Y'),B:m('B'),net:m('net'),bas:n?Math.max(0,m('net'))/n:0}}):null;
+  const nets=R.map(r=>r.net),ort=R.length?nets.reduce((a,b)=>a+b,0)/R.length:0,sd=R.length>1?Math.sqrt(nets.reduce((a,b)=>a+(b-ort)**2,0)/(R.length-1)):0;
+  const md=(()=>{if(!R.length)return 0;const z=nets.slice().sort((a,b)=>a-b),h=z.length>>1;return z.length%2?z[h]:(z[h-1]+z[h])/2})();
+  /* KR-20 güvenirlik (A sırasındaki cevaplardan) */
+  let kr=null;const QK=Q.filter(x=>x.q);if(N>=5&&QK.length>=5){const top=A.map(r=>QK.filter(x=>r.ca[x.i]===x.q.a).length),m=top.reduce((a,b)=>a+b,0)/N,v=top.reduce((a,b)=>a+(b-m)**2,0)/N;if(v>0)kr=QK.length/(QK.length-1)*(1-QK.reduce((a,x)=>a+x.p*(1-x.p),0)/v)}
+  const pOrt=QK.length?QK.reduce((a,x)=>a+x.p,0)/QK.length:0;
+  return{t,s,R,Q,K:Object.values(K).sort((a,b)=>t.tip==='form'?a.o-b.o:a.k.localeCompare(b.k,'tr',{numeric:true})),BL,ort,sd,md,kr,pOrt,N,g,lgs,
+    eks:R.length-N,max:R.length?sira[0].net:0,min:R.length?sira[sira.length-1].net:0};
 }
+const SMF_LGS_TABAN=196.62;
+const smF2=v=>v==null?'–':v.toFixed(2).replace('.',',');
+function smQNo(t,i){if(!t.sec||t.sec.length<2)return i+1;let a=0;for(let j=0;j<t.sec.length;j++){if(i<a+t.sec[j].n)return i-a+1;a+=t.sec[j].n}return i+1}
+const smPYor=p=>p>=.8?'Çok kolay':p>=.6?'Kolay':p>=.4?'Orta':p>=.2?'Zor':'Çok zor';
+const smRYor=r=>r==null?'–':r>=.4?'Çok iyi':r>=.3?'İyi':r>=.2?'Düzeltilmeli':'Gözden geçirilmeli';
+function smCelNot(x){if(!x.q)return 'İptal / anahtarsız';const a=[];x.cel.forEach(c=>{if(!c.n)a.push(c.l+' seçilmemiş');else if(c.u>c.a)a.push(c.l+' üst grubu yanıltıyor')});if(x.r!=null&&x.r<0)a.unshift('Ters çalışıyor: cevap anahtarını kontrol edin');return a.join(' · ')||'Çeldiriciler çalışıyor'}
+const smQAd=(H,x)=>H.t.tip==='form'?(H.t.sec.length>1?(H.t.sec[x.sj].ad||'Bölüm '+(x.sj+1)):''):(x.q?x.q.k:'');
 const smKadi=k=>{try{const g=G.find(g=>g.code===k);return g?g.title:''}catch(e){return ''}};
 const smBar=v=>`<span class="sm-bar2"><i style="width:${Math.round(v*100)}%;background:${v>=.7?'var(--ok)':v>=.4?'#d39a1c':'var(--bad)'}"></i></span><b>%${Math.round(v*100)}</b>`;
 function smRapor(){
   const r=SM.rapor,H=smHesap(r.kod,r.sid);if(!H.t||!H.s){SM.rapor=null;return smView()}
-  view.className='view listv smv';crumbs([{t:'Sınav Merkezi',go:'sinav'},{t:`${H.t.kod} · ${H.s.ad}`},{t:'Rapor'}]);
+  const t=H.t,HR=smHarf(t),KTS=smKts(t),form=t.tip==='form';
+  view.className='view listv smv';crumbs([{t:'Sınav Merkezi',go:'sinav'},{t:`${t.kod} · ${H.s.ad}`},{t:'Rapor'}]);
   setNav(`<button class="b3 navb" id="smBk">${IC.prev}Testlerim</button><button class="b3 navb" id="smGi">${SMI.edit}Sonuç girişi</button><span class="hint"></span>`);
   const tab=(id,tx)=>`<button class="b3 sm-tab" data-t="${id}" aria-pressed="${r.tab===id}">${tx}</button>`,PER=8;let body='',L=[],pgs=1;
-  if(r.tab==='liste'){L=H.R.slice().sort((a,b)=>a.sira-b.sira);pgs=Math.max(1,Math.ceil(L.length/PER));if(r.pg>=pgs)r.pg=pgs-1;
-    body=`<table class="sm-t"><thead><tr><th style="width:7%">Sıra</th><th style="width:9%">No</th><th>Adı Soyadı</th><th class="n">Doğru</th><th class="n">Yanlış</th><th class="n">Boş</th><th class="n">Net</th><th class="n">Puan (100)</th><th></th></tr></thead><tbody>${L.slice(r.pg*PER,r.pg*PER+PER).map(x=>`<tr><td>${x.sira}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td><td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${smN(x.net)}</b></td><td class="n">${smN(Math.max(0,x.puan),1)}</td><td class="sm-act"><button class="b3" data-k="${x.id}">${HZI.print}Karne</button></td></tr>`).join('')}</tbody></table>`}
-  else if(r.tab==='soru'){L=H.Q;pgs=Math.max(1,Math.ceil(L.length/PER));if(r.pg>=pgs)r.pg=pgs-1;
-    body=`<table class="sm-t"><thead><tr><th style="width:6%">Soru</th><th style="width:10%">Kazanım</th><th style="width:8%">Cevap</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">Boş</th><th style="width:28%">Doğru yapan</th></tr></thead><tbody>${L.slice(r.pg*PER,r.pg*PER+PER).map(x=>`<tr><td><b>${x.i+1}</b></td><td>${x.q?x.q.k:''}</td><td><b class="sm-kod">${x.q?x.q.a:'?'}</b></td>${'ABCD'.split('').map(l=>`<td class="n ${x.q&&l===x.q.a?'sm-dg':''}">${x.n[l]}</td>`).join('')}<td class="n">${x.n.bos+x.n.cift}</td><td class="sm-or">${smBar(x.oran)}</td></tr>`).join('')}</tbody></table>`}
-  else{L=H.K;pgs=Math.max(1,Math.ceil(L.length/PER));if(r.pg>=pgs)r.pg=pgs-1;
-    body=`<table class="sm-t"><thead><tr><th style="width:10%">Kazanım</th><th></th><th class="n" style="width:10%">Soru</th><th style="width:30%">Sınıf başarısı</th></tr></thead><tbody>${L.slice(r.pg*PER,r.pg*PER+PER).map(k=>`<tr><td><b>${k.k}</b></td><td>${smE(smKadi(k.k))}</td><td class="n">${k.s}</td><td class="sm-or">${smBar(k.top?k.d/k.top:0)}</td></tr>`).join('')}</tbody></table>`}
-  view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${SMI.chart}</div><div><h2>Rapor · ${smE(H.s.ad)}</h2><p>Test <b>${H.t.kod}</b> · ${H.t.l.length} soru · ${smE(smDB().tests[r.kod].ad)}</p></div><span></span></div>
+  const pg=a=>{L=a;pgs=Math.max(1,Math.ceil(L.length/PER));if(r.pg>=pgs)r.pg=pgs-1;return L.slice(r.pg*PER,r.pg*PER+PER)};
+  if(r.tab==='bolum'&&!H.BL)r.tab='liste';if(r.tab==='kaz'&&form)r.tab='liste';
+  if(r.tab==='liste'){
+    body=`<table class="sm-t"><thead><tr><th style="width:7%">Sıra</th><th style="width:9%">No</th><th>Adı Soyadı</th>${KTS?'<th style="width:6%">Kit.</th>':''}<th class="n">Doğru</th><th class="n">Yanlış</th><th class="n">Boş</th><th class="n">Net</th><th class="n">${H.lgs?'LGS puanı*':'Puan (100)'}</th><th></th></tr></thead><tbody>${pg(H.R.slice().sort((a,b)=>a.sira-b.sira)).map(x=>`<tr><td>${x.sira}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td>${KTS?`<td>${x.kt}</td>`:''}<td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${smN(x.net)}</b></td><td class="n">${H.lgs?smN(x.lgs,2):smN(Math.max(0,x.puan),1)}</td><td class="sm-act"><button class="b3" data-k="${x.id}">${HZI.print}Karne</button></td></tr>`).join('')}</tbody></table>`}
+  else if(r.tab==='bolum'){
+    const S=H.BL;body=`<table class="sm-t smx-bt"><thead><tr><th style="width:6%">Sıra</th><th style="width:20%">Adı Soyadı</th>${S.map(b=>`<th class="n" title="${smE(b.ad)}">${smE(b.ad.length>12?b.ad.slice(0,11)+'…':b.ad)}<small>${b.n} soru</small></th>`).join('')}<th class="n">Toplam</th></tr></thead><tbody>
+      <tr class="smx-ort"><td></td><td><b>Sınıf ortalaması</b></td>${S.map(b=>`<td class="n"><b>${smN(b.net)}</b><small>%${Math.round(b.bas*100)}</small></td>`).join('')}<td class="n"><b>${smN(H.ort)}</b></td></tr>
+      ${pg(H.R.slice().sort((a,b)=>a.sira-b.sira)).map(x=>`<tr><td>${x.sira}</td><td>${smE(x.ad)}</td>${x.sec.map(b=>`<td class="n">${smN(b.net)}</td>`).join('')}<td class="n"><b>${smN(x.net)}</b></td></tr>`).join('')}</tbody></table>`}
+  else if(r.tab==='soru'){
+    body=`<table class="sm-t"><thead><tr><th style="width:6%">Soru</th><th style="width:14%">${form?'Bölüm':'Kazanım'}</th><th style="width:7%">Cevap</th>${HR.split('').map(l=>`<th class="n">${l}</th>`).join('')}<th class="n">Boş</th><th style="width:26%">Doğru yapan</th></tr></thead><tbody>${pg(H.Q).map(x=>`<tr><td><b>${x.no}</b></td><td>${smE(smQAd(H,x))}</td><td><b class="sm-kod">${x.q?x.q.a:'–'}</b></td>${HR.split('').map(l=>`<td class="n ${x.q&&l===x.q.a?'sm-dg':''}">${x.n[l]}</td>`).join('')}<td class="n">${x.n.bos+x.n.cift}</td><td class="sm-or">${smBar(x.oran)}</td></tr>`).join('')}</tbody></table>`}
+  else if(r.tab==='madde'){
+    body=`<p class="smx-ms">Ortalama güçlük <b>${smF2(H.pOrt)}</b> · Standart sapma <b>${smN(H.sd)}</b> · Ortanca net <b>${smN(H.md)}</b> · KR-20 güvenirlik <b>${smF2(H.kr)}</b>${H.g?` · Üst ve alt grup: <b>${H.g}</b>'er öğrenci`:' · <b>Ayırt edicilik için en az 4 öğrenci gerekir</b>'}${H.eks?` · <span class="sm-mut">${H.eks} öğrenci (soru sırası bilinmeyen kitapçık) madde analizine katılmadı</span>`:''}</p>
+     <table class="sm-t"><thead><tr><th style="width:6%">Soru</th>${form&&t.sec.length>1?'<th style="width:13%">Bölüm</th>':!form?'<th style="width:9%">Kazanım</th>':''}<th style="width:7%">Cevap</th><th class="n" style="width:9%">Güçlük p</th><th style="width:10%"></th><th class="n" style="width:10%">Ayırt ed. r</th><th style="width:13%"></th><th>Çeldirici</th></tr></thead><tbody>${pg(H.Q).map(x=>`<tr><td><b>${x.no}</b></td>${form&&t.sec.length>1||!form?`<td>${smE(smQAd(H,x))}</td>`:''}<td><b class="sm-kod">${x.q?x.q.a:'–'}</b></td><td class="n"><b>${x.q?smF2(x.p):'–'}</b></td><td>${x.q?smPYor(x.p):''}</td><td class="n"><b>${smF2(x.r)}</b></td><td class="${x.r!=null&&x.r<.2?'smx-kot':''}">${x.q?smRYor(x.r):''}</td><td class="smx-cel">${smE(x.q&&H.g?smCelNot(x):x.q?'':'İptal / anahtarsız')}</td></tr>`).join('')}</tbody></table>`}
+  else{body=`<table class="sm-t"><thead><tr><th style="width:10%">Kazanım</th><th></th><th class="n" style="width:10%">Soru</th><th style="width:30%">Sınıf başarısı</th></tr></thead><tbody>${pg(H.K).map(k=>`<tr><td><b>${k.k}</b></td><td>${smE(smKadi(k.k))}</td><td class="n">${k.s}</td><td class="sm-or">${smBar(k.top?k.d/k.top:0)}</td></tr>`).join('')}</tbody></table>`}
+  view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${SMI.chart}</div><div><h2>Rapor · ${smE(H.s.ad)}</h2><p>Test <b>${t.kod}</b> · ${t.l.length} soru · ${smE(smDB().tests[r.kod].ad)}${t.yg?` · ${t.yg} yanlış 1 doğruyu götürür`:''}${H.lgs?' · *LGS puanı yaklaşıktır':''}</p></div><span></span></div>
    <div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><b>${H.R.length}</b><span>Katılan</span></div><div class="kpi acc"><b>${smN(H.ort)}</b><span>Ortalama net</span></div><div class="kpi ok"><b>${smN(H.max)}</b><span>En yüksek</span></div><div class="kpi bad"><b>${smN(H.min)}</b><span>En düşük</span></div></div>
-   <div class="sm-bar"><div class="sm-tabs">${tab('liste','Sonuç listesi')}${tab('soru','Soru analizi')}${tab('kaz','Kazanım analizi')}</div>
+   <div class="sm-bar"><div class="sm-tabs">${tab('liste','Sonuç listesi')}${H.BL?tab('bolum','Ders netleri'):''}${tab('soru','Soru analizi')}${tab('madde','Madde analizi')}${form?'':tab('kaz','Kazanım analizi')}</div>
     <div class="sm-tools"><button class="b3 pri" id="smRY">${HZI.print}Raporu yazdır</button><button class="b3" id="smKY">${HZI.print}Tüm karneler</button><button class="b3" id="smXL">${SMI.xls}Excel</button><button class="b3" id="smHT">${HZI.save}Kaydet</button></div></div>
    ${H.R.length?body:'<div class="sm-empty"><h3>Henüz cevap girilmedi</h3></div>'}
    ${pgs>1?`<div class="sm-pg"><button class="b3" id="smP" ${r.pg?'':'disabled'}>${IC.prev}</button><span>Sayfa ${r.pg+1} / ${pgs}</span><button class="b3" id="smN" ${r.pg<pgs-1?'':'disabled'}>${IC.next}</button></div>`:''}</div>`;
@@ -2107,7 +2199,7 @@ function smRapor(){
   if($('#smP'))$('#smP').onclick=()=>{r.pg--;smRapor()};if($('#smN'))$('#smN').onclick=()=>{r.pg++;smRapor()};
   $$('[data-k]',view).forEach(b=>b.onclick=()=>smYaz(smKarneDoc(H,[b.dataset.k]),'Karne'));
   $('#smRY').onclick=()=>smYaz(smRaporDoc(H),'Rapor');$('#smKY').onclick=()=>smYaz(smKarneDoc(H,H.R.map(x=>x.id)),'Karneler');
-  $('#smXL').onclick=()=>smExcel(H);$('#smHT').onclick=()=>smIndir(smRaporDoc(H),`LGS_Rapor_${H.t.kod}_${H.s.ad.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'-')}.html`,'text/html');
+  $('#smXL').onclick=()=>smExcel(H);$('#smHT').onclick=()=>smIndir(smRaporDoc(H),`Rapor_${t.kod}_${H.s.ad.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'-')}.html`,'text/html');
   requestAnimationFrame(fitHome);
 }
 /* yazdırma belgesi: her sayfanın altında ortada Hazırlayan satırı */
@@ -2123,22 +2215,31 @@ table.t{width:100%;border-collapse:collapse;margin-bottom:6px}table.t th,table.t
 .kr{break-inside:avoid;page-break-inside:avoid;border:1.5px solid #222;border-radius:8px;padding:8px 10px;margin-bottom:10px}.kr h3{margin:0 0 3px;font-size:11.5pt}
 .cv{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0}.cv span{width:30px;border:1px solid #999;border-radius:4px;text-align:center;font-size:8.5pt;padding:1px 0}.cv i{display:block;font-style:normal;color:#666;font-size:7.5pt}.cv .ok{background:#d9f2df}.cv .no{background:#f6d5d1}
 .brk{break-before:page;page-break-before:always}${ek||''}</style></head><body><table class="lay"><tbody><tr><td>${ic}</td></tr></tbody><tfoot><tr><td></td></tr></tfoot></table><div class="pf">${SM_BY}</div></body></html>`}
-function smUst(H,alt){const o=hzLS('okul');return `${o?`<p class="alt" style="font-size:10.5pt;color:#111">${smE(o)}</p>`:''}<h1>${smE(smDB().tests[SM.rapor?SM.rapor.kod:H.t.kod]?.ad||'LGS Testi')}</h1><p class="alt">${smE(H.s.ad)} · Test kodu ${H.t.kod} · ${H.t.l.length} soru · ${hzDate()}${alt?' · '+alt:''}</p>`}
+function smUst(H,alt){const T=smDB().tests[H.t.kod]||{},o=(T.f&&T.f.alt)||hzLS('okul');return `${o?`<p class="alt" style="font-size:10.5pt;color:#111">${smE(o)}</p>`:''}<h1>${smE(T.ad||'LGS Testi')}</h1><p class="alt">${smE(H.s.ad)} · Test kodu ${H.t.kod} · ${H.t.l.length} soru · ${hzDate()}${alt?' · '+alt:''}</p>`}
 function smRaporDoc(H){
-  const L=H.R.slice().sort((a,b)=>a.sira-b.sira);
-  return smDoc(`LGS_Rapor_${H.t.kod}`,`${smUst(H,'Sınıf raporu')}
-   <div class="kp"><div><b>${H.R.length}</b>Katılan</div><div><b>${smN(H.ort)}</b>Ortalama net</div><div><b>${smN(H.max)}</b>En yüksek net</div><div><b>${smN(H.min)}</b>En düşük net</div></div>
-   <h2>Sonuç listesi</h2><table class="t"><tr><th>Sıra</th><th>No</th><th>Adı Soyadı</th><th class="n">D</th><th class="n">Y</th><th class="n">B</th><th class="n">Net</th><th class="n">Puan</th></tr>${L.map(x=>`<tr><td>${x.sira}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td><td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${smN(x.net)}</b></td><td class="n">${smN(Math.max(0,x.puan),1)}</td></tr>`).join('')}</table>
-   <h2>Soru analizi</h2><table class="t"><tr><th>Soru</th><th>Kazanım</th><th>Cevap</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">Boş</th><th>Doğru yapan</th></tr>${H.Q.map(x=>`<tr><td>${x.i+1}</td><td>${x.q?x.q.k:''}</td><td><b>${x.q?x.q.a:''}</b></td>${'ABCD'.split('').map(l=>`<td class="n ${x.q&&l===x.q.a?'dg':''}">${x.n[l]}</td>`).join('')}<td class="n">${x.n.bos+x.n.cift}</td><td><span class="bar"><i style="width:${Math.round(x.oran*100)}%"></i></span>%${Math.round(x.oran*100)}</td></tr>`).join('')}</table>
-   <h2>Kazanım analizi</h2><table class="t"><tr><th>Kazanım</th><th></th><th class="n">Soru</th><th>Sınıf başarısı</th></tr>${H.K.map(k=>{const v=k.top?k.d/k.top:0;return `<tr><td><b>${k.k}</b></td><td>${smE(smKadi(k.k))}</td><td class="n">${k.s}</td><td><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span>%${Math.round(v*100)}</td></tr>`}).join('')}</table>`);
+  const L=H.R.slice().sort((a,b)=>a.sira-b.sira),t=H.t,HR=smHarf(t),KTS=smKts(t),form=t.tip==='form',sc=form&&t.sec.length>1;
+  return smDoc(`Rapor_${t.kod}`,`${smUst(H,'Sınıf raporu')}
+   <div class="kp"><div><b>${H.R.length}</b>Katılan</div><div><b>${smN(H.ort)}</b>Ortalama net</div><div><b>${smN(H.max)}</b>En yüksek net</div><div><b>${smN(H.min)}</b>En düşük net</div><div><b>${smN(H.sd)}</b>Standart sapma</div><div><b>${smF2(H.kr)}</b>KR-20 güvenirlik</div></div>
+   <h2>Sonuç listesi</h2><table class="t"><tr><th>Sıra</th><th>No</th><th>Adı Soyadı</th>${KTS?'<th>Kit.</th>':''}<th class="n">D</th><th class="n">Y</th><th class="n">B</th><th class="n">Net</th><th class="n">${H.lgs?'LGS puanı*':'Puan'}</th></tr>${L.map(x=>`<tr><td>${x.sira}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td>${KTS?`<td>${x.kt}</td>`:''}<td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${smN(x.net)}</b></td><td class="n">${H.lgs?smN(x.lgs):smN(Math.max(0,x.puan),1)}</td></tr>`).join('')}</table>${H.lgs?'<p style="font-size:8.5pt;margin:0">* LGS puanı yaklaşıktır: geçmiş sınav sonuçlarından hesaplanmış katsayılarla bulunur, MEB resmî puanı değildir.</p>':''}
+   ${H.BL?`<h2>Ders netleri</h2><table class="t"><tr><th>Sıra</th><th>Adı Soyadı</th>${H.BL.map(b=>`<th class="n">${smE(b.ad)} (${b.n})</th>`).join('')}<th class="n">Toplam</th></tr><tr><td></td><td><b>Sınıf ortalaması</b></td>${H.BL.map(b=>`<td class="n"><b>${smN(b.net)}</b> · %${Math.round(b.bas*100)}</td>`).join('')}<td class="n"><b>${smN(H.ort)}</b></td></tr>${L.map(x=>`<tr><td>${x.sira}</td><td>${smE(x.ad)}</td>${x.sec.map(b=>`<td class="n">${smN(b.net)}</td>`).join('')}<td class="n"><b>${smN(x.net)}</b></td></tr>`).join('')}</table>`:''}
+   <h2>Soru analizi</h2><table class="t"><tr><th>Soru</th>${sc||!form?`<th>${form?'Bölüm':'Kazanım'}</th>`:''}<th>Cevap</th>${HR.split('').map(l=>`<th class="n">${l}</th>`).join('')}<th class="n">Boş</th><th>Doğru yapan</th></tr>${H.Q.map(x=>`<tr><td>${x.no}</td>${sc||!form?`<td>${smE(smQAd(H,x))}</td>`:''}<td><b>${x.q?x.q.a:'–'}</b></td>${HR.split('').map(l=>`<td class="n ${x.q&&l===x.q.a?'dg':''}">${x.n[l]}</td>`).join('')}<td class="n">${x.n.bos+x.n.cift}</td><td><span class="bar"><i style="width:${Math.round(x.oran*100)}%"></i></span>%${Math.round(x.oran*100)}</td></tr>`).join('')}</table>
+   <h2>Madde analizi</h2><p style="font-size:9pt;margin:0 0 4px">Ortalama güçlük ${smF2(H.pOrt)} · Ortanca net ${smN(H.md)} · ${H.g?`Üst ve alt grup (%27): ${H.g}'er öğrenci`:'Ayırt edicilik için en az 4 öğrenci gerekir'}${H.eks?` · ${H.eks} öğrenci (soru sırası bilinmeyen kitapçık) analize katılmadı`:''}</p>
+   <table class="t"><tr><th>Soru</th>${sc||!form?`<th>${form?'Bölüm':'Kazanım'}</th>`:''}<th>Cevap</th><th class="n">Güçlük (p)</th><th>Düzey</th><th class="n">Ayırt edicilik (r)</th><th>Değerlendirme</th><th>Çeldirici</th></tr>${H.Q.map(x=>`<tr><td>${x.no}</td>${sc||!form?`<td>${smE(smQAd(H,x))}</td>`:''}<td><b>${x.q?x.q.a:'–'}</b></td><td class="n">${x.q?smF2(x.p):'–'}</td><td>${x.q?smPYor(x.p):''}</td><td class="n">${smF2(x.r)}</td><td>${x.q?smRYor(x.r):''}</td><td>${smE(x.q&&H.g?smCelNot(x):x.q?'':'İptal / anahtarsız')}</td></tr>`).join('')}</table>
+   <p style="font-size:8.5pt;margin:2px 0 0">Güçlük (p): doğru yapanların oranı; 0,80 ve üstü çok kolay, 0,20'nin altı çok zor. Ayırt edicilik (r): üst gruptaki doğru sayısı ile alt gruptaki doğru sayısı farkının grup büyüklüğüne oranı; 0,40 ve üstü çok iyi, 0,30–0,39 iyi, 0,20–0,29 düzeltilmeli, 0,20'nin altı gözden geçirilmeli. Çeldirici: hiç seçilmeyen ya da üst grubu alt gruptan çok yanıltan şık.</p>
+   ${form?'':`<h2>Kazanım analizi</h2><table class="t"><tr><th>Kazanım</th><th></th><th class="n">Soru</th><th>Sınıf başarısı</th></tr>${H.K.map(k=>{const v=k.top?k.d/k.top:0;return `<tr><td><b>${k.k}</b></td><td>${smE(smKadi(k.k))}</td><td class="n">${k.s}</td><td><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span>%${Math.round(v*100)}</td></tr>`}).join('')}</table>`}`);
 }
 function smKarneDoc(H,ids){
-  const kart=x=>{const kz={};H.t.l.forEach((q,i)=>{if(!q)return;const k=kz[q.k]=kz[q.k]||{s:0,d:0};k.s++;if(x.c[i]===q.a)k.d++});
-    return `<div class="kr"><h3>${smE(x.ad)} <span style="font-weight:normal">· No ${smE(x.no)} · ${smE(H.s.ad)}</span></h3>
-     <div class="kp"><div><b>${x.D}</b>Doğru</div><div><b>${x.Y}</b>Yanlış</div><div><b>${x.B}</b>Boş</div><div><b>${smN(x.net)}</b>Net</div><div><b>${x.sira} / ${H.R.length}</b>Sınıf sırası</div></div>
-     <div class="cv">${H.t.l.map((q,i)=>{const c=x.c[i]||'.';const ok=q&&c===q.a;return `<span class="${ok?'ok':c==='.'?'':'no'}"><i>${i+1}</i>${c==='.'?'–':c}${ok?'':q?'<i>'+q.a+'</i>':''}</span>`}).join('')}</div>
-     <table class="t"><tr><th>Kazanım</th><th class="n">Soru</th><th class="n">Doğru</th><th>Durum</th></tr>${Object.entries(kz).map(([k,v])=>`<tr><td><b>${k}</b> ${smE(smKadi(k))}</td><td class="n">${v.s}</td><td class="n">${v.d}</td><td>${v.d/v.s>=.7?'İyi':v.d/v.s>=.4?'Gelişmeli':'Tekrar etmeli'}</td></tr>`).join('')}</table></div>`};
-  return smDoc(`LGS_Karne_${H.t.kod}`,`${smUst(H,'Öğrenci karnesi')}${H.R.filter(x=>ids.includes(x.id)).map(kart).join('')}`);
+  const t=H.t,form=t.tip==='form';
+  const kart=x=>{const kt=x.ca!=null?'A':x.kt,s=x.ca!=null?x.ca:x.c;
+    const cv=t.l.map((_,i)=>{const k=smKeyAt(t,kt,i),c=s[i]||'.',ok=k&&c===k;return `<span class="${ok?'ok':c==='.'?'':'no'}"><i>${smQNo(t,i)}</i>${c==='.'?'–':c}${ok||!k?'':'<i>'+k+'</i>'}</span>`});
+    let alt='';
+    if(form&&t.sec.length>1){let a=0;alt=t.sec.map((sc,j)=>{const b=x.sec[j],h=`<p style="margin:5px 0 0"><b>${smE(sc.ad||'Bölüm '+(j+1))}</b> · D ${b.D} · Y ${b.Y} · B ${b.B} · Net <b>${smN(b.net)}</b>${H.BL?` <span style="color:#555">(sınıf ort. ${smN(H.BL[j].net)})</span>`:''}</p><div class="cv">${cv.slice(a,a+sc.n).join('')}</div>`;a+=sc.n;return h}).join('')}
+    else if(form)alt=`<div class="cv">${cv.join('')}</div>`;
+    else{const kz={};t.l.forEach((q,i)=>{if(!q)return;const k=kz[q.k]=kz[q.k]||{s:0,d:0};k.s++;if(s[i]===smKeyAt(t,kt,i))k.d++});
+      alt=`<div class="cv">${cv.join('')}</div><table class="t"><tr><th>Kazanım</th><th class="n">Soru</th><th class="n">Doğru</th><th>Durum</th></tr>${Object.entries(kz).map(([k,v])=>`<tr><td><b>${k}</b> ${smE(smKadi(k))}</td><td class="n">${v.s}</td><td class="n">${v.d}</td><td>${v.d/v.s>=.7?'İyi':v.d/v.s>=.4?'Gelişmeli':'Tekrar etmeli'}</td></tr>`).join('')}</table>`}
+    return `<div class="kr"><h3>${smE(x.ad)} <span style="font-weight:normal">· No ${smE(x.no)} · ${smE(H.s.ad)}${smKts(t)?' · '+x.kt+' kitapçığı':''}</span></h3>
+     <div class="kp"><div><b>${x.D}</b>Doğru</div><div><b>${x.Y}</b>Yanlış</div><div><b>${x.B}</b>Boş</div><div><b>${smN(x.net)}</b>Net</div>${H.lgs?`<div><b>${smN(x.lgs)}</b>LGS puanı*</div>`:''}<div><b>${x.sira} / ${H.R.length}</b>Sınıf sırası</div></div>${alt}</div>`};
+  return smDoc(`Karne_${t.kod}`,`${smUst(H,'Öğrenci karnesi')}${H.R.filter(x=>ids.includes(x.id)).map(kart).join('')}${H.lgs?'<p style="font-size:8.5pt">* LGS puanı yaklaşıktır, MEB resmî puanı değildir.</p>':''}`);
 }
 function smListeYaz(sid){const d=smDB(),s=d.siniflar.find(x=>x.id===sid),o=hzLS('okul');
   smYaz(smDoc('Sinif_Listesi_'+s.ad,`${o?`<p class="alt" style="font-size:10.5pt;color:#111">${smE(o)}</p>`:''}<h1>${smE(s.ad)} Sınıf Listesi</h1><p class="alt">${s.ogr.length} öğrenci · ${hzDate()}</p><table class="t"><tr><th style="width:8%">Sıra</th><th style="width:14%">Okul no</th><th>Adı Soyadı</th><th style="width:30%"></th></tr>${smSortOgr(s.ogr).map((x,i)=>`<tr><td>${i+1}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td><td></td></tr>`).join('')}</table>`),'Liste')}
@@ -2169,12 +2270,160 @@ function smXlsxYaz(sheets){
   return smZip(F);
 }
 function smExcel(H){
-  const L=H.R.slice().sort((a,b)=>a.sira-b.sira),bas=[`${H.s.ad} · Test ${H.t.kod} · ${H.t.l.length} soru · ${hzDate()}`];
-  const s1={name:'Sonuçlar',h:1,w:[7,10,30,8,8,8,9,10,8+H.t.l.length],rows:[bas,['Sıra','No','Adı Soyadı','Doğru','Yanlış','Boş','Net','Puan','Cevaplar'],...L.map(x=>[x.sira,+x.no||x.no,x.ad,x.D,x.Y,x.B,x.net,Math.max(0,x.puan),x.c])]};
-  const s2={name:'Soru Analizi',h:1,w:[7,10,8,6,6,6,6,6,12],rows:[bas,['Soru','Kazanım','Cevap','A','B','C','D','Boş','Doğru %'],...H.Q.map(x=>[x.i+1,x.q?x.q.k:'',x.q?x.q.a:'',x.n.A,x.n.B,x.n.C,x.n.D,x.n.bos+x.n.cift,Math.round(x.oran*100)])]};
-  const s3={name:'Kazanım Analizi',h:1,w:[10,60,8,12],rows:[bas,['Kazanım','Adı','Soru','Başarı %'],...H.K.map(k=>[k.k,smKadi(k.k),k.s,k.top?Math.round(k.d/k.top*100):0])]};
-  const s4={name:'Öğrenci-Soru',h:1,w:[10,30,...H.t.l.map(()=>4)],rows:[bas,['No','Adı Soyadı',...H.t.l.map((_,i)=>String(i+1))],['','Cevap anahtarı',...H.t.l.map(q=>q?q.a:'')],...L.map(x=>[+x.no||x.no,x.ad,...H.t.l.map((q,i)=>{const c=x.c[i]||'.';return c==='.'?'':c})])]};
-  smIndir(smXlsxYaz([s1,s2,s3,s4]),`LGS_Sonuc_${H.t.kod}_${H.s.ad.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'-')}.xlsx`);
+  const t=H.t,HR=smHarf(t),KTS=smKts(t),form=t.tip==='form',L=H.R.slice().sort((a,b)=>a.sira-b.sira),bas=[`${H.s.ad} · Test ${t.kod} · ${t.l.length} soru · ${hzDate()}`];
+  const BL=H.BL||[];
+  const s1={name:'Sonuçlar',h:1,w:[7,10,30,...(KTS?[8]:[]),8,8,8,9,10,...BL.map(()=>12),8+t.l.length],rows:[bas,['Sıra','No','Adı Soyadı',...(KTS?['Kitapçık']:[]),'Doğru','Yanlış','Boş','Net',H.lgs?'LGS puanı (yaklaşık)':'Puan',...BL.map(b=>b.ad+' net'),'Cevaplar'],
+    ...L.map(x=>[x.sira,+x.no||x.no,x.ad,...(KTS?[x.kt]:[]),x.D,x.Y,x.B,x.net,H.lgs?x.lgs:Math.max(0,x.puan),...x.sec.slice(0,BL.length).map(b=>b.net),x.c])]};
+  const s2={name:'Soru Analizi',h:1,w:[7,16,8,...HR.split('').map(()=>6),6,10,10,14,10,18,40],rows:[bas,['Soru',form?'Bölüm':'Kazanım','Cevap',...HR.split(''),'Boş','Doğru %','Güçlük p','Düzey','Ayırt ed. r','Değerlendirme','Çeldirici'],
+    ...H.Q.map(x=>[x.no,smQAd(H,x),x.q?x.q.a:'',...HR.split('').map(l=>x.n[l]),x.n.bos+x.n.cift,Math.round(x.oran*100),x.q?x.p:'',x.q?smPYor(x.p):'',x.r==null?'':x.r,x.q?smRYor(x.r):'',x.q&&H.g?smCelNot(x):''])]};
+  const s3=form?{name:'Ders Netleri',h:1,w:[24,8,10,10,10,10,10],rows:[bas,['Bölüm','Soru','Ort. doğru','Ort. yanlış','Ort. boş','Ort. net','Başarı %'],...(H.BL||t.sec.map((sc,j)=>({ad:sc.ad||'Cevaplar',n:sc.n,D:H.R.length?H.R.reduce((a,r)=>a+r.sec[j].D,0)/H.R.length:0,Y:H.R.length?H.R.reduce((a,r)=>a+r.sec[j].Y,0)/H.R.length:0,B:H.R.length?H.R.reduce((a,r)=>a+r.sec[j].B,0)/H.R.length:0,net:H.ort,bas:sc.n?Math.max(0,H.ort)/sc.n:0}))).map(b=>[b.ad,b.n,b.D,b.Y,b.B,b.net,Math.round(b.bas*100)])]}
+    :{name:'Kazanım Analizi',h:1,w:[10,60,8,12],rows:[bas,['Kazanım','Adı','Soru','Başarı %'],...H.K.map(k=>[k.k,smKadi(k.k),k.s,k.top?Math.round(k.d/k.top*100):0])]};
+  const s4={name:'Öğrenci-Soru',h:1,w:[10,30,...(KTS?[8]:[]),...t.l.map(()=>4)],rows:[bas,['No','Adı Soyadı',...(KTS?['Kit.']:[]),...t.l.map((_,i)=>String(smQNo(t,i)))],['','Cevap anahtarı (A)',...(KTS?['A']:[]),...t.l.map(q=>q?q.a:'')],...L.map(x=>[+x.no||x.no,x.ad,...(KTS?[x.kt]:[]),...t.l.map((q,i)=>{const c=x.c[i]||'.';return c==='.'?'':c})])]};
+  const s5={name:'Özet',h:1,w:[28,12],rows:[bas,['Ölçü','Değer'],['Katılan',H.R.length],['Ortalama net',H.ort],['Ortanca net',H.md],['Standart sapma',H.sd],['En yüksek net',H.max],['En düşük net',H.min],['Ortalama güçlük (p)',H.pOrt],['KR-20 güvenirlik',H.kr==null?'':H.kr],['Üst/alt grup büyüklüğü',H.g]]};
+  smIndir(smXlsxYaz([s1,s2,s3,s4,s5]),`Sonuc_${t.kod}_${H.s.ad.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'-')}.xlsx`);
+
+}
+/* ---- Optik form tasarlayıcı: başlık, logo, bilgi alanları, öğrenci no, kitapçık türü, bölümler; aynı yerleşimle basılır ve okunur ---- */
+const SMF_LGS=[['Türkçe',20,4.107],['T.C. İnkılap Tarihi ve Atatürkçülük',10,1.729],['Din Kültürü ve Ahlak Bilgisi',10,1.818],['Yabancı Dil',10,1.531],['Matematik',20,4.632],['Fen Bilimleri',20,3.889]];
+const SMF_PRE=[
+  {ad:'LGS (sözel + sayısal, 90 soru)',f:{sec:SMF_LGS.map(([ad,n,w])=>({ad,n,w})),sik:4,kt:2,hane:4,yg:3,lgs:1}},
+  {ad:'LGS sözel oturum (50 soru)',f:{sec:SMF_LGS.slice(0,4).map(([ad,n,w])=>({ad,n,w})),sik:4,kt:2,hane:4,yg:3}},
+  {ad:'LGS sayısal oturum (40 soru)',f:{sec:SMF_LGS.slice(4).map(([ad,n,w])=>({ad,n,w})),sik:4,kt:2,hane:4,yg:3}},
+  {ad:'Tek ders, 20 soru',f:{sec:[{ad:'',n:20,w:1}],sik:4,kt:0,hane:4,yg:3}},
+  {ad:'Tek ders, 40 soru',f:{sec:[{ad:'',n:40,w:1}],sik:4,kt:0,hane:4,yg:3}},
+  {ad:'5 şıklı, 40 soru',f:{sec:[{ad:'',n:40,w:1}],sik:5,kt:0,hane:4,yg:4}}];
+const SMF_ALAN=['Adı Soyadı','Sınıfı','Numarası','Okulu','Tarih','İmza'];
+const smFHdr=f=>f.sec.length>1||!!(f.sec[0]&&f.sec[0].ad);
+/* yerleşim: yarım A4 (sayfaya iki form) sığarsa yarım, yoksa tam A4 */
+function smLay(f,named){
+  const sik=f.sik||4,op=6,P=6.2,nw=8,cw=nw+sik*op+2,hdr=smFHdr(f)?5:0,hane=named?0:(+f.hane||0),kt=+f.kt||0,nal=(f.alan||[]).length;
+  const tr=boy=>{
+    const half=boy==='y',H=half?124:267,Y0=half?49:82,Y1=half?116:258,colH=Y1-Y0,maxC=Math.floor(170/cw);
+    if(half&&(hane>4||(!named&&nal>4)))return null;
+    const cols=[[]];let used=0;const nc=()=>{cols.push([]);used=0};
+    f.sec.forEach((s,sj)=>{let rem=+s.n||0,from=0;
+      while(rem>0){const gap=used?2:0,left=colH-used-gap;
+        if(hdr+rem*P<=left){cols[cols.length-1].push({sj,from,k:rem});used+=gap+hdr+rem*P;rem=0}
+        else if(used&&hdr+rem*P<=colH)nc();
+        else{const k=Math.floor((left-hdr)/P);if(k>=3||(!used&&k>=1)){cols[cols.length-1].push({sj,from,k});rem-=k;from+=k}nc()}}});
+    if(!cols[cols.length-1].length)cols.pop();
+    if(cols.length>maxC)return null;
+    const g=Math.min(10,(170-cols.length*cw)/cols.length),X0=6+(170-cols.length*(cw+g))/2+g/2;
+    let PP=half?P:7.6;cols.forEach(C=>{const k=C.reduce((a,c)=>a+c.k,0);if(k)PP=Math.min(PP,(colH-C.length*hdr-(C.length-1)*2)/k)});PP=Math.max(P,PP);
+    const Q=[],HD=[];const base=[];f.sec.reduce((a,s,j)=>{base[j]=a;return a+(+s.n||0)},0);
+    cols.forEach((C,c)=>{const x=X0+c*(cw+g);let y=Y0;
+      C.forEach((ch,u)=>{if(u)y+=2;if(hdr){HD.push({x,y,w:cw,t:(f.sec[ch.sj].ad||('Bölüm '+(ch.sj+1)))+(ch.from?' (devam)':'')});y+=hdr}
+        for(let r=0;r<ch.k;r++){const yy=y+r*PP+PP/2,i=base[ch.sj]+ch.from+r;Q[i]={i,no:hdr?ch.from+r+1:i+1,sj:ch.sj,x,y:yy,o:'ABCDE'.slice(0,sik).split('').map((L,k)=>({L,x:x+nw+3+k*op,y:yy}))}}
+        y+=ch.k*PP})});
+    const NO=[],KT=[];
+    if(half){for(let d=0;d<hane;d++)for(let v=0;v<10;v++)NO.push({d,v,x:121+v*5.6,y:18+d*5.6});for(let k=0;k<kt;k++)KT.push({L:'ABCD'[k],x:150+k*6.5,y:41.5})}
+    else{const nx=176-hane*5.6;for(let d=0;d<hane;d++)for(let v=0;v<10;v++)NO.push({d,v,x:nx+d*5.6+2.8,y:31.5+v*4.6});for(let k=0;k<kt;k++)KT.push({L:'ABCD'[k],x:38+k*7,y:48})}
+    return{boy,half,W:180,H,mk:half?7:10,Q,HD,NO,KT,hane,kt,sik,cols:cols.length}};
+  if(f.boy==='t')return tr('t');return tr('y')||tr('t');
+}
+/* baskı kaydında tutulan yerleşim özeti (logo, yazı yok) */
+const smLayKey=f=>({sec:f.sec.map(s=>({ad:s.ad?1:'',n:+s.n})),sik:f.sik||4,kt:+f.kt||0,hane:+f.hane||0,boy:f.boy||'',alan:(f.alan||[]).map(()=>1)});
+function smFSvg(f,o){
+  const named=!!o.ad,L=smLay(f,named);if(!L)return '';
+  const{H,half,mk}=L,tx=(x,y,s,t,a='',w='',fill='')=>`<text x="${x}" y="${y}" font-size="${s}" ${a?`text-anchor="${a}"`:''} ${w?`font-weight="${w}"`:''} ${fill?`fill="${fill}"`:''}>${smE(t)}</text>`;
+  const h=mk/2;let g=[[0,0],[180,0],[0,H],[180,H]].map(([x,y])=>`<rect x="${x-h}" y="${y-h}" width="${mk}" height="${mk}"/>`).join('');
+  const lg=f.logo&&!o.nologo,bas=(f.baslik||'OPTİK CEVAP FORMU').slice(0,60),alt=[f.alt,o.sinav].filter(Boolean).join(' · ').slice(0,110);
+  const fld=named?['Adı Soyadı','Numarası','Sınıfı',...(f.alan||[]).filter(a=>!/^(Adı Soyadı|Numarası|Sınıfı)$/.test(a))]:(f.alan||[]);
+  const val={'Adı Soyadı':o.ad,'Numarası':o.no,'Sınıfı':o.sinif};
+  const line=(x,y,w,lab,s)=>{const v=val[lab];return v!=null&&named?`<text x="${x}" y="${y}" font-size="${s}">${smE(lab)}:  <tspan font-size="${s+.7}" font-weight="bold">${smE(v)}</tspan></text>`:tx(x,y,s,lab+':')+`<line x1="${x+lab.length*s*.56+2.5}" y1="${y+.6}" x2="${x+w-3}" y2="${y+.6}" stroke="#555" stroke-width=".2" stroke-dasharray=".6 .6"/>`};
+  if(half){
+    const lx=lg?22:8;if(lg)g+=`<image href="${f.logo}" x="6" y="4.5" width="13" height="13" preserveAspectRatio="xMidYMid meet"/>`;
+    g+=tx(lx,3.2,4.2,bas,'','bold')+tx(170.5,3.6,5,'Kod: '+o.kod,'end','bold')+tx(lx,9,2.9,alt);
+    const bw=(L.hane&&!named?112:174)-lx+2,bx=lx-2;g+=`<rect x="${bx}" y="11.5" width="${bw}" height="13" rx="1.5" fill="none" stroke="#333" stroke-width=".3"/>`;
+    const F=fld.slice(0,4),two=F.length>2,cwd=two?bw/2:bw;F.forEach((a,k)=>{const c=two?k%2:0,r=two?Math.floor(k/2):k;g+=line(bx+2+c*cwd,17+r*5.6,cwd,a,3.2)});
+    if(L.hane){g+=tx(121,14,2.6,'Öğrenci numaranızı hane hane boyayın','','bold');for(let d=0;d<L.hane;d++)g+=tx(117.5,18.9+d*5.6,2.3,(d+1)+'.','end')}
+    if(L.kt)g+=tx(146,42.4,2.8,'Kitapçık türü:','end','bold');
+  }else{
+    if(lg)g+=`<image href="${f.logo}" x="7" y="1" width="19" height="19" preserveAspectRatio="xMidYMid meet"/>`;
+    g+=tx(90,8,5.4,bas,'middle','bold')+tx(90,14.5,3.4,alt,'middle')+tx(169,4.5,4.2,'Kod: '+o.kod,'end','bold');
+    const rx=L.hane?176-L.hane*5.6-4:174;g+=`<rect x="6" y="52" width="${rx-6}" height="23" rx="1.5" fill="none" stroke="#333" stroke-width=".3"/>`;
+    const F=fld.slice(0,6),two=F.length>3,cwd=two?(rx-6)/2:rx-6;F.forEach((a,k)=>{const c=two?Math.floor(k/3):0,r=two?k%3:k;g+=line(8+c*cwd,58.5+r*6.5,cwd,a,3.3)});
+    if(L.hane){const nx=176-L.hane*5.6;g+=tx(nx+L.hane*2.8,21.6,2.6,'ÖĞRENCİ NUMARASI','middle','bold');for(let d=0;d<L.hane;d++)g+=`<rect x="${nx+d*5.6+.5}" y="23.2" width="4.6" height="5" fill="none" stroke="#333" stroke-width=".25"/>`}
+    if(L.kt)g+=tx(8,49,3.1,'Kitapçık türü:','','bold');
+  }
+  o.bits.forEach((v,i)=>{const c=smOCell(i);g+=`<rect x="${c.x}" y="${c.y}" width="4" height="4" ${v?'':'fill="none" stroke="#ccc" stroke-width=".15"'}/>`});
+  g+=tx(8,42.2,2.3,'Üstteki kare kodlar okuma içindir; üzerine yazmayın, boyamayın.');
+  const bub=(x,y,t,r,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#333" stroke-width=".3"/><text x="${x}" y="${y+s*.36}" font-size="${s}" text-anchor="middle" fill="#9a9a9a">${t}</text>`;
+  L.NO.forEach(b=>g+=bub(b.x,b.y,b.v,half?2:1.95,2.2));L.KT.forEach(b=>g+=bub(b.x,b.y,b.L,2.4,2.6));
+  g+=tx(8,half?46.5:79,2.7,'Doğru işaretleme: yuvarlağı koyu kalemle tamamen doldurun.  ●   Yanlış: ✓ ✗ ⊘ ya da yarım boyama.  Değiştirirken iyice silin.');
+  L.HD.forEach(d=>{g+=`<line x1="${d.x+1}" y1="${d.y+4.5}" x2="${d.x+d.w-2}" y2="${d.y+4.5}" stroke="#333" stroke-width=".25"/>`;const cx=d.x+d.w/2-.5,mx=Math.floor(d.w/1.15);
+    if(d.t.length<=mx*1.18)g+=tx(cx,d.y+3.4,d.t.length>mx?2.2:2.6,d.t,'middle','bold');
+    else{const w=d.t.split(' ');let a='',b='';const h=d.t.length/2;w.forEach(x=>{if(!b&&(a+' '+x).trim().length<=Math.max(h,x.length+a.length*0)+4)a=(a+' '+x).trim();else b=(b+' '+x).trim()});const cut=t=>t.length>mx*1.25?t.slice(0,Math.floor(mx*1.25)-1)+'…':t;g+=tx(cx,d.y+1.9,2,cut(a),'middle','bold')+tx(cx,d.y+4.0,2,cut(b),'middle','bold')}});
+  L.Q.forEach(q=>{g+=tx(q.x+7,q.y+1.1,3,q.no+'.','end','bold');q.o.forEach(b=>g+=bub(b.x,b.y,b.L,2.2,2.4))});
+  g+=`<text x="90" y="${H-4.5}" font-size="2.7" text-anchor="middle">Hazırlayan: <tspan font-weight="bold">Mehmet Ali SUKAS</tspan> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</text>`;
+  return half?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 190 133" width="190mm" height="133mm" font-family="Arial,DejaVu Sans,sans-serif" fill="#000">${g}</svg>`
+    :`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 192 279" width="192mm" height="279mm" font-family="Arial,DejaVu Sans,sans-serif" fill="#000">${g}</svg>`;
+}
+/* havuz testinin formu: tek bölüm, 4 şık */
+function smFPool(t){return{baslik:'OPTİK CEVAP FORMU',alt:hzLS('okul'),logo:hzLS('logo')||'',alan:['Adı Soyadı','Sınıfı','Numarası'],hane:4,kt:0,sik:4,yg:3,sec:[{ad:'',n:t.l.length,w:1}]}}
+/* ---- Tasarlayıcı ---- */
+function smFYeniKod(){const d=smDB();let k;do{k='F';for(let i=0;i<3;i++)k+=SM_B32[Math.floor(Math.random()*32)]}while(d.tests[k]);return k}
+function smTasarla(kod){
+  const d=smDB(),T=kod?d.tests[kod]:null;
+  let f=T?JSON.parse(JSON.stringify(T.f)):{...JSON.parse(JSON.stringify(SMF_PRE[0].f)),baslik:'OPTİK CEVAP FORMU',alt:hzLS('okul'),logo:hzLS('logo')||'',alan:['Adı Soyadı','Sınıfı','Numarası'],boy:''};
+  let ad=T?T.ad:'Deneme Sınavı';
+  const sel=(id,lab,opts,v)=>`<label class="sm-lbl">${lab}<select id="${id}">${opts.map(([k,t])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
+  const m=openModal(T?'Optik formu düzenle · '+kod:'Optik form tasarla',SMI.form,`<div class="smx-g"><div class="smx-l">
+    <div class="smx-r2"><label class="sm-lbl">Hazır şablon<select id="fxP"><option value="">Seçin…</option>${SMF_PRE.map((p,i)=>`<option value="${i}">${p.ad}</option>`).join('')}</select></label><label class="sm-lbl">Sınavın adı<input id="fxAd" maxlength="60"></label></div>
+    <div class="smx-r3"><label class="sm-lbl">Form başlığı<input id="fxB" maxlength="60"></label><label class="sm-lbl">Okul adı / alt başlık<input id="fxO" maxlength="80"></label><div class="sm-lbl">Logo<div class="smx-lg"><span id="fxLI" class="smx-li"></span><label class="b3 sm-file" title="Logo seç">${SMI.up}<input type="file" id="fxL" accept="image/*"></label><button class="b3" id="fxLX" title="Logoyu kaldır">${IC.trash}</button></div></div></div>
+    <div class="smx-al"><span class="smx-t">Bilgi alanları</span><div id="fxA" class="smx-ch"></div><input id="fxAE" maxlength="20" placeholder="+ Ek alan yazın, Enter"></div>
+    <div class="smx-r5">${sel('fxH','Öğrenci no',[[0,'Yok'],[3,'3 hane'],[4,'4 hane'],[5,'5 hane'],[6,'6 hane']],f.hane)}${sel('fxK','Kitapçık',[[0,'Yok'],[2,'A, B'],[4,'A–D']],f.kt)}${sel('fxS','Şık sayısı',[[4,'4 (A–D)'],[5,'5 (A–E)']],f.sik)}${sel('fxY','Yanlış kuralı',[[3,'3 yanlış 1 doğru'],[4,'4 yanlış 1 doğru'],[0,'Götürmez']],f.yg)}${sel('fxBo','Form boyu',[['','Kendiliğinden'],['t','Tam A4']],f.boy||'')}</div>
+    <div class="smx-sc"><div class="smx-sh"><span class="smx-t">Bölümler</span><span id="fxTop" class="sm-mut"></span><button class="b3" id="fxSA">${SMI.add}Bölüm ekle</button></div><div id="fxSec"></div></div>
+   </div><div class="smx-p"><div id="fxPv"></div><p id="fxInf" class="sm-mut"></p></div></div>
+   <div class="mfoot smx-f2"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smOk">${T?'Kaydet':'Kaydet ve cevap anahtarına geç'}</button></div>`,{wide:true});
+  $('#modal').classList.add('smx');
+  const I=id=>$('#'+id,m);I('fxAd').value=ad;I('fxB').value=f.baslik||'';I('fxO').value=f.alt||'';
+  const alanlar=()=>{const all=[...new Set([...SMF_ALAN,...f.alan])];I('fxA').innerHTML=all.map(a=>`<button class="smx-c" aria-pressed="${f.alan.includes(a)}" data-a="${smE(a)}">${smE(a)}</button>`).join('');
+    $$('.smx-c',m).forEach(b=>b.onclick=()=>{const a=b.dataset.a;f.alan=f.alan.includes(a)?f.alan.filter(x=>x!==a):[...f.alan,a].sort((x,y)=>{const i=SMF_ALAN.indexOf(x),j=SMF_ALAN.indexOf(y);return(i<0?99:i)-(j<0?99:j)});alanlar();pv()})};
+  const secs=()=>{I('fxSec').innerHTML=`<table class="sm-t smx-st"><thead><tr><th style="width:6%">#</th><th>Bölüm / ders adı</th><th style="width:16%">Soru</th><th style="width:16%">Katsayı</th><th style="width:9%"></th></tr></thead><tbody>${f.sec.map((s,j)=>`<tr><td>${j+1}</td><td><input data-j="${j}" data-f="ad" value="${smE(s.ad)}" maxlength="40" placeholder="${f.sec.length>1?'Ders adı':'Boş bırakılabilir'}"></td><td><input data-j="${j}" data-f="n" type="number" min="1" max="150" value="${s.n}"></td><td><input data-j="${j}" data-f="w" type="number" min="0" step="0.1" value="${s.w==null?1:s.w}"></td><td>${f.sec.length>1?`<button class="b3 sm-del" data-x="${j}" title="Bölümü sil">${IC.trash}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+    $$('#fxSec input',m).forEach(inp=>inp.oninput=()=>{const s=f.sec[+inp.dataset.j],k=inp.dataset.f;s[k]=k==='ad'?inp.value:Math.max(k==='n'?1:0,Math.min(150,+inp.value||0));f.lgs=0;pv()});
+    $$('#fxSec [data-x]',m).forEach(b=>b.onclick=()=>{f.sec.splice(+b.dataset.x,1);f.lgs=0;secs();pv()})};
+  const logo=()=>{I('fxLI').innerHTML=f.logo?`<img src="${f.logo}" alt="Logo">`:'<i class="sm-mut">yok</i>'};
+  const pv=()=>{const n=f.sec.reduce((a,s)=>a+(+s.n||0),0),L=smLay(f,false);I('fxTop').textContent=`Toplam ${n} soru`;
+    if(!L){I('fxPv').innerHTML='<div class="sm-empty"><h3>Sorular forma sığmıyor</h3><p>Soru sayısını azaltın ya da 4 şık seçin.</p></div>';I('fxInf').textContent='';I('smOk').disabled=true;return}
+    I('smOk').disabled=false;I('fxPv').innerHTML=smFSvg(f,{kod:T?kod:'F···',sinav:I('fxAd').value.trim(),bits:Array(40).fill(0)});
+    I('fxInf').innerHTML=L.half?'<b>Yarım A4</b>: bir sayfaya iki form basılır.':'<b>Tam A4</b>: her sayfaya bir form basılır.'};
+  ['fxB','fxO'].forEach(id=>I(id).oninput=()=>{f.baslik=I('fxB').value;f.alt=I('fxO').value;pv()});I('fxAd').oninput=pv;
+  I('fxH').onchange=e=>{f.hane=+e.target.value;pv()};I('fxK').onchange=e=>{f.kt=+e.target.value;pv()};I('fxS').onchange=e=>{f.sik=+e.target.value;pv()};I('fxY').onchange=e=>{f.yg=+e.target.value};I('fxBo').onchange=e=>{f.boy=e.target.value;pv()};
+  I('fxP').onchange=e=>{const p=SMF_PRE[+e.target.value];if(!p)return;Object.assign(f,JSON.parse(JSON.stringify(p.f)));if(!p.f.lgs)f.lgs=0;
+    ['fxH','fxK','fxS','fxY'].forEach((id,k)=>I(id).value=String(f[['hane','kt','sik','yg'][k]]));if(!T||!I('fxAd').value.trim())I('fxAd').value=p.ad.replace(/\s*\(.*\)/,'')+' Deneme Sınavı';secs();pv()};
+  I('fxAE').onkeydown=e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(v&&!f.alan.includes(v)){f.alan.push(v);alanlar();pv()}e.target.value=''};
+  I('fxSA').onclick=()=>{if(f.sec.length>=10)return toast('En çok 10 bölüm','bad');f.sec.push({ad:'',n:10,w:1});f.lgs=0;secs();pv()};
+  I('fxL').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const b=await createImageBitmap(fl),s=Math.min(1,320/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);f.logo=c.toDataURL('image/png');try{localStorage.setItem('hz_logo',f.logo)}catch(x){}logo();pv()}catch(x){toast('Resim açılamadı','bad')}};
+  I('fxLX').onclick=()=>{f.logo='';logo();pv()};
+  alanlar();secs();logo();pv();
+  I('smNo').onclick=closeModal;
+  I('smOk').onclick=()=>{const a=I('fxAd').value.trim()||'Deneme Sınavı';f.sec.forEach(s=>{s.ad=String(s.ad||'').trim();s.n=+s.n||1});f.baslik=I('fxB').value.trim();f.alt=I('fxO').value.trim();
+    const n=f.sec.reduce((x,s)=>x+s.n,0),d=smDB();
+    if(T){const o=d.tests[kod];if(o.n!==n&&d.sonuc[kod]&&Object.keys(d.sonuc[kod]).length&&!confirm('Bu sınava girilmiş sonuçlar var. Soru sayısı değişti; eski cevaplar yeni düzene uymayabilir. Yine de kaydedilsin mi?'))return;o.f=f;o.ad=a;o.n=n;smSave(d);closeModal();smView();toast('Form kaydedildi','ok')}
+    else{const k=smFYeniKod();d.tests[k]={tip:'form',ad:a,tarih:hzDate(),n,ts:Date.now(),f,key:{}};if(!smSave(d))return;closeModal();SM.tab='test';SM.pg=0;smView();smAnahtarF(k)}};
+}
+/* ---- Cevap anahtarı (bölüm bölüm, kitapçık kitapçık) ---- */
+function smAnahtarF(kod){
+  const d=smDB(),T=d.tests[kod],t=smTest(kod),f=T.f,H=smHarf(t),KT=t.kt?smKts(t):'A';let kt='A';
+  const K={},M={};KT.split('').forEach(k=>{K[k]=((T.key||{})[k]||'').padEnd(T.n,'.').slice(0,T.n);M[k]=((T.map||{})[k]||[]).map(x=>x+1).join(' ')});
+  const base=[];f.sec.reduce((a,s,j)=>{base[j]=a;return a+s.n},0);
+  const draw=()=>`${KT.length>1?`<div class="sm-tabs smx-kt">${KT.split('').map(k=>`<button class="b3 sm-tab" data-k="${k}" aria-pressed="${k===kt}">${k} kitapçığı <i>${K[k].replace(/\./g,'').length}/${T.n}</i></button>`).join('')}</div>`:''}
+    <div class="smx-keys">${f.sec.map((s,j)=>`<label class="sm-lbl"><span>${smE(s.ad||(f.sec.length>1?'Bölüm '+(j+1):'Cevaplar'))} <i class="sm-mut">(${s.n} soru)</i></span><input class="smx-ki" data-j="${j}" maxlength="${s.n}" value="${smE(K[kt].slice(base[j],base[j]+s.n).replace(/\.+$/,''))}" placeholder="${H.slice(0,4)}${H.slice(0,4)}…" autocomplete="off" spellcheck="false"></label>`).join('')}</div>
+    ${kt!=='A'?`<details class="smx-map" ${M[kt]?'open':''}><summary>İsteğe bağlı: ${kt} kitapçığındaki soruların A kitapçığındaki numaraları</summary><p class="sm-mut">Biliyorsanız ${kt}'deki 1., 2., 3. … soruların A'daki sıra numaralarını boşlukla yazın (genel sıra, 1–${T.n}). Girilirse soru analizi iki kitapçığı birleştirir; girilmezse her öğrenci kendi kitapçığının anahtarıyla puanlanır, soru analizi A kitapçığına göre yapılır.</p><input id="smxM" value="${smE(M[kt])}" placeholder="Örnek: 3 1 2 5 4 …"></details>`:''}`;
+  const m=openModal('Cevap anahtarı · '+kod,SMI.key,`<div class="sm-imp"><p>Her bölümün cevaplarını sırayla yazın (${H.split('').join(', ')}). İptal edilen ya da puanlanmayacak soru için nokta (.) yazın.</p><div id="smxKW">${draw()}</div>
+   <div class="mfoot smx-f3"><button class="b3" id="smxD">${SMI.form}Formu düzenle</button><button class="b3" id="smxP">${HZI.print}Anahtarı yazdır</button><button class="b3 pri" id="smOk">Kaydet</button></div></div>`,{wide:true});
+  const rd=()=>{const a=K[kt].split('');$$('.smx-ki',m).forEach(inp=>{const j=+inp.dataset.j,v=smCevTemiz(inp.value,f.sec[j].n,t.sik).replace(/\*/g,'.');for(let i=0;i<f.sec[j].n;i++)a[base[j]+i]=v[i]||'.'});K[kt]=a.join('');if($('#smxM',m))M[kt]=$('#smxM',m).value};
+  const bind=()=>{$$('.smx-ki',m).forEach(inp=>inp.oninput=()=>{const p=inp.selectionStart,v=smCevTemiz(inp.value,f.sec[+inp.dataset.j].n,t.sik).replace(/\*/g,'.');if(v!==inp.value){inp.value=v;try{inp.setSelectionRange(p,p)}catch(e){}}rd();const b=$(`.sm-tab[data-k="${kt}"] i`,m);if(b)b.textContent=K[kt].replace(/\./g,'').length+'/'+T.n});
+    $$('.smx-ki',m).forEach((inp,i,all)=>inp.onkeydown=e=>{if(e.key==='Enter'&&all[i+1])all[i+1].focus()});
+    $$('.smx-kt .sm-tab',m).forEach(b=>b.onclick=()=>{rd();kt=b.dataset.k;$('#smxKW',m).innerHTML=draw();bind()})};bind();
+  const save=()=>{rd();const d=smDB(),o=d.tests[kod];o.key={};o.map={};let bad='';
+    KT.split('').forEach(k=>{if(K[k].replace(/\./g,''))o.key[k]=K[k].replace(/\.+$/,'');if(k!=='A'&&M[k].trim()){const a=M[k].trim().split(/[\s,;]+/).map(x=>+x-1);if(a.length!==T.n||a.some(x=>!(x>=0&&x<T.n))||new Set(a).size!==a.length)bad=k;else o.map[k]=a}});
+    if(bad){toast(bad+' kitapçığı sıra numaraları eksik ya da hatalı (1–'+T.n+' arası, her biri bir kez)','bad');return false}smSave(d);return true};
+  $('#smOk',m).onclick=()=>{if(save()){closeModal();smView();toast('Cevap anahtarı kaydedildi','ok')}};
+  $('#smxD',m).onclick=()=>{if(save())smTasarla(kod)};
+  $('#smxP',m).onclick=()=>{if(!save())return;const d=smDB(),o=d.tests[kod],tt=smTest(kod);
+    smYaz(smDoc('Cevap_Anahtari_'+kod,`<p class="alt" style="font-size:10.5pt;color:#111">${smE(o.f.alt||'')}</p><h1>${smE(o.ad)} · Cevap Anahtarı</h1><p class="alt">Kod ${kod} · ${o.n} soru · ${smE(o.tarih)}</p>${KT.split('').map(k=>{const s=(o.key||{})[k]||'';return `<h2>${KT.length>1?k+' kitapçığı':'Cevaplar'}</h2>${o.f.sec.map((sc,j)=>`<p style="margin:2mm 0 1mm"><b>${smE(sc.ad||(o.f.sec.length>1?'Bölüm '+(j+1):''))}</b></p><div class="cv">${Array.from({length:sc.n},(_,i)=>{const c=s[base[j]+i]||'';return `<span class="${c&&c!=='.'?'ok':''}"><i>${i+1}</i>${c&&c!=='.'?c:'–'}</span>`}).join('')}</div>`).join('')}`}).join('')}`),'Anahtar')};
 }
 /* ---- Optik form: kişiye özel (ad, numara basılı) ya da genel form; A4'e iki form. Fotoğraf/tarama ile okuma ---- */
 const SMO={W:180,H:124,r:2.3};
@@ -2185,43 +2434,29 @@ function smOBits(kod,bid,idx){const b=[];smPut(b,bid,8);smPut(b,idx,7);for(const
 function smOParse(b){if(b.length!==40)return null;const h=b.slice(0,30);let cc=0;for(let i=30;i<40;i++)cc=cc*2+b[i];if(smOChk(h)!==cc)return null;
   let p=0;const g=n=>{let v=0;for(let i=0;i<n;i++)v=v*2+b[p++];return v};const bid=g(8),idx=g(7);let kod='';for(let i=0;i<3;i++)kod+=SM_B32[g(5)];return{kod,bid,idx}}
 const smOCell=i=>({x:8+(i%20)*5,y:i<20?28:33.5});
-function smOSvg(o){
-  const{t,ad,no,sinif,bits,genel,okul,baslik}=o,B=smOBub(t.l.length);
-  const tx=(x,y,s,txt,a='',w='')=>`<text x="${x}" y="${y}" font-size="${s}" ${a?`text-anchor="${a}"`:''} ${w?`font-weight="${w}"`:''}>${smE(txt)}</text>`;
-  let g=`<rect x="-3.5" y="-3.5" width="7" height="7"/><rect x="176.5" y="-3.5" width="7" height="7"/><rect x="-3.5" y="120.5" width="7" height="7"/><rect x="176.5" y="120.5" width="7" height="7"/>`;
-  g+=tx(8,3.2,4.2,'OPTİK CEVAP FORMU','','bold')+tx(172,3.6,5.2,'Test: '+t.kod,'end','bold');
-  g+=tx(8,9,2.9,[okul,baslik].filter(Boolean).join(' · ').slice(0,95));
-  g+=`<rect x="6" y="11.5" width="${genel?106:166}" height="13" rx="1.5" fill="none" stroke="#333" stroke-width=".3"/>`;
-  if(genel)g+=tx(8,17,3.4,'Adı Soyadı: ..............................................................')+tx(8,22.6,3.4,'Sınıfı: ................    Numarası: ................');
-  else g+=tx(8,17.3,4.3,ad,'','bold')+tx(8,22.6,3.5,`No: ${no}   ·   Sınıf: ${sinif}`);
-  bits.forEach((v,i)=>{const c=smOCell(i);g+=`<rect x="${c.x}" y="${c.y}" width="4" height="4" ${v?'':'fill="none" stroke="#ccc" stroke-width=".15"'}/>`});
-  g+=tx(8,41.3,2.3,'Üstteki kare kodlar okuma içindir; üzerine yazmayın, boyamayın.','','');
-  if(genel){g+=tx(121,14,2.6,'Öğrenci numaranızı hane hane boyayın','','bold');for(let d=0;d<4;d++)g+=tx(117.5,18.9+d*5.6,2.3,(d+1)+'.','end');
-    smONo().forEach(b=>g+=`<circle cx="${b.x}" cy="${b.y}" r="2" fill="none" stroke="#333" stroke-width=".3"/><text x="${b.x}" y="${b.y+.85}" font-size="2.2" text-anchor="middle" fill="#9a9a9a">${b.v}</text>`)}
-  g+=tx(8,46.5,2.7,'Doğru işaretleme: yuvarlağı koyu kalemle tamamen doldurun.  ●   Yanlış: ✓ ✗ ⊘ ya da yarım boyama.  Değiştirirken iyice silin.');
-  B.forEach(q=>{g+=tx(q.x+2.6,q.y+1.1,3.1,q.n+'.','end','bold');q.o.forEach(b=>g+=`<circle cx="${b.x}" cy="${b.y}" r="${SMO.r}" fill="none" stroke="#333" stroke-width=".3"/><text x="${b.x}" y="${b.y+.9}" font-size="2.5" text-anchor="middle" fill="#9a9a9a">${b.L}</text>`)});
-  g+=`<text x="90" y="119.5" font-size="2.7" text-anchor="middle">Hazırlayan: <tspan font-weight="bold">Mehmet Ali SUKAS</tspan> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 190 133" width="190mm" height="133mm" font-family="Arial,DejaVu Sans,sans-serif" fill="#000">${g}</svg>`;
-}
-function smOBaski(kod,sid,ogrIds){const d=smDB();d.baski=d.baski||{};let bid=1;const used=Object.keys(d.baski).map(Number);if(used.length){bid=(Math.max(...used)%255)+1;while(used.includes(bid)&&used.length<255)bid=bid%255+1}
-  d.baski[bid]={kod,sid,ogr:ogrIds,ts:Date.now()};smSave(d);return bid}
+function smOBaski(kod,sid,ogrIds,lay){const d=smDB();d.baski=d.baski||{};let bid=1;const used=Object.keys(d.baski).map(Number);if(used.length){bid=(Math.max(...used)%255)+1;while(used.includes(bid)&&used.length<255)bid=bid%255+1}
+  d.baski[bid]={kod,sid,ogr:ogrIds,ts:Date.now(),lay};smSave(d);return bid}
 function smOptikForm(kod,sid){
-  const d=smDB(),t=smTest(kod);if(!t)return;if(t.l.length>40)return toast('Optik form en çok 40 soruluk testler içindir','bad');
+  const d=smDB(),t=smTest(kod);if(!t)return;const T=d.tests[kod],f=t.tip==='form'?T.f:smFPool(t);
   const s=sid?d.siniflar.find(x=>x.id===sid):null,L=s?smSortOgr(s.ogr):[];
   if(s&&!L.length)return toast('Bu sınıfta öğrenci yok','bad');
-  const m=openModal('Optik form · '+kod,SMI.form,`<div class="sm-imp"><p>${s?`<b>${smE(s.ad)}</b> sınıfının ${L.length} öğrencisi için adı ve numarası basılı form hazırlanır.`:'Adsız genel form: öğrenci numarasını kendisi boyar.'} Bir A4 sayfaya iki form sığar; ortadaki kesik çizgiden kesin.</p>
-   ${s?'':`<label class="sm-lbl">Kaç form?<input id="smOA" type="number" min="1" max="80" value="30"></label>`}
-   <ul class="sm-tips"><li>Kâğıdı küçültmeden, <b>%100 boyutta</b> yazdırın.</li><li>Öğrenciler yuvarlakları koyu kalemle tam doldursun.</li><li>Okutmak için formların fotoğrafını çekin ya da tarayıcıdan geçirin, sonra <b>Optik oku</b>'ya basın.</li></ul>
+  if(!smLay(f,!!s))return toast('Sorular forma sığmıyor; formu düzenleyin','bad');
+  const half=smLay(f,!!s).half;
+  const m=openModal('Optik form · '+kod,SMI.form,`<div class="sm-imp"><p>${s?`<b>${smE(s.ad)}</b> sınıfının ${L.length} öğrencisi için adı ve numarası basılı form hazırlanır.`:'Adsız genel form: öğrenci adını yazar'+(f.hane?', numarasını boyar.':'.')} ${half?'Bir A4 sayfaya iki form sığar; ortadaki kesik çizgiden kesin.':'Her A4 sayfaya bir form basılır.'}</p>
+   ${s?'':`<label class="sm-lbl">Kaç form?<input id="smOA" type="number" min="1" max="200" value="30"></label>`}
+   <ul class="sm-tips"><li>Kâğıdı küçültmeden, <b>%100 boyutta</b> yazdırın.</li><li>Öğrenciler yuvarlakları koyu kalemle tam doldursun.</li>${f.kt?'<li>Öğrenci <b>kitapçık türünü</b> de boyasın.</li>':''}<li>Okutmak için formların fotoğrafını çekin ya da tarayıcıdan geçirin, sonra <b>Optik oku</b>'ya basın.</li></ul>
    <div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smOk">${HZI.print}Formları yazdır</button></div></div>`);
   $('#smNo',m).onclick=closeModal;
-  $('#smOk',m).onclick=()=>{const okul=hzLS('okul'),baslik=d.tests[kod].ad;let F=[];
-    if(s){const bid=smOBaski(kod,sid,L.map(o=>o.id));F=L.map((o,i)=>smOSvg({t,ad:o.ad,no:o.no,sinif:s.ad,bits:smOBits(t.kod,bid,i),okul,baslik}))}
-    else{const n=Math.max(1,Math.min(80,+$('#smOA',m).value||30)),bid=smOBaski(kod,'',[]);const sv=smOSvg({t,genel:true,bits:smOBits(t.kod,bid,127),okul,baslik});F=Array(n).fill(sv)}
-    closeModal();smYaz(smOFormDoc(F,kod))};
+  $('#smOk',m).onclick=()=>{const sinav=t.tip==='form'?T.ad:[T.ad].filter(Boolean).join('');let F=[];const lay=smLayKey(f);
+    if(s){const bid=smOBaski(kod,sid,L.map(o=>o.id),lay);F=L.map((o,i)=>smFSvg(f,{kod,sinav,ad:o.ad,no:o.no,sinif:s.ad,bits:smOBits(kod,bid,i)}))}
+    else{const n=Math.max(1,Math.min(200,+$('#smOA',m).value||30)),bid=smOBaski(kod,'',[],lay);const sv=smFSvg(f,{kod,sinav,bits:smOBits(kod,bid,127)});F=Array(n).fill(sv)}
+    closeModal();smYaz(smOFormDoc(F,kod,half))};
 }
-function smOFormDoc(F,kod){const pages=[];for(let i=0;i<F.length;i+=2)pages.push(`<div class="op"><div class="f1">${F[i]}</div><div class="cut"></div>${F[i+1]?`<div class="f2">${F[i+1]}</div>`:''}</div>`);
+function smOFormDoc(F,kod,half){const pages=[];
+  if(half)for(let i=0;i<F.length;i+=2)pages.push(`<div class="op"><div class="f1">${F[i]}</div><div class="cut"></div>${F[i+1]?`<div class="f2">${F[i+1]}</div>`:''}</div>`);
+  else F.forEach(x=>pages.push(`<div class="op"><div class="ft">${x}</div></div>`));
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Optik_Form_${kod}</title><style>@page{size:A4;margin:0}body{margin:0}.op{position:relative;width:210mm;height:296mm;overflow:hidden;break-after:page;page-break-after:always}.op:last-child{break-after:auto}
-  .op svg{position:absolute;left:10mm;display:block}.f1 svg{top:8mm}.f2 svg{top:156mm}.cut{position:absolute;left:4mm;right:4mm;top:148.5mm;border-top:1px dashed #888}</style></head><body>${pages.join('')}</body></html>`}
+  .op svg{position:absolute;left:10mm;display:block}.f1 svg{top:8mm}.f2 svg{top:156mm}.ft svg{left:9mm;top:8.5mm}.cut{position:absolute;left:4mm;right:4mm;top:148.5mm;border-top:1px dashed #888}</style></head><body>${pages.join('')}</body></html>`}
 /* ---- Okuma ---- */
 function smHomog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
   for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
@@ -2263,9 +2498,9 @@ function smOQuads(B){
     const cx=P.reduce((t,p)=>t+p.x,0)/4,cy=P.reduce((t,p)=>t+p.y,0)/4;const Q=P.slice().sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx));
     const D=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),e=[D(Q[0],Q[1]),D(Q[1],Q[2]),D(Q[2],Q[3]),D(Q[3],Q[0])];
     if(e[0]/e[2]>1.4||e[2]/e[0]>1.4||e[1]/e[3]>1.4||e[3]/e[1]>1.4)continue;const asp=(e[0]+e[2])/(e[1]+e[3]),ar=asp>1?asp:1/asp;if(ar<1.2||ar>1.8)continue;
-    const ms=ss.reduce((t,v)=>t+v,0)/4/Math.max(e[0]+e[2],e[1]+e[3])*2;if(ms<.028||ms>.06)continue;
+    const ms=ss.reduce((t,v)=>t+v,0)/4/Math.max(e[0]+e[2],e[1]+e[3])*2;if(ms<.026||ms>.06)continue;
     const area=Math.abs((Q[0].x*Q[1].y-Q[1].x*Q[0].y)+(Q[1].x*Q[2].y-Q[2].x*Q[1].y)+(Q[2].x*Q[3].y-Q[3].x*Q[2].y)+(Q[3].x*Q[0].y-Q[0].x*Q[3].y))/2;
-    all.push({sc:area*(1-Math.abs(ar-1.452)*.8)*(1-Math.abs(ms-.039)*8),Q,ids:[a,b,c,d]})}
+    all.push({sc:area*(1-Math.abs(ar-1.465)*.8)*(1-Math.abs(ms-.038)*8),Q,ids:[a,b,c,d]})}
   return all.sort((p,q)=>q.sc-p.sc).slice(0,60);
 }
 function smOFind(I){const Q=smOQuads(smOBlobs(I)),used=new Set(),out=[];
@@ -2273,25 +2508,31 @@ function smOFind(I){const Q=smOQuads(smOBlobs(I)),used=new Set(),out=[];
   return out.sort((a,b)=>a.q.Q.reduce((t,v)=>t+v.y,0)-b.q.Q.reduce((t,v)=>t+v.y,0))}
 function smOSamp(I,map,x,y,r){const{g,w,h}=I;const[cx,cy]=map(x,y),[ex,ey]=map(x+r,y),R=Math.hypot(ex-cx,ey-cy);let s=0,n=0;
   for(let yy=Math.floor(cy-R);yy<=cy+R;yy++)for(let xx=Math.floor(cx-R);xx<=cx+R;xx++){if(xx<0||yy<0||xx>=w||yy>=h)continue;if((xx-cx)**2+(yy-cy)**2>R*R)continue;s+=g[yy*w+xx];n++}return n?s/n:255}
+/* iki boy denenir (yarım A4: 180×124, tam A4: 180×267 mm); kimlik şeridi ikisinde de aynı yerde */
 function smOForm(I,quad){
-  const C=[[0,0],[SMO.W,0],[SMO.W,SMO.H],[0,SMO.H]];
+  for(const H of [124,267]){const C=[[0,0],[180,0],[180,H],[0,H]];
   for(let rot=0;rot<4;rot++){const P=[0,1,2,3].map(k=>{const q=quad.Q[(k+rot)%4];return[q.x,q.y]});const map=smHomog(C,P);
-    const ink=[[0,0],[SMO.W,0],[0,SMO.H],[SMO.W,SMO.H]].map(([x,y])=>smOSamp(I,map,x,y,2.2)).reduce((a,b)=>a+b,0)/4;
-    const paper=[[60,47.8],[110,47.8],[150,9],[95,124]].map(([x,y])=>smOSamp(I,map,x,y,1.2)).sort((a,b)=>b-a)[1];
+    const ink=[[0,0],[180,0],[0,H],[180,H]].map(([x,y])=>smOSamp(I,map,x,y,2.2)).reduce((a,b)=>a+b,0)/4;
+    const paper=[[7.2,26.2],[108.5,26.2],[7.2,39.2],[108.5,39.2]].map(([x,y])=>smOSamp(I,map,x,y,1.2)).sort((a,b)=>b-a)[1];
     const sc=v=>Math.max(0,Math.min(1,(paper-v)/Math.max(30,paper-ink)));
     if(paper-ink<40)continue;const bits=[];let net=true;for(let i=0;i<40;i++){const c=smOCell(i),v=sc(smOSamp(I,map,c.x+2,c.y+2,1.3));if(v>.3&&v<.65)net=false;bits.push(v>.5?1:0)}
     if(!net)continue;const id=smOParse(bits);if(!id)continue;const bs=(smDB().baski||{})[id.bid];if(!bs||!bs.kod.startsWith(id.kod))continue;if(id.idx!==127&&!bs.ogr[id.idx])continue;
-    return{map,sc,id,ink,paper}}
+    const L=bs.lay?smLay(bs.lay,id.idx!==127):null;if(L?L.H!==H:H!==124)continue;
+    return{map,sc,id,ink,paper,L}}}
   return null;
 }
+/* bir yuvarlak grubundan seçilen harf: '.' boş, '*' çift; dbt: belirsiz */
+function smOPick(v,L){const mn=Math.min(...v),o=v.map((x,k)=>[x-mn*.5,k]).sort((a,b)=>b[0]-a[0]),top=o[0][0],sec=o[1]?o[1][0]:0;let c='.',dbt=false;
+  if(top>.42){if(sec>.42&&top-sec<.22){c='*';dbt=true}else{c=L[o[0][1]];if(sec>.26)dbt=true}}else if(top>.24){c=L[o[0][1]];dbt=true}return{c,dbt}}
 function smORead(I,F,n,genel){
-  const B=smOBub(n),cev=[],sup=[],det=[];
-  B.forEach((q,i)=>{const s=q.o.map(b=>F.sc(smOSamp(I,F.map,b.x,b.y,SMO.r*.62)));const mn=Math.min(...s),o=s.map((v,k)=>[v-mn*.5,k]).sort((a,b)=>b[0]-a[0]);
-    const top=o[0][0],sec=o[1][0];let c='.',dbt=false;
-    if(top>.42){if(sec>.42&&top-sec<.22){c='*';dbt=true}else{c='ABCD'[o[0][1]];if(sec>.26)dbt=true}}else if(top>.24){c='ABCD'[o[0][1]];dbt=true}
-    cev.push(c);if(dbt)sup.push(i);det.push(s)});
-  let no='';if(genel){for(let d=0;d<4;d++){const s=[];for(let v=0;v<10;v++)s.push(F.sc(smOSamp(I,F.map,121+v*5.6,18+d*5.6,1.3)));const mx=Math.max(...s);if(mx>.4)no+=s.indexOf(mx)}}
-  return{cev:cev.join(''),sup,no:no.replace(/^0+(?=\d)/,''),det};
+  const cev=[],sup=[];const smp=(x,y,r)=>F.sc(smOSamp(I,F.map,x,y,r));
+  if(!F.L){const B=smOBub(n);B.forEach((q,i)=>{const p=smOPick(q.o.map(b=>smp(b.x,b.y,SMO.r*.62)),'ABCD');cev.push(p.c);if(p.dbt)sup.push(i)});
+    let no='';if(genel){for(let d=0;d<4;d++){const s=[];for(let v=0;v<10;v++)s.push(smp(121+v*5.6,18+d*5.6,1.3));const mx=Math.max(...s);if(mx>.4)no+=s.indexOf(mx)}}
+    return{cev:cev.join(''),sup,no:no.replace(/^0+(?=\d)/,''),kt:'A',ktSup:false}}
+  const L=F.L;L.Q.forEach((q,i)=>{const p=smOPick(q.o.map(b=>smp(b.x,b.y,1.35)),'ABCDE'.slice(0,L.sik));cev.push(p.c);if(p.dbt)sup.push(i)});
+  let no='';if(genel&&L.hane){for(let d=0;d<L.hane;d++){const s=L.NO.filter(b=>b.d===d).map(b=>smp(b.x,b.y,1.2));const mx=Math.max(...s);no+=mx>.4?s.indexOf(mx):''}}
+  let kt='A',ktSup=false;if(L.kt){const p=smOPick(L.KT.map(b=>smp(b.x,b.y,1.4)),'ABCD');if(p.c==='.'||p.c==='*'){ktSup=true}else{kt=p.c;ktSup=p.dbt}}
+  return{cev:cev.join(''),sup,no:no.replace(/^0+(?=\d)/,''),kt,ktSup};
 }
 async function smOptikOku(){
   const m=openModal('Optik oku',SMI.cam,`<div class="sm-imp"><p>Form fotoğraflarını (telefon) ya da tarayıcı çıktısını (JPEG, PNG, PDF) seçin. Birden çok dosya birlikte seçilebilir; bir sayfada iki form olabilir. Görüntüler bu bilgisayarda okunur.</p>
@@ -2304,30 +2545,36 @@ async function smOptikOku(){
           for(const{q,F}of smOFind(I)){okn++;const d=smDB(),bs=d.baski[F.id.bid],t=smTest(bs.kod);if(!t){H.push(f.name+': test '+bs.kod+' silinmiş');continue}
             const genel=F.id.idx===127,rd=smORead(I,F,t.l.length,genel);
             let sid=bs?bs.sid:'',oid=bs&&!genel?bs.ogr[F.id.idx]:null;
-            if(genel&&sid&&rd.no){const s=d.siniflar.find(x=>x.id===sid);const o=s&&s.ogr.find(x=>x.no===rd.no);oid=o?o.id:null}
-            R.push({f:f.name,kod:t.kod,sid,oid,no:rd.no,genel,cev:rd.cev,sup:rd.sup,n:t.l.length,thumb:smOThumb(I,q)})}
+            if(genel&&rd.no){const S=sid?d.siniflar.filter(x=>x.id===sid):d.siniflar,hit=[];S.forEach(s=>s.ogr.forEach(o=>{if(String(o.no)===rd.no)hit.push([s.id,o.id])}));if(hit.length===1){[sid,oid]=hit[0]}}
+            R.push({f:f.name,kod:t.kod,sid,oid,no:rd.no,genel,cev:rd.cev,sup:rd.sup,n:t.l.length,sik:t.sik||4,kts:t.kt?smKts(t):'',kt:rd.kt,ktSup:rd.ktSup,thumb:smOThumb(I,q)})}
           if(!okn)H.push(f.name+': form bulunamadı (dört köşe kare görünmüyor, ya da form bu bilgisayarda basılmamış; yedekten yükleyin)')}catch(err){H.push(f.name+': okunamadı')}}}
     closeModal();smOSonuc(R,H)};
 }
 function smOThumb(I,q){const xs=q.Q.map(p=>p.x),ys=q.Q.map(p=>p.y),x0=Math.max(0,Math.min(...xs)-20),y0=Math.max(0,Math.min(...ys)-20),w=Math.min(I.w,Math.max(...xs)+20)-x0,h=Math.min(I.h,Math.max(...ys)+20)-y0;
   const c=document.createElement('canvas'),s=Math.min(1,520/w);c.width=w*s;c.height=h*s;c.getContext('2d').drawImage(I.cv,x0,y0,w,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
 function smOSonuc(R,H){
-  const d=smDB();const ad=r=>{const s=d.siniflar.find(x=>x.id===r.sid),o=s&&s.ogr.find(x=>x.id===r.oid);return o?`${o.no} · ${o.ad}`:r.genel?`No ${r.no||'?'} · listede yok`:'?'};
-  const sn=r=>(d.siniflar.find(x=>x.id===r.sid)||{}).ad||'Sınıf seçilmedi';
-  const m=openModal('Okuma sonucu',SMI.cam,`<div class="sm-imp"><p><b>${R.length}</b> form okundu.${R.some(r=>r.sup.length)?' <b style="color:#b26a00">Turuncu</b> sorularda işaret belirsiz; kontrol edip gerekirse düzeltin.':''}${H.length?`<br><b style="color:var(--bad)">Okunamayanlar:</b> ${H.map(smE).join(' · ')}`:''}</p>
-   <div class="sm-pv"><table class="sm-t"><thead><tr><th style="width:5%"><input type="checkbox" id="smOAll" checked></th><th>Öğrenci</th><th>Sınıf · Test</th><th>Cevaplar</th><th style="width:12%"></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><input type="checkbox" class="smOC" data-i="${i}" ${r.oid?'checked':'disabled'}></td><td><b>${smE(ad(r))}</b></td><td>${smE(sn(r))} · ${r.kod}</td>
+  const d=smDB(),OG=[];d.siniflar.forEach(s=>smSortOgr(s.ogr).forEach(o=>OG.push({sid:s.id,oid:o.id,t:`${s.ad} · ${o.no} · ${o.ad}`})));
+  const ad=r=>{const s=d.siniflar.find(x=>x.id===r.sid),o=s&&s.ogr.find(x=>x.id===r.oid);return o?`<b>${smE(o.no)} · ${smE(o.ad)}</b><br><small class="sm-mut">${smE(s.ad)}</small>`:null};
+  const who=(r,i)=>ad(r)||`<select class="smOW" data-i="${i}"><option value="">${r.genel&&r.no?'No '+smE(r.no)+' bulunamadı · seçin':'Öğrenci seçin'}</option>${OG.map(o=>`<option value="${o.sid}|${o.oid}">${smE(o.t)}</option>`).join('')}</select>`;
+  const kt=(r,i)=>r.kts?`<button class="b3 smOK ${r.ktSup?'sup':''}" data-i="${i}" title="Kitapçık türü (değiştirmek için dokunun)">${r.ktSup?'?':r.kt}</button>`:'';
+  const bel=R.some(r=>r.sup.length||r.ktSup);
+  const m=openModal('Okuma sonucu',SMI.cam,`<div class="sm-imp"><p><b>${R.length}</b> form okundu.${bel?' <b style="color:#b26a00">Turuncu</b> yerlerde işaret belirsiz; <b>Gör</b> ile kontrol edip gerekirse düzeltin.':''}${H.length?`<br><b style="color:var(--bad)">Okunamayanlar:</b> ${H.map(smE).join(' · ')}`:''}</p>
+   <div class="sm-pv"><table class="sm-t"><thead><tr><th style="width:5%"><input type="checkbox" id="smOAll" checked></th><th style="width:26%">Öğrenci</th><th style="width:8%">Test</th>${R.some(r=>r.kts)?'<th style="width:7%">Kitapçık</th>':''}<th>Cevaplar</th><th style="width:11%"></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><input type="checkbox" class="smOC" data-i="${i}" ${r.oid?'checked':'disabled'}></td><td>${who(r,i)}</td><td>${r.kod}</td>${R.some(x=>x.kts)?`<td>${kt(r,i)}</td>`:''}
      <td class="sm-oc" data-i="${i}">${r.cev.split('').map((c,k)=>`<span class="${r.sup.includes(k)?'sup':''}" title="${k+1}. soru">${c==='.'?'·':c}</span>`).join('')}</td><td class="sm-act"><button class="b3" data-v="${i}">${IC.eye||IC.pen}Gör</button></td></tr>`).join('')}</tbody></table></div>
    <div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smOk" ${R.some(r=>r.oid)?'':'disabled'}>Seçilenleri kaydet</button></div></div>`,{wide:true});
   $('#smOAll',m).onchange=e=>$$('.smOC:not(:disabled)',m).forEach(c=>c.checked=e.target.checked);
+  $$('.smOW',m).forEach(sl=>sl.onchange=()=>{const r=R[+sl.dataset.i];[r.sid,r.oid]=sl.value?sl.value.split('|'):['',null];smOSonuc(R,H)});
+  $$('.smOK',m).forEach(b=>b.onclick=()=>{const r=R[+b.dataset.i];const k=r.ktSup?r.kts[0]:r.kts[(r.kts.indexOf(r.kt)+1)%r.kts.length];r.kt=k;r.ktSup=false;smOSonuc(R,H)});
   $$('[data-v]',m).forEach(b=>b.onclick=()=>smODuzelt(R,H,+b.dataset.v));
   $('#smNo',m).onclick=closeModal;
-  $('#smOk',m).onclick=()=>{let n=0,last=null;$$('.smOC',m).forEach(c=>{if(!c.checked)return;const r=R[+c.dataset.i];smKaydet(r.kod,r.sid,r.oid,r.cev.replace(/\.+$/,''));n++;last=r});closeModal();
+  $('#smOk',m).onclick=()=>{let n=0,last=null;$$('.smOC',m).forEach(c=>{if(!c.checked)return;const r=R[+c.dataset.i];if(!r.oid)return;smKaydet(r.kod,r.sid,r.oid,smBirles(r.kts?r.kt:'A',r.cev.replace(/\.+$/,'')));n++;last=r});closeModal();
     toast(n+' öğrencinin cevabı kaydedildi','ok');if(last){SM.sinif=null;SM.rapor=null;SM.giris={kod:last.kod,sid:last.sid,pg:0};smGo();smView()}};
 }
-function smODuzelt(R,H,i){const r=R[i];let c=r.cev.padEnd(r.n,'.').split('');
-  const draw=()=>`<div class="sm-bub" style="grid-auto-flow:column;grid-template-rows:repeat(${Math.ceil(c.length/2)},auto)">${c.map((v,k)=>`<div class="sm-br ${r.sup.includes(k)?'sup':''}"><i>${k+1}</i>${'ABCD'.split('').map(L=>`<button class="sm-bb ${v===L||v==='*'?'on':''}" data-i="${k}" data-l="${L}">${L}</button>`).join('')}</div>`).join('')}</div>`;
+function smODuzelt(R,H,i){const r=R[i],L='ABCDE'.slice(0,r.sik||4);let c=r.cev.padEnd(r.n,'.').split('');
+  const draw=()=>`${r.kts?`<div class="smx-ktr"><b>Kitapçık:</b>${r.kts.split('').map(k=>`<button class="sm-bb ${!r.ktSup&&r.kt===k?'on':''} ${r.ktSup?'sup':''}" data-k="${k}">${k}</button>`).join('')}</div>`:''}<div class="sm-bub" style="grid-auto-flow:column;grid-template-rows:repeat(${Math.ceil(c.length/(c.length>60?3:2))},auto)">${c.map((v,k)=>`<div class="sm-br ${r.sup.includes(k)?'sup':''}"><i>${k+1}</i>${L.split('').map(x=>`<button class="sm-bb ${v===x||v==='*'?'on':''}" data-i="${k}" data-l="${x}">${x}</button>`).join('')}</div>`).join('')}</div>`;
   const m=openModal('Formu kontrol edin',SMI.cam,`<div class="sm-oz"><img src="${r.thumb}" alt="Okunan form"><div><div id="smBW">${draw()}</div></div></div><div class="mfoot"><button class="b3" id="smNo">Geri</button><button class="b3 pri" id="smOk">Tamam</button></div>`,{wide:true});
-  const bind=()=>$$('.sm-bb',m).forEach(b=>b.onclick=()=>{const k=+b.dataset.i;c[k]=c[k]===b.dataset.l?'.':b.dataset.l;r.sup=r.sup.filter(x=>x!==k);$('#smBW',m).innerHTML=draw();bind()});bind();
+  const bind=()=>{$$('.sm-bb[data-i]',m).forEach(b=>b.onclick=()=>{const k=+b.dataset.i;c[k]=c[k]===b.dataset.l?'.':b.dataset.l;r.sup=r.sup.filter(x=>x!==k);$('#smBW',m).innerHTML=draw();bind()});
+    $$('.sm-bb[data-k]',m).forEach(b=>b.onclick=()=>{r.kt=b.dataset.k;r.ktSup=false;$('#smBW',m).innerHTML=draw();bind()})};bind();
   $('#smNo',m).onclick=()=>smOSonuc(R,H);$('#smOk',m).onclick=()=>{r.cev=c.join('');smOSonuc(R,H)};
 }
 /* /SINAV-JS */
