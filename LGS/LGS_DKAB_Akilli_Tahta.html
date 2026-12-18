@@ -670,6 +670,24 @@ body.focus .side{display:none}
 .hz-st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--stage);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:1rem;line-height:1.4}
 .hz-st li>b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:1.2rem}
 /* /HAVUZ-CSS */
+
+/* klasör düzeni (18 Ara 2026) */
+.hkv .wrap{max-width:1400px}
+.hk-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.hk-yol{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:48px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 12px;font-size:1.02rem}
+.hk-yb.b3{width:auto;min-height:38px;padding:2px 12px;margin:0;font-size:.95rem}.hk-ys{color:var(--muted);font-weight:700}
+.hk-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hk-tools>.b3{width:auto;min-height:52px;padding:4px 16px;display:inline-flex;align-items:center;gap:8px;margin:0}.hk-tools .b3 svg{width:22px;height:22px}
+.hk-tb{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem}
+.hk-g{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.hk-t{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:170px;padding:16px 12px 14px;border-radius:20px;cursor:pointer;font:inherit;color:var(--ink);text-align:center;
+ background:linear-gradient(180deg,hsl(var(--h) 70% 97%),hsl(var(--h) 55% 91%));border:1px solid hsl(var(--h) 40% 80%);box-shadow:0 6px 0 hsl(var(--h) 38% 72%),0 14px 22px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.hk-t:hover{transform:translateY(-3px)}.hk-t:active{transform:translateY(3px);box-shadow:0 3px 0 hsl(var(--h) 38% 72%),0 8px 14px rgba(0,0,0,.12)}
+.hk-i svg{width:64px;height:64px;stroke:hsl(var(--h) 55% 38%);fill:hsl(var(--h) 75% 80%);stroke-width:1.4;filter:drop-shadow(0 4px 3px rgba(0,0,0,.18))}.hk-d .hk-i svg{fill:#fff}
+.hk-t b{font-size:1.05rem;line-height:1.25}.hk-t em{font-style:normal;font-size:.85rem;line-height:1.25;color:hsl(var(--h) 25% 30%);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.hk-t small{font-size:.82rem;font-weight:600;color:hsl(var(--h) 30% 35%)}
+.hk-pg{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}.hk-pg .b3{width:56px;min-height:48px;margin:0}
+.hk-m p{margin:0 0 8px;font-size:1.05rem}.hk-mk{color:var(--muted)}.mfoot.hk-mf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hk-mf .b3 svg{width:22px;height:22px}
+@media (max-width:1100px){.hk-g{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -761,7 +779,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'4.3',build:'202612181700',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'4.4',build:'202612182300',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1453,27 +1471,53 @@ const HZN={kolay:'Kolay',orta:'Orta',zor:'Zor'};
 function hzKaz(){const m=new Map();HAVUZ.forEach(q=>{if(!m.has(q.k))m.set(q.k,{k:q.k,u:q.u,t:(G.find(g=>g.code===q.k)||{}).title||q.k,n:0});m.get(q.k).n++});return [...m.values()]}
 function hzPool(){const s=HZ.sel;return HAVUZ.filter(q=>(s.u==='all'||q.u===+s.u)&&(s.k==='all'||q.k===s.k)&&(s.z==='all'||q.z===s.z))}
 function hzShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* klasör düzeni (18 Ara 2026, öğretmen isteği): Soru Havuzu > ünite > kazanım > testler */
+HZ.yol=HZ.yol||[];HZ.tb=HZ.tb||10;HZ.kpg=0;
+const HZF=sv('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>'),
+  HZD=sv('<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4"/>');
+const HZTC={};
+function hzTests(k,n){const key=k+'|'+n;if(HZTC[key])return HZTC[key];
+  const Q=HAVUZ.filter(q=>q.k===k).sort((a,b)=>a.id.localeCompare(b.id,'tr',{numeric:true})),g={};Q.forEach(q=>(g[q.z]=g[q.z]||[]).push(q));
+  const L=[];Object.values(g).forEach(a=>a.forEach((q,i)=>L.push([(i+.5)/a.length,q])));L.sort((a,b)=>a[0]-b[0]);const l=L.map(x=>x[1]),T=[];
+  for(let i=0;i<l.length;i+=n)T.push(l.slice(i,i+n));if(T.length>1&&T[T.length-1].length<n/2){const x=T.pop();T[T.length-1].push(...x)}return HZTC[key]=T}
+function hzBasla(l,sel){HZ.sel={...HZ.sel,...sel,n:l.length};HZ.run={l:l.slice(),i:0,ans:{},done:false};hzQ()}
+function hzYazdir(l){const tam=typeof smEnc==='function'?smEnc(l.map(q=>q.id)):'';HZ.pr={l:l.slice(),tam,kod:tam?smKisa(tam):String(1000+Math.floor(Math.random()*9000))};hzPrModal(false)}
 function havuzView(){
   if(HZ.run&&!HZ.run.done)return hzQ();
   if(HZ.run&&HZ.run.done)return hzRes();
-  view.className='view listv hzv';crumbs([{t:'Soru Havuzu'}]);
-  setNav(`<span class="hint">Seçin, testi başlatın · Sorular internetsiz çalışır</span>`);
-  const ks=hzKaz(),s=HZ.sel,pool=hzPool();
-  const us=[...new Set(HAVUZ.map(q=>q.u))].sort();
-  const chip=(id,v,t,on,dis)=>`<button class="b3 hz-c" data-g="${id}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${t}</button>`;
+  const [u,k]=HZ.yol,ks=hzKaz();
+  view.className='view listv hzv hkv';crumbs([{t:'Soru Havuzu'}]);
+  setNav(HZ.yol.length?`<button class="b3 navb" id="hkUp">${IC.prev}Üst klasör</button><span class="hint">Klasöre dokunarak içine girin · Teste dokunarak başlatın</span>`:`<span class="hint">Üniteye dokunarak içine girin · Sorular internetsiz çalışır</span>`);
+  const hue=[200,30,150,280,340];let items=[],baslik='Soru Havuzu',ac=`LGS tarzında yazılmış <b>${HAVUZ.length}</b> özgün soru, ünite ve kazanım klasörlerinde ${HZ.tb}'ar soruluk testler hâlinde. Bir ünite seçin.`;
+  if(u==null)items=UNAMES.map((n,i)=>{const kk=ks.filter(x=>x.u===i);return kk.length?{t:'f',id:i,b:`${i+1}. Ünite`,e:n,s:`${kk.reduce((a,x)=>a+x.n,0)} soru · ${kk.length} kazanım`,h:hue[i]}:null}).filter(Boolean);
+  else if(k==null){baslik=`${u+1}. Ünite · ${UNAMES[u]}`;ac='Bir kazanım seçin. Her kazanımın soruları, zorlukları dengeli testlere bölündü.';items=ks.filter(x=>x.u===u).map(x=>({t:'f',id:x.k,b:x.k,e:x.t,s:`${x.n} soru · ${hzTests(x.k,HZ.tb).length} test`,h:hue[u]}))}
+  else{const x=ks.find(y=>y.k===k)||{t:''};baslik=`${k} ${x.t}`;ac='Teste dokunun: başlatın ya da yazdırın.';items=hzTests(k,HZ.tb).map((l,i)=>{const z={kolay:0,orta:0,zor:0};l.forEach(q=>z[q.z]++);return{t:'d',id:i,b:`Test ${i+1}`,s:`${l.length} soru · K${z.kolay} O${z.orta} Z${z.zor}`,h:210}})}
+  const PER=18,pgs=Math.max(1,Math.ceil(items.length/PER));if(HZ.kpg>=pgs)HZ.kpg=pgs-1;
+  const yol=[['Soru Havuzu',0],...(u!=null?[[`${u+1}. Ünite`,1]]:[]),...(k!=null?[[k,2]]:[])].map(([t,d],i,a)=>i===a.length-1?`<b>${hzE(t)}</b>`:`<button class="b3 hk-yb" data-y="${d}">${hzE(t)}</button>`).join('<span class="hk-ys">›</span>');
   view.innerHTML=`<div class="wrap">
-   <div class="phead"><div class="pic">${IC.exam}</div><div><h2>Soru Havuzu</h2><p>LGS tarzında yazılmış özgün sorular. Ünite, kazanım, zorluk ve soru sayısını seçip testi başlatın. Şu an havuzda <b>${HAVUZ.length}</b> soru var.</p></div><span></span></div>
-   <div class="hz-panel">
-    <div class="hz-row"><span class="hz-l">Ünite</span><div class="hz-cs">${chip('u','all','Tümü',s.u==='all')}${UNAMES.map((n,i)=>chip('u',i,`${i+1}. ${n}`,String(s.u)===String(i),!us.includes(i))).join('')}</div></div>
-    <div class="hz-row"><span class="hz-l">Kazanım</span><div class="hz-cs">${chip('k','all','Tümü',s.k==='all')}${ks.filter(k=>s.u==='all'||k.u===+s.u).map(k=>chip('k',k.k,`<b>${k.k}</b> ${k.t} <i>${k.n}</i>`,s.k===k.k)).join('')}</div></div>
-    <div class="hz-row"><span class="hz-l">Zorluk</span><div class="hz-cs">${chip('z','all','Karışık',s.z==='all')}${['kolay','orta','zor'].map(z=>chip('z',z,HZN[z],s.z===z)).join('')}</div></div>
-    <div class="hz-row"><span class="hz-l">Soru sayısı</span><div class="hz-cs">${[5,10,20].map(n=>chip('n',n,n+' soru',+s.n===n)).join('')}</div></div>
-   </div>
-   <div class="hz-go"><span>Seçiminize uyan <b>${pool.length}</b> soru var${pool.length<s.n?`; test <b>${pool.length}</b> soruyla yapılacak`:''}.</span><div class="hz-gob">${typeof smGo==='function'?`<button class="b3" id="hzSm">${typeof SMI!=='undefined'?SMI.chart:IC.exam}Sınav Merkezi</button>`:''}<button class="b3" id="hzPrint" ${pool.length?'':'disabled'}>${HZI.print}Yazdırılabilir test</button><button class="b3 pri" id="hzStart" ${pool.length?'':'disabled'}>${IC.play}Testi başlat</button></div></div></div>`;
-  $$('.hz-c',view).forEach(b=>b.onclick=()=>{const g=b.dataset.g;HZ.sel[g]=g==='n'?+b.dataset.v:b.dataset.v;if(g==='u')HZ.sel.k='all';havuzView()});
-  $('#hzPrint').onclick=()=>hzPrModal(true);
+   <div class="phead"><div class="pic">${u==null?IC.exam:HZF}</div><div><h2>${hzE(baslik)}</h2><p>${ac}</p></div><span></span></div>
+   <div class="hk-bar"><div class="hk-yol">${yol}</div><div class="hk-tools">${k!=null?`<span class="hk-tb">Test boyu ${[10,20].map(n=>`<button class="b3 hz-c" data-tb="${n}" aria-pressed="${HZ.tb===n}">${n} soru</button>`).join('')}</span>`:''}${typeof smGo==='function'?`<button class="b3" id="hzSm">${typeof SMI!=='undefined'?SMI.chart:IC.exam}Sınav Merkezi</button>`:''}<button class="b3 pri" id="hkKar">${IC.shuffle}Karışık test</button></div></div>
+   <div class="hk-g" style="grid-template-columns:repeat(${items.length<=6?Math.max(items.length,3):items.length<=8?4:6},1fr)">${items.slice(HZ.kpg*PER,HZ.kpg*PER+PER).map(x=>`<button class="hk-t hk-${x.t}" data-t="${x.t}" data-id="${hzE(x.id)}" style="--h:${x.h}"><span class="hk-i">${x.t==='d'?HZD:HZF}</span><b>${hzE(x.b)}</b>${x.e?`<em>${hzE(x.e)}</em>`:''}<small>${x.s}</small></button>`).join('')}</div>
+   ${pgs>1?`<div class="hk-pg"><button class="b3" id="hkP" ${HZ.kpg?'':'disabled'}>${IC.prev}</button><span>Sayfa ${HZ.kpg+1} / ${pgs}</span><button class="b3" id="hkN" ${HZ.kpg<pgs-1?'':'disabled'}>${IC.next}</button></div>`:''}</div>`;
+  if($('#hkUp'))$('#hkUp').onclick=()=>{HZ.yol.pop();HZ.kpg=0;havuzView()};
+  $$('.hk-yb',view).forEach(b=>b.onclick=()=>{HZ.yol=HZ.yol.slice(0,+b.dataset.y);HZ.kpg=0;havuzView()});
+  if($('#hkP'))$('#hkP').onclick=()=>{HZ.kpg--;havuzView()};if($('#hkN'))$('#hkN').onclick=()=>{HZ.kpg++;havuzView()};
+  $$('[data-tb]',view).forEach(b=>b.onclick=()=>{HZ.tb=+b.dataset.tb;HZ.kpg=0;havuzView()});
   if($('#hzSm'))$('#hzSm').onclick=()=>smGo();
-  $('#hzStart').onclick=()=>{const l=hzShuf(hzPool()).slice(0,HZ.sel.n);HZ.run={l,i:0,ans:{},done:false};hzQ()};
+  $$('.hk-t',view).forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(b.dataset.t==='f'){HZ.yol.push(u==null?+id:id);HZ.kpg=0;havuzView();return}
+    const l=hzTests(k,HZ.tb)[+id],z={kolay:0,orta:0,zor:0};l.forEach(q=>z[q.z]++);
+    const m=openModal(`${k} · Test ${+id+1}`,HZD,`<div class="hk-m"><p><b>${l.length} soru</b> · Kolay ${z.kolay}, Orta ${z.orta}, Zor ${z.zor}</p><p class="hk-mk">${hzE((ks.find(y=>y.k===k)||{}).t||'')}</p>
+      <div class="mfoot hk-mf"><button class="b3" id="hkY">${HZI.print}Yazdırılabilir test</button><button class="b3 pri" id="hkB">${IC.play}Testi başlat</button></div></div>`);
+    $('#hkB',m).onclick=()=>{closeModal();hzBasla(l,{u:String(u),k,z:'all'})};$('#hkY',m).onclick=()=>{closeModal();hzYazdir(l)}});
+  $('#hkKar').onclick=()=>{let z='all',n=10;const pool=()=>HAVUZ.filter(q=>(u==null||q.u===u)&&(k==null||q.k===k)&&(z==='all'||q.z===z));
+    const draw=()=>`<p>${hzE(k||(u!=null?(u+1)+'. Ünite':'Tüm havuz'))} içinden rastgele sorular · uygun soru <b>${pool().length}</b></p>
+      <div class="hz-row"><span class="hz-l">Zorluk</span><div class="hz-cs">${[['all','Karışık'],['kolay','Kolay'],['orta','Orta'],['zor','Zor']].map(([v,t])=>`<button class="b3 hz-c" data-z="${v}" aria-pressed="${z===v}">${t}</button>`).join('')}</div></div>
+      <div class="hz-row"><span class="hz-l">Soru sayısı</span><div class="hz-cs">${[5,10,20].map(x=>`<button class="b3 hz-c" data-n="${x}" aria-pressed="${n===x}">${x} soru</button>`).join('')}</div></div>`;
+    const m=openModal('Karışık test',IC.shuffle,`<div class="hk-m"><div id="hkKW">${draw()}</div><div class="mfoot hk-mf"><button class="b3" id="hkY">${HZI.print}Yazdırılabilir test</button><button class="b3 pri" id="hkB">${IC.play}Testi başlat</button></div></div>`,{wide:true});
+    const bind=()=>{$$('#hkKW [data-z]',m).forEach(b=>b.onclick=()=>{z=b.dataset.z;$('#hkKW',m).innerHTML=draw();bind()});$$('#hkKW [data-n]',m).forEach(b=>b.onclick=()=>{n=+b.dataset.n;$('#hkKW',m).innerHTML=draw();bind()})};bind();
+    const sec=()=>hzShuf(pool()).slice(0,n);
+    $('#hkB',m).onclick=()=>{const l=sec();if(!l.length)return;closeModal();hzBasla(l,{u:u==null?'all':String(u),k:k||'all',z})};
+    $('#hkY',m).onclick=()=>{const l=sec();if(!l.length)return;closeModal();hzYazdir(l)}};
   requestAnimationFrame(fitHome);
 }
 function hzQ(){
