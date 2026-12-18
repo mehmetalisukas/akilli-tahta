@@ -688,6 +688,9 @@ body.focus .side{display:none}
 .hk-pg{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}.hk-pg .b3{width:56px;min-height:48px;margin:0}
 .hk-m p{margin:0 0 8px;font-size:1.05rem}.hk-mk{color:var(--muted)}.mfoot.hk-mf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hk-mf .b3 svg{width:22px;height:22px}
 @media (max-width:1100px){.hk-g{grid-template-columns:repeat(4,1fr)}}
+.hz-img{display:block;max-width:100%;max-height:46vh;margin:6px auto;border-radius:10px;border:1px solid var(--line)}
+.hz-ri{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.hz-ri .hz-o.b3{justify-content:center}
+.hz-opts.hz-ri .hz-o.b3{justify-content:center;min-height:64px}.hz-opts.hz-ri .hz-o b{width:44px;height:44px;font-size:1.3rem}
 </style>
 </head>
 <body>
@@ -779,7 +782,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'4.4',build:'202612182300',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
+const APP={ver:'4.5',build:'202612190100',path:'LGS/LGS_DKAB_Akilli_Tahta.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_DKAB_Akilli_Tahta.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1524,11 +1527,11 @@ function hzQ(){
   const r=HZ.run,q=r.l[r.i],my=r.ans[r.i];
   view.className='view listv hzv hzq';crumbs([{t:'Soru Havuzu',go:'havuz'},{t:`${r.i+1}. soru`}]);
   setNav(`<button class="b3 navb" id="hzP" ${r.i?'':'disabled'}>${IC.prev}Önceki</button><div class="counter">${r.i+1} / ${r.l.length}<small>soru</small></div><button class="b3 navb" id="hzN">${r.i===r.l.length-1?'Bitir':'Sonraki'}${IC.next}</button>`);
-  const m=q.m.replace(/&/g,'&amp;').replace(/</g,'&lt;').split('\n');
+  const m=(q.m||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').split('\n').filter((x,i,a)=>x||a.length===1);
   view.innerHTML=`<div class="wrap hz-qw">
-   <div class="hz-meta"><span class="mb-chip">${q.k}</span><span class="mb-chip hz-${q.z}">${HZN[q.z]}</span><button class="b3 hz-x" id="hzX">Testi bitir</button></div>
-   <div class="hz-card"><div class="hz-no">${r.i+1}</div><div class="hz-txt">${m.map(l=>`<p>${l}</p>`).join('')}<p class="hz-kok">${q.kk}</p></div></div>
-   <div class="hz-opts">${'ABCD'.split('').map((L,j)=>`<button class="b3 hz-o ${my?(L===q.a?'ok':(L===my?'bad':'')):''}" data-l="${L}" ${my?'disabled':''}><b>${L}</b><span>${q.o[j]}</span></button>`).join('')}</div>
+   <div class="hz-meta">${q.k?`<span class="mb-chip">${q.k}</span>`:''}<span class="mb-chip hz-${q.z}">${HZN[q.z]}</span><button class="b3 hz-x" id="hzX">Testi bitir</button></div>
+   <div class="hz-card"><div class="hz-no">${r.i+1}</div><div class="hz-txt">${m.map(l=>`<p>${l}</p>`).join('')}${q.img?`<img class="hz-img" src="${q.img}" alt="">`:''}${q.kk?`<p class="hz-kok">${q.kk}</p>`:''}</div></div>
+   <div class="hz-opts${q.ri?' hz-ri':''}">${'ABCD'.split('').map((L,j)=>`<button class="b3 hz-o ${my?(L===q.a?'ok':(L===my?'bad':'')):''}" data-l="${L}" ${my?'disabled':''}><b>${L}</b>${q.ri?'':`<span>${q.o[j]}</span>`}</button>`).join('')}</div>
    <div class="hz-sol" ${my?'':'hidden'}><b>${my===q.a?'Doğru!':'Doğru cevap '+q.a}</b> ${q.c}</div></div>`;
   $$('.hz-o',view).forEach(b=>b.onclick=()=>{r.ans[r.i]=b.dataset.l;try{if(P.sound)beep(b.dataset.l===q.a)}catch(e){}hzQ()});
   $('#hzP').onclick=()=>{r.i--;hzQ()};
