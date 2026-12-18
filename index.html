@@ -14,7 +14,7 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 16px 40px}
 .stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mut);font-size:.9rem;box-shadow:0 2px 6px rgba(20,30,50,.05)}
 .stats b{display:block;font-size:1.6rem;color:var(--ink);margin-top:2px}
 h2.t{text-align:center;font-size:1.25rem;margin:0 0 18px;color:var(--ink)}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.grid .card{flex:0 1 190px;min-width:170px}#dersler{max-width:640px;margin-left:auto;margin-right:auto}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.grid .card{flex:0 1 190px;min-width:170px}
 .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px 20px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 10px rgba(20,30,50,.06);overflow:hidden;font:inherit;color:inherit;width:100%}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
 .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,50,.12);outline:none}
@@ -45,7 +45,7 @@ footer b{color:var(--ink)}
 </style></head><body>
 <header>
  <h1>Akıllı Tahta Ders Materyalleri</h1>
- <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · LGS · Test ve Sınav Merkezi</p>
+ <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · LGS</p>
  <span class="vr" id="vr">Sürüm bilgisi yükleniyor…</span>
 </header>
 <style>.dkbc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:1120px;margin:22px auto 0;padding:0 16px;font:800 1.1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.dkbc a{color:#1f2a44;text-decoration:none;background:#fff;border:1px solid #e4dfd5;border-radius:999px;padding:9px 20px;box-shadow:0 2px 6px rgba(20,30,50,.06)}.dkbc a:hover{background:#faf8f4}.dkbc a.gb{background:#1f2a44;color:#fff;border-color:#1f2a44;margin-right:8px}.dkbc a.gb:hover{background:#2d3d63}.dkbc span{color:#b9b1a2;font-size:1.3rem}.dkbc b{color:#1f2a44;padding:9px 6px;font-size:1.2rem}@media(max-width:620px){.dkbc{font-size:1rem}.dkbc a.gb{flex-basis:100%;max-width:220px;margin:0 auto 4px;text-align:center}}</style><nav class="dkbc"><a class="gb" href="https://mehmetalisukas.github.io/dkab/" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="https://mehmetalisukas.github.io/dkab/">⌂ Ana sayfa</a><span>›</span><b>Akıllı Tahta</b></nav>
@@ -69,7 +69,6 @@ var DATA=[
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#2b3a8c',l:'#e8eaf6',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Temalar',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#6a48a6',l:'#efe9f7',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
  {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#137580',l:'#e1f0f1',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]},
- {id:'test',ad:'Test ve Sınav Merkezi',kisa:'Soru havuzu · sınav · optik form',ic:'🗂️',c:'#1f5f9e',l:'#e4eef9',s:[{n:'TEST',ad:'Test ve Sınav Merkezi',t:'Soru havuzu, soru sepeti, sınav hazırla, optik form bas ve oku, rapor',f:'LGS/LGS_Test_Merkezi.html'}]}
 ];
 var VER=null;
 function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
