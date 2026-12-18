@@ -850,7 +850,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'1.6',build:'202612181800',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
+const APP={ver:'1.7',build:'202612181900',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2197,8 +2197,8 @@ function smRapor(){
   $('#smGi').onclick=()=>{SM.rapor=null;SM.giris={kod:r.kod,sid:r.sid,pg:0};smView()};
   $$('.sm-tab',view).forEach(b=>b.onclick=()=>{r.tab=b.dataset.t;r.pg=0;smRapor()});
   if($('#smP'))$('#smP').onclick=()=>{r.pg--;smRapor()};if($('#smN'))$('#smN').onclick=()=>{r.pg++;smRapor()};
-  $$('[data-k]',view).forEach(b=>b.onclick=()=>smYaz(smKarneDoc(H,[b.dataset.k]),'Karne'));
-  $('#smRY').onclick=()=>smYaz(smRaporDoc(H),'Rapor');$('#smKY').onclick=()=>smYaz(smKarneDoc(H,H.R.map(x=>x.id)),'Karneler');
+  $$('[data-k]',view).forEach(b=>b.onclick=()=>smKarneSec(H,[b.dataset.k]));
+  $('#smRY').onclick=()=>smYaz(smRaporDoc(H),'Rapor');$('#smKY').onclick=()=>smKarneSec(H,H.R.map(x=>x.id));
   $('#smXL').onclick=()=>smExcel(H);$('#smHT').onclick=()=>smIndir(smRaporDoc(H),`Rapor_${t.kod}_${H.s.ad.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'-')}.html`,'text/html');
   requestAnimationFrame(fitHome);
 }
@@ -2240,6 +2240,27 @@ function smKarneDoc(H,ids){
     return `<div class="kr"><h3>${smE(x.ad)} <span style="font-weight:normal">· No ${smE(x.no)} · ${smE(H.s.ad)}${smKts(t)?' · '+x.kt+' kitapçığı':''}</span></h3>
      <div class="kp"><div><b>${x.D}</b>Doğru</div><div><b>${x.Y}</b>Yanlış</div><div><b>${x.B}</b>Boş</div><div><b>${smN(x.net)}</b>Net</div>${H.lgs?`<div><b>${smN(x.lgs)}</b>LGS puanı*</div>`:''}<div><b>${x.sira} / ${H.R.length}</b>Sınıf sırası</div></div>${alt}</div>`};
   return smDoc(`Karne_${t.kod}`,`${smUst(H,'Öğrenci karnesi')}${H.R.filter(x=>ids.includes(x.id)).map(kart).join('')}${H.lgs?'<p style="font-size:8.5pt">* LGS puanı yaklaşıktır, MEB resmî puanı değildir.</p>':''}`);
+}
+/* basit karne: sayfaya 6 öğrenci (2×3), yalnız doğru, yanlış, boş, net, puan ve sıra; kesme çizgili */
+function smBasitDoc(H,ids){
+  const t=H.t,T=smDB().tests[t.kod]||{},okul=(T.f&&T.f.alt)||hzLS('okul'),sc=t.tip==='form'&&t.sec.length>1;
+  const kart=x=>`<div class="bk"><div class="bh"><b>${smE(T.ad||'Sınav')}</b><span>${smE(okul||'')}</span></div>
+    <p class="bn"><b>${smE(x.ad)}</b><br>No ${smE(x.no)} · ${smE(H.s.ad)}${smKts(t)?' · '+x.kt+' kitapçığı':''}</p>
+    <table class="t"><tr><th>${sc?'Ders':''}</th><th class="n">D</th><th class="n">Y</th><th class="n">B</th><th class="n">Net</th></tr>
+    ${sc?t.sec.map((s,j)=>{const b=x.sec[j];return `<tr><td>${smE(s.ad||'Bölüm '+(j+1))}</td><td class="n">${b.D}</td><td class="n">${b.Y}</td><td class="n">${b.B}</td><td class="n">${smN(b.net)}</td></tr>`}).join(''):''}
+    <tr class="tp"><td><b>${sc?'Toplam':'Sonuç'}</b></td><td class="n"><b>${x.D}</b></td><td class="n"><b>${x.Y}</b></td><td class="n"><b>${x.B}</b></td><td class="n"><b>${smN(x.net)}</b></td></tr></table>
+    <div class="bs"><div><b>${H.lgs?smN(x.lgs):smN(Math.max(0,x.puan),1)}</b>${H.lgs?'LGS puanı*':'Puan (100)'}</div><div><b>${x.sira} / ${H.R.length}</b>Sınıf sırası</div><div><b>${smN(H.ort)}</b>Sınıf ort. net</div></div></div>`;
+  const L=H.R.filter(x=>ids.includes(x.id)).sort((a,b)=>(+a.no||1e9)-(+b.no||1e9));
+  return smDoc(`Basit_Karne_${t.kod}`,`<div class="bg">${L.map(kart).join('')}</div>${H.lgs?'<p style="font-size:8pt;margin:2px 0 0">* LGS puanı yaklaşıktır, MEB resmî puanı değildir.</p>':''}`,
+   `.bg{display:grid;grid-template-columns:1fr 1fr;gap:0}.bk{break-inside:avoid;page-break-inside:avoid;border:1px dashed #999;padding:3.5mm 4mm;min-height:${sc?84:62}mm;box-sizing:border-box}
+   .bh{display:flex;justify-content:space-between;gap:6px;border-bottom:1.5px solid #222;padding-bottom:2px;font-size:9.5pt}.bh span{font-size:8.5pt;color:#333;text-align:right}
+   .bn{margin:5px 0;font-size:10pt;line-height:1.35}.bk table.t th,.bk table.t td{padding:2px 5px;font-size:9pt}.bk .tp td{background:#f1f1f1}
+   .bs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}.bs div{border:1px solid #888;border-radius:5px;text-align:center;font-size:8pt;padding:2px}.bs b{display:block;font-size:12pt}`);
+}
+/* karne türü seçimi */
+function smKarneSec(H,ids){
+  const m=openModal('Karne türü',HZI.print,`<div class="sm-sel"><button class="b3" data-k="b"><b>Basit karne</b><small>Sayfaya 6 öğrenci · doğru, yanlış, net, puan ve sıra</small></button><button class="b3" data-k="a"><b>Ayrıntılı karne</b><small>Soru soru cevaplar, ${H.t.tip==='form'?'ders netleri':'kazanım durumu'}</small></button></div>`);
+  $$('.sm-sel .b3',m).forEach(b=>b.onclick=()=>{closeModal();smYaz(b.dataset.k==='b'?smBasitDoc(H,ids):smKarneDoc(H,ids),'Karne')});
 }
 function smListeYaz(sid){const d=smDB(),s=d.siniflar.find(x=>x.id===sid),o=hzLS('okul');
   smYaz(smDoc('Sinif_Listesi_'+s.ad,`${o?`<p class="alt" style="font-size:10.5pt;color:#111">${smE(o)}</p>`:''}<h1>${smE(s.ad)} Sınıf Listesi</h1><p class="alt">${s.ogr.length} öğrenci · ${hzDate()}</p><table class="t"><tr><th style="width:8%">Sıra</th><th style="width:14%">Okul no</th><th>Adı Soyadı</th><th style="width:30%"></th></tr>${smSortOgr(s.ogr).map((x,i)=>`<tr><td>${i+1}</td><td>${smE(x.no)}</td><td>${smE(x.ad)}</td><td></td></tr>`).join('')}</table>`),'Liste')}
