@@ -1014,6 +1014,8 @@ body{background:radial-gradient(1100px 560px at 88% -12%,color-mix(in srgb,var(-
 :root[data-palette="klasik"] .cstats div{background:var(--soft)}
 .swatch i{display:flex;overflow:hidden;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 3px 0 rgba(0,0,0,.12);height:34px}
 .swatch i u{flex:1;text-decoration:none}
+.kl-i svg.kl-fd{width:78px;height:64px;stroke:none;fill:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2))}
+.kl-t:hover .kl-fd{transform:translateY(-2px) rotate(-2deg);transition:transform .15s}
 </style>
 <style id="merkez">#toolsR{visibility:hidden}</style>
 </head>
@@ -1100,7 +1102,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.8',build:'202612190500',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
+const APP={ver:'2.9',build:'202612190600',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -3181,6 +3183,7 @@ function ssCikti(kod){
 /* ---- Soru Havuzu: klasör düzeni (18 Ara 2026, öğretmen isteği)
    Dersler > (hazır DKAB: ünite > kazanım > testler) ya da öğretmenin kendi dersleri: iç içe klasörler ve testler ---- */
 const KL_LS='lgs_klasor',KL={yol:[],pg:0,tb:10,test:null,tpg:0};
+const KL_FOLD='<svg class="kl-fd" viewBox="0 0 64 52" aria-hidden="true"><defs><linearGradient id="klfB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a72a"/><stop offset="1" stop-color="#c98612"/></linearGradient><linearGradient id="klfF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd977"/><stop offset=".55" stop-color="#fcc845"/><stop offset="1" stop-color="#f0b12c"/></linearGradient></defs><path d="M4 9a4 4 0 0 1 4-4h14.5c1.3 0 2.5.6 3.2 1.7L28.4 10H56a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#klfB)" stroke="none"/><rect x="10" y="13" width="42" height="22" rx="2" fill="#fff" stroke="none"/><rect x="13" y="11" width="40" height="20" rx="2" fill="#f4f6f8" stroke="none"/><path d="M4 21a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#klfF)" stroke="none"/><path d="M8 20.5h48" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".9"/></svg>';
 const KL_IC={fold:sv('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>'),
   file:sv('<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4"/>'),
   ders:sv('<path d="M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13a2 2 0 0 0-2-2H4zM20 4.5h-4.5A2.5 2.5 0 0 0 13 7v13a2 2 0 0 1 2-2h5z"/>'),
@@ -3233,7 +3236,7 @@ function havuzView(){
   const K=klKids(cur),PER=18,pgs=Math.max(1,Math.ceil(K.length/PER));if(KL.pg>=pgs)KL.pg=pgs-1;
   const yol=[null,...KL.yol].map((id,i,a)=>{const n=klNode(id);return i===a.length-1?`<b>${smE(n.kisa||n.ad)}</b>`:`<button class="b3 kl-yb" data-y="${i}">${smE(n.kisa||n.ad)}</button>`}).join('<span class="kl-ys">›</span>');
   const hue=n=>n.ro?[200,150,30,280,340][n.u||0]:210+(String(n.id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)%7)*20;
-  const tile=n=>`<button class="kl-t ${n.tip==='test'?'kl-f':'kl-d'}" data-n="${smE(n.id)}" style="--h:${n.tip==='test'?210:hue(n)}"><span class="kl-i">${n.tip==='test'?KL_IC.file:n.tip==='ders'?KL_IC.ders:KL_IC.fold}</span><b>${smE(n.tip==='test'&&n.ro&&!n.tg?'Test '+(+n.id.split('|')[4]+1):(n.kisa||n.ad))}</b>${n.kisa&&!(n.tip==='test'&&n.tg)?`<em>${smE(n.u!=null&&String(n.id).includes('|u|')?UNAMES[n.u]:n.ad.replace(n.kisa,'').replace(/^[\s·]+|[\s·]+$/g,''))}</em>`:''}<small>${smE(klSay(n))}${n.ro&&cur===null?' · hazır':''}</small></button>`;
+  const tile=n=>`<button class="kl-t ${n.tip==='test'?'kl-f':'kl-d'}" data-n="${smE(n.id)}" style="--h:${n.tip==='test'?210:hue(n)}"><span class="kl-i">${n.tip==='test'?KL_IC.file:n.tip==='ders'?KL_IC.ders:KL_FOLD}</span><b>${smE(n.tip==='test'&&n.ro&&!n.tg?'Test '+(+n.id.split('|')[4]+1):(n.kisa||n.ad))}</b>${n.kisa&&!(n.tip==='test'&&n.tg)?`<em>${smE(n.u!=null&&String(n.id).includes('|u|')?UNAMES[n.u]:n.ad.replace(n.kisa,'').replace(/^[\s·]+|[\s·]+$/g,''))}</em>`:''}<small>${smE(klSay(n))}${n.ro&&cur===null?' · hazır':''}</small></button>`;
   const ro=N.ro,uyeD=cur!=null&&!ro,hazK=cur&&String(cur).startsWith(KL_HAZ+'|k|');
   const tools=cur===null?`<button class="b3 pri" id="klYD">${SMI.add}Yeni ders</button>`
    :ro?`${hazK?`<div class="kl-tb">Test boyu ${[10,20].map(n=>`<button class="b3 sm-bc" data-tb="${n}" aria-pressed="${KL.tb===n}">${n} soru</button>`).join('')}</div><button class="b3" id="klTek">${SMI.add}Soruları tek tek seç</button>`:''}${N.tg?'':`<button class="b3" id="klKar">${IC.shuffle}Karışık test</button>`}`
