@@ -885,6 +885,25 @@ body{background:radial-gradient(1100px 560px at 88% -12%,color-mix(in srgb,var(-
 .sa-o{font-size:.78rem;font-weight:700;text-align:center;border-radius:999px;background:#dff3e7;color:#1b6b3d;padding:2px 0}.sa-o.bad{background:#fbe3df;color:#a3301f}
 .sa-r select{min-height:38px;font:inherit;font-size:.9rem;border-radius:8px;border:1px solid var(--line);padding:0 6px}
 .sa-r .b3{width:auto;min-height:38px;padding:2px 8px;margin:0}.sa-r .b3 svg{width:18px;height:18px}
+/* test görüntüleyici (soru soru) */
+.klo .wrap{display:flex;flex-direction:column;gap:12px}
+.klo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#0f4c5c,#1d7874);color:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 #0b3640,0 12px 20px rgba(0,0,0,.12)}
+.klo-ad{display:flex;flex-direction:column}.klo-ad b{font-size:1.2rem}.klo-ad small{opacity:.85}
+.klo-bar .kl-tb{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.klo-g{display:grid;gap:16px;align-items:start}.klo-1{grid-template-columns:minmax(0,980px);justify-content:center}.klo-2{grid-template-columns:1fr 1fr}
+.klo-c{background:var(--stage);border:1px solid var(--line);border-radius:22px;padding:16px 22px;box-shadow:0 6px 0 var(--line),0 14px 24px rgba(0,0,0,.08)}
+.klo-bos{text-align:center;color:var(--mut,#777)}
+.klo-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.klo-h .kl-z{padding:3px 12px}.klo-sp{flex:1}
+.klo-no{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.klo-t p{margin:0 0 6px;font-size:1.2rem;line-height:1.45}.klo-2 .klo-t p{font-size:1.08rem}.klo-t .klo-k{font-weight:700;margin-top:8px}
+.klo-o{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+.klo-o li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;font-size:1.1rem;background:color-mix(in srgb,var(--stage) 92%,#888)}
+.klo-o li b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line)}
+.klo-o li.ok{background:#e3f6ea;border-color:#2e9b5b;color:#145a32}.klo-o li.ok b{background:#2e9b5b;border-color:#2e9b5b;color:#fff}
+.klo-cz{margin:10px 0 0;padding:8px 12px;border-left:4px solid #2e9b5b;background:#f2faf5;border-radius:8px;font-size:1rem}
+.klo-h .b3{flex-direction:row;gap:6px;padding:7px 14px;min-height:0;min-width:0;font-size:.95rem;width:auto;height:auto}
+.klo-h .b3 svg{width:18px;height:18px}
+.ssv .sm-tools{flex-wrap:nowrap;gap:6px}.ssv .sm-tools .b3{padding-left:9px;padding-right:9px;white-space:nowrap}
 </style>
 <style id="merkez">#toolsR{visibility:hidden}</style>
 </head>
@@ -971,7 +990,7 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.2',build:'202612182300',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
+const APP={ver:'2.3',build:'202612190000',path:'LGS/LGS_Test_Merkezi.html',base:'https://mehmetalisukas.github.io/akilli-tahta/',file:'LGS_Test_Merkezi.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2824,6 +2843,7 @@ const ssKadi=k=>{try{const g=G.find(g=>g.code===k);return g?g.title:''}catch(e){
 const ssKis=(q,n)=>{const t=(q.m.replace(/\n/g,' ')+' '+q.kk).trim();return t.length>n?t.slice(0,n-1)+'…':t};
 function ssFiltre(){const f=SS.f,s=f.q.trim().toLocaleLowerCase('tr');return HAVUZ.filter(q=>(f.u==='all'||q.u===+f.u)&&(f.k==='all'||q.k===f.k)&&(f.z==='all'||q.z===f.z)&&(!s||(q.m+' '+q.kk+' '+q.o.join(' ')).toLocaleLowerCase('tr').includes(s)))}
 function ssView(){
+  if(typeof KL!=='undefined'&&KL.oku&&KL.oku.kaynak==='S')return klOkuView();
   const d=ssDB(),inS=new Set(d.items.map(x=>x.id)),Q=d.items.map(ssQ).filter(Boolean);
   view.className='view listv smv ssv';crumbs([{t:'Soru Sepeti'}]);
   setNav(`<span class="hint">Sepet bu bilgisayarda saklanır · Dosyaya da kaydedebilirsiniz</span>`);
@@ -2847,7 +2867,7 @@ function ssView(){
      :`<div class="sm-empty"><div class="sm-ei">${IC.basket||SMI.add}</div><h3>Sepetiniz boş</h3><p><b>Havuz</b> sekmesinden soruları <b>Ekle</b> düğmesiyle sepete atın, <b>Rastgele ekle</b> ile hızlıca doldurun ya da <b>Yeni soru yaz</b> ile kendi sorunuzu ekleyin.</p></div>`}
   view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${IC.basket||SMI.add}</div><div><h2>Soru Sepeti${d.ad?` · <span class="ss-ad">${smE(d.ad)}</span>`:''}</h2><p>Havuzdan istediğiniz soruları sepete ekleyin, sıralayın, düzenleyin ya da kendi sorunuzu yazın. Sonra sepetten gruplu ve karışık sınav kâğıdı oluşturun.</p></div><span></span></div>
    <div class="sm-bar"><div class="sm-tabs">${tab('havuz','Havuz',HAVUZ.length)}${tab('sepet','Sepetim',d.items.length)}</div>
-    <div class="sm-tools">${SS.tab==='havuz'?`<button class="b3" id="ssRnd">${IC.shuffle}Rastgele ekle</button>`:`<button class="b3" id="ssSrt">Kazanıma göre sırala</button><button class="b3" id="ssKl" ${Q.length?'':'disabled'}>${KL_IC.fold}Klasöre kaydet</button><button class="b3" id="ssBos" ${Q.length?'':'disabled'}>${IC.trash}Boşalt</button>`}<button class="b3" id="ssYeni">${IC.pen}Yeni soru yaz</button><button class="b3" id="ssDA">${SMI.up}Dosyadan ekle</button><button class="b3" id="ssKy">${HZI.save}Sepetlerim</button><button class="b3 pri" id="ssSv" ${Q.length?'':'disabled'}>${HZI.print}Sınav oluştur</button></div></div>
+    <div class="sm-tools">${SS.tab==='havuz'?`<button class="b3" id="ssRnd">${IC.shuffle}Rastgele ekle</button>`:`<button class="b3" id="ssSrt">Kazanıma göre sırala</button><button class="b3" id="ssInc" ${Q.length?'':'disabled'}>${IC.eye||''}Soruları incele</button><button class="b3" id="ssKl" ${Q.length?'':'disabled'}>${KL_IC.fold}Klasöre kaydet</button>`}<button class="b3" id="ssBos" ${d.items.length?'':'disabled'}>${IC.trash}Sepeti sıfırla</button><button class="b3" id="ssYeni">${IC.pen}Yeni soru yaz</button><button class="b3" id="ssDA">${SMI.up}Dosyadan ekle</button><button class="b3" id="ssKy">${HZI.save}Sepetlerim</button><button class="b3 pri" id="ssSv" ${Q.length?'':'disabled'}>${HZI.print}Sınav oluştur</button></div></div>
    ${body}
    ${pgs>1?`<div class="sm-pg"><button class="b3" id="smP" ${pg?'':'disabled'}>${IC.prev}</button><span>Sayfa ${pg+1} / ${pgs}</span><button class="b3" id="smN" ${pg<pgs-1?'':'disabled'}>${IC.next}</button></div>`:''}</div>`;
   const pk=SS.tab==='havuz'?'pg':'spg';
@@ -2863,8 +2883,9 @@ function ssView(){
   $$('[data-x]',view).forEach(b=>b.onclick=()=>{const d=ssDB();d.items.splice(+b.dataset.x,1);ssSave(d);ssView()});
   if($('#ssRnd'))$('#ssRnd').onclick=ssRastgele;
   if($('#ssSrt'))$('#ssSrt').onclick=()=>{const d=ssDB(),kk=k=>k?k.split('.').map(Number):[99];d.items.sort((a,b)=>{const p=ssQ(a),q=ssQ(b),x=kk(p.k),y=kk(q.k);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0);return 0});ssSave(d);ssView();toast('Sorular kazanım sırasına dizildi','ok')};
-  if($('#ssBos'))$('#ssBos').onclick=()=>{const m=openModal('Sepeti boşalt',IC.trash,`<p style="margin:0;font-size:1.1rem">Sepetteki ${d.items.length} soru çıkarılsın mı? Düzenlediğiniz ve yazdığınız sorular da silinir. Saklamak isterseniz önce <b>Sepetlerim</b>'den kaydedin.</p><div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smYes">Boşalt</button></div>`);
-    $('#smNo',m).onclick=closeModal;$('#smYes',m).onclick=()=>{const d=ssDB();d.items=[];d.ad='';ssSave(d);closeModal();ssView()}};
+  if($('#ssBos'))$('#ssBos').onclick=()=>{const m=openModal('Sepeti sıfırla',IC.trash,`<p style="margin:0;font-size:1.1rem">Sepetteki ${d.items.length} soru çıkarılsın mı? Düzenlediğiniz ve yazdığınız sorular da silinir. Saklamak isterseniz önce <b>Sepetlerim</b>'den kaydedin.</p><div class="mfoot"><button class="b3" id="smNo">Vazgeç</button><button class="b3 pri" id="smYes">Sıfırla</button></div>`);
+    $('#smNo',m).onclick=closeModal;$('#smYes',m).onclick=()=>{const d=ssDB();d.items=[];d.ad='';ssSave(d);SS.spg=0;closeModal();toast('Sepet sıfırlandı','ok');ssView()}};
+  if($('#ssInc'))$('#ssInc').onclick=()=>klOkuAc('S',null,SS.spg*5);
   if($('#ssKl'))$('#ssKl').onclick=()=>klHedef('Sepeti klasöre test olarak kaydet',(p,ad)=>{const d=klDB(),id=klUid();d.n.push({id,ad,tip:'test',p,ts:Date.now(),items:JSON.parse(JSON.stringify(ssDB().items))});klSave(d);toast('Sepet "'+ad+'" adıyla klasöre kaydedildi','ok')},ssDB().ad||'Yeni test');
   $('#ssYeni').onclick=()=>ssDuz(-1);$('#ssDA').onclick=()=>saAktar();$('#ssKy').onclick=ssKayit;$('#ssSv').onclick=()=>ssSinav();
   requestAnimationFrame(fitHome);
@@ -3050,6 +3071,7 @@ const klQ=n=>n.ro?n.Q:(n.items||[]).map(ssQ).filter(Boolean);
 /* ---- ana görünüm ---- */
 function havuzView(){
   if(HZ.run&&!HZ.run.done)return hzQ();if(HZ.run&&HZ.run.done)return hzRes();
+  if(KL.oku&&KL.oku.kaynak==='S')KL.oku=null;if(KL.oku)return klOkuView();
   if(KL.test)return klTestView();
   const cur=KL.yol.length?KL.yol[KL.yol.length-1]:null,N=klNode(cur);if(cur!=null&&!N){KL.yol=[];return havuzView()}
   view.className='view listv hzv klv';crumbs([{t:'Soru Havuzu'}]);
@@ -3070,7 +3092,7 @@ function havuzView(){
   if($('#klUp'))$('#klUp').onclick=()=>{KL.yol.pop();KL.pg=0;havuzView()};
   $$('.kl-yb',view).forEach(b=>b.onclick=()=>{KL.yol=KL.yol.slice(0,+b.dataset.y);KL.pg=0;havuzView()});
   if($('#smP'))$('#smP').onclick=()=>{KL.pg--;havuzView()};if($('#smN'))$('#smN').onclick=()=>{KL.pg++;havuzView()};
-  $$('.kl-t',view).forEach(b=>b.onclick=()=>{const n=klNode(b.dataset.n);if(!n)return;if(n.tip==='test'){if(n.ro)klHazTest(n);else{KL.test=n.id;KL.tpg=0;havuzView()}}else{KL.yol.push(n.id);KL.pg=0;havuzView()}});
+  $$('.kl-t',view).forEach(b=>b.onclick=()=>{const n=klNode(b.dataset.n);if(!n)return;if(n.tip==='test'){if(n.ro)klOkuAc('H',n.id,0);else{KL.test=n.id;KL.tpg=0;havuzView()}}else{KL.yol.push(n.id);KL.pg=0;havuzView()}});
   $$('[data-tb]',view).forEach(b=>b.onclick=()=>{KL.tb=+b.dataset.tb;KL.pg=0;havuzView()});
   if($('#klYD'))$('#klYD').onclick=()=>klAdSor('Yeni ders','Dersin adı','Örnek: Peygamberimizin Hayatı 6',ad=>{const d=klDB();d.n.push({id:klUid(),ad,tip:'ders',p:null,ts:Date.now()});klSave(d);havuzView()});
   if($('#klYK'))$('#klYK').onclick=()=>klAdSor('Yeni klasör','Klasörün adı','Örnek: 1. Ünite',ad=>{const d=klDB();d.n.push({id:klUid(),ad,tip:'klasor',p:cur,ts:Date.now()});klSave(d);havuzView()});
@@ -3133,7 +3155,7 @@ function klTestView(){const d=klDB(),T=d.n.find(x=>x.id===KL.test);if(!T){KL.tes
   const ST={items:()=>(klDB().n.find(x=>x.id===KL.test)||{}).items||[],put:a=>{const d=klDB(),x=d.n.find(y=>y.id===KL.test);if(x){x.items=a;klSave(d)}},done:yeni=>{if(yeni)KL.tpg=Math.floor((ST.items().length-1)/PER);havuzView()},ekle:'Teste ekle',eklendi:'Soru teste eklendi'};
   const ch=q=>q?`<span class="mb-chip">${smE(q.k||'Kendi sorum')}</span><span class="mb-chip hz-${q.z}">${ssZ[q.z]||''}</span>`:'';
   view.innerHTML=`<div class="wrap"><div class="phead"><div class="pic">${KL_IC.file}</div><div><h2>${smE(T.ad)}</h2><p>${Q.length} soru. Soru yazın, Soru Sepeti'ndeki soruları ekleyin, sıralayın ve düzenleyin. Sonra çözün ya da gruplu sınav kâğıdı olarak yazdırın.</p></div><span></span></div>
-   <div class="sm-bar"><div class="kl-yol">${yol}</div><div class="sm-tools"><button class="b3 pri" id="klYS">${IC.pen}Yeni soru yaz</button><button class="b3" id="klSE">${IC.basket}Sepettekileri ekle</button><button class="b3" id="klDA">${SMI.up}Dosyadan soru ekle</button><button class="b3" id="klAd">${IC.pen}Adını değiştir</button><button class="b3" id="klTs">${KL_IC.move}Taşı</button><button class="b3" id="klKp">${KL_IC.copy}Kopyala</button><button class="b3 sm-del" id="klSil">${IC.trash}Sil</button><button class="b3" id="klYz" ${Q.length?'':'disabled'}>${HZI.print}Yazdır</button><button class="b3 pri" id="klCz" ${Q.length?'':'disabled'}>${IC.play}Çöz</button></div></div>
+   <div class="sm-bar"><div class="kl-yol">${yol}</div><div class="sm-tools"><button class="b3 pri" id="klYS">${IC.pen}Yeni soru yaz</button><button class="b3" id="klSE">${IC.basket}Sepettekileri ekle</button><button class="b3" id="klDA">${SMI.up}Dosyadan soru ekle</button><button class="b3" id="klAd">${IC.pen}Adını değiştir</button><button class="b3" id="klTs">${KL_IC.move}Taşı</button><button class="b3" id="klKp">${KL_IC.copy}Kopyala</button><button class="b3 sm-del" id="klSil">${IC.trash}Sil</button><button class="b3" id="klGs" ${Q.length?'':'disabled'}>${IC.eye}Soru soru göster</button><button class="b3" id="klYz" ${Q.length?'':'disabled'}>${HZI.print}Yazdır</button><button class="b3 pri" id="klCz" ${Q.length?'':'disabled'}>${IC.play}Çöz</button></div></div>
    ${Q.length?`<table class="sm-t ss-t"><tbody>${Q.slice(pg*PER,pg*PER+PER).map((q,j)=>{const i=pg*PER+j;return `<tr><td class="ss-no"><b>${i+1}</b></td><td class="ss-tx"><div>${ch(q)}</div><span>${q?smE(ssKis(q,150)):'Soru bulunamadı'}</span></td>
      <td class="sm-act ss-act"><button class="b3" data-up="${i}" ${i?'':'disabled'} title="Yukarı">▲</button><button class="b3" data-dn="${i}" ${i<Q.length-1?'':'disabled'} title="Aşağı">▼</button><button class="b3" data-e="${i}">${IC.pen}Düzenle</button><button class="b3" data-g="${i}">Gör</button><button class="b3 sm-del" data-x="${i}" title="Testten çıkar">${IC.trash}</button></td></tr>`}).join('')}</tbody></table>`
     :`<div class="sm-empty"><div class="sm-ei">${KL_IC.file}</div><h3>Test boş</h3><p><b>Yeni soru yaz</b> ile kendi sorunuzu ekleyin ya da Soru Sepeti'ne topladığınız soruları <b>Sepettekileri ekle</b> ile alın.</p></div>`}
@@ -3150,7 +3172,49 @@ function klTestView(){const d=klDB(),T=d.n.find(x=>x.id===KL.test);if(!T){KL.tes
   $('#klAd').onclick=()=>klAdSor('Adını değiştir','Yeni ad','',ad=>{const d=klDB(),x=d.n.find(y=>y.id===T.id);if(x)x.ad=ad;klSave(d);havuzView()},T.ad);
   $('#klTs').onclick=()=>klTasi(T.id);$('#klKp').onclick=()=>klKopya(Q.filter(Boolean),T.ad+' (kopya)');
   $('#klSil').onclick=()=>klSil(T.id,()=>{KL.test=null;KL.yol=yolA;havuzView()});
-  $('#klYz').onclick=()=>ssSinav(T.items,T.ad);$('#klCz').onclick=()=>klCoz(Q.filter(Boolean));
+  $('#klYz').onclick=()=>ssSinav(T.items,T.ad);$('#klGs').onclick=()=>klOkuAc('U',T.id,KL.tpg*PER);$('#klCz').onclick=()=>klCoz(Q.filter(Boolean));
+  requestAnimationFrame(fitHome);
+}
+/* ---- hazır sorularda öğretmen düzeltmesi: localStorage 'lgs_duz' {id:{m,kk,o,a,c,z,k}} ---- */
+const KL_DZ='lgs_duz',KL_ORJ=new Map();let KL_DZOK=false;
+function klDzDB(){try{return JSON.parse(localStorage.getItem(KL_DZ)||'{}')}catch(e){return{}}}
+function klDzUygula(){const D=klDzDB();HAVUZ.forEach(q=>{if(D[q.id]){if(!KL_ORJ.has(q.id))KL_ORJ.set(q.id,JSON.parse(JSON.stringify(q)));Object.assign(q,KL_ORJ.get(q.id),D[q.id])}else if(KL_ORJ.has(q.id)){Object.assign(q,KL_ORJ.get(q.id));KL_ORJ.delete(q.id)}});for(const k in KL_TC)delete KL_TC[k];KL_DZOK=true}
+window.addEventListener('load',()=>{try{klDzUygula()}catch(e){}});
+function klDzKaydet(id,q){const D=klDzDB();if(q)D[id]={m:q.m,kk:q.kk,o:q.o,a:q.a,c:q.c||'',z:q.z,k:q.k,u:q.u};else delete D[id];try{localStorage.setItem(KL_DZ,JSON.stringify(D))}catch(e){return toast('Kaydedilemedi','bad')}klDzUygula()}
+/* hazır soruyu düzenle: ssDuz penceresi, kaydedince her yerde (test, sepet, çözme) düzeltilmiş hâli kullanılır */
+function klDzDuz(q,sonra){const orj=KL_ORJ.get(q.id);
+  const ST={items:()=>[{id:q.id,q:{k:q.k,u:q.u,z:q.z,t:q.t||'',m:q.m,kk:q.kk,o:q.o.slice(),a:q.a,c:q.c||''}}].map(x=>orj?x:x),put:a=>{const it=a[0];if(it.q)klDzKaydet(q.id,it.q);else klDzKaydet(q.id,null)},done:()=>sonra(),ekle:'Kaydet',eklendi:'Soru kaydedildi'};
+  ssDuz(0,ST);const m=$('#modal');if(!m)return;const h=$('.mhead h2',m);if(h)h.textContent='Soruyu düzenle';
+  const f=$('.mfoot',m);if(orj&&f&&!$('#klDzO',m)){const b=document.createElement('button');b.className='b3';b.id='klDzO';b.textContent='Asıl haline döndür';f.insertBefore(b,f.lastElementChild);f.classList.add('smx-f3');b.onclick=()=>{klDzKaydet(q.id,null);closeModal();toast('Soru asıl haline döndü','ok');sonra()}}
+  const or=$('#ssOr',m);if(or)or.remove()}
+/* ---- test görüntüleyici: sorular tek tek ya da ikişer, ileri / geri ---- */
+function klOkuAc(kaynak,id,i){if(!KL_DZOK)klDzUygula();KL.oku={kaynak,id,i:i||0,n:KL.okuN||1};kaynak==='S'?ssView():havuzView()}
+function klOkuQ(o){if(o.kaynak==='S')return ssDB().items.map(ssQ).filter(Boolean);if(o.kaynak==='H'){const n=klNode(o.id);return n?n.Q:[]}const T=klDB().n.find(x=>x.id===o.id);return T?(T.items||[]).map(ssQ):[]}
+function klOkuView(){const o=KL.oku,Q=klOkuQ(o);const ro=()=>o.kaynak==='S'?ssView():havuzView();if(!Q.length){KL.oku=null;return ro()}
+  const n=o.n,ad=o.kaynak==='S'?(ssDB().ad||'Sepetteki sorular'):o.kaynak==='H'?klNode(o.id).ad:(klDB().n.find(x=>x.id===o.id)||{}).ad||'Test';if(o.i>=Q.length)o.i=Math.max(0,Q.length-n);o.i=Math.floor(o.i/n)*n;
+  const L='ABCD',inS=new Set(ssDB().items.map(x=>x.id)),duz=klDzDB();
+  view.className='view listv klv klo';crumbs([{t:o.kaynak==='S'?'Soru Sepeti':'Soru Havuzu'}]);
+  const son=o.i+n>=Q.length;
+  setNav(`<button class="b3 navb" id="klOP" ${o.i?'':'disabled'}>${IC.prev}Önceki</button><div class="counter">${o.i+1}${n===2&&o.i+1<Q.length?'–'+(o.i+2):''} / ${Q.length}<small>soru</small></div><button class="b3 navb" id="klON" ${son?'disabled':''}>Sonraki${IC.next}</button>`);
+  const kart=(q,j)=>{if(!q)return '<div class="klo-c klo-bos">Soru bulunamadı</div>';const m=String(q.m||'').split('\n').filter(Boolean);
+    return `<div class="klo-c"><div class="klo-h"><span class="klo-no">${j+1}</span><span class="kl-z kl-z-${q.z}">${ssZ[q.z]||''}</span><span class="mb-chip">${smE(q.k||'Kendi sorum')}</span>${duz[q.id]||q.src==='d'?'<span class="mb-chip ss-ed">Düzenlendi</span>':''}<span class="klo-sp"></span>
+      <button class="b3" data-dz="${j}">${IC.pen}Düzenle</button><button class="b3 ${inS.has(q.id)?'ss-in':'pri'}" data-sp="${j}">${inS.has(q.id)?'✓ Sepette':SMI.add+'Sepete'}</button></div>
+     <div class="klo-t">${m.map(l=>`<p>${smE(l)}</p>`).join('')}<p class="klo-k">${smE(q.kk||'')}</p></div>
+     <ol class="klo-o">${q.o.map((x,k)=>`<li class="${L[k]===q.a?'ok':''}"><b>${L[k]}</b><span>${smE(x)}</span></li>`).join('')}</ol>${q.c?`<p class="klo-cz"><b>Çözüm:</b> ${smE(q.c)}</p>`:''}</div>`};
+  view.innerHTML=`<div class="wrap"><div class="klo-bar"><div class="klo-ad"><b>${smE(ad)}</b><small>${Q.length} soru · doğru şık yeşil</small></div>
+    <div class="sm-tools"><span class="kl-tb">Ekranda ${[1,2].map(x=>`<button class="b3 sm-bc" data-n="${x}" aria-pressed="${n===x}">${x} soru</button>`).join('')}</span><button class="b3" id="klOL">${IC.prev}${o.kaynak==='S'?'Sepete dön':'Teste dön'}</button>${o.kaynak==='S'?'':`<button class="b3" id="klOS">${IC.basket}Tümünü sepete</button>`}${o.kaynak==='H'?`<button class="b3" id="klOK">${KL_IC.copy}Kopyala</button>`:''}<button class="b3" id="klOY">${HZI.print}Yazdır</button><button class="b3 pri" id="klOC">${IC.play}Çöz</button></div></div>
+   <div class="klo-g klo-${n}">${Q.slice(o.i,o.i+n).map((q,j)=>kart(q,o.i+j)).join('')}</div></div>`;
+  const git=d=>{o.i=Math.max(0,Math.min(Q.length-1,o.i+d*n));ro()};
+  $('#klOP').onclick=()=>git(-1);$('#klON').onclick=()=>git(1);
+  $$('[data-n]',view).forEach(b=>b.onclick=()=>{o.n=KL.okuN=+b.dataset.n;ro()});
+  $('#klOL').onclick=()=>{KL.oku=null;ro()};
+  $$('[data-sp]',view).forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.sp],d=ssDB(),i=d.items.findIndex(x=>x.id===q.id);if(i>=0)d.items.splice(i,1);else d.items.push(q.src&&q.src!=='h'?{id:q.id,q:{k:q.k,u:q.u,z:q.z,t:q.t||'',m:q.m,kk:q.kk,o:q.o,a:q.a,c:q.c||''}}:{id:q.id});ssSave(d);ro()});
+  $$('[data-dz]',view).forEach(b=>b.onclick=()=>{const j=+b.dataset.dz,q=Q[j];if(o.kaynak==='S')ssDuz(j);else if(o.kaynak==='H')klDzDuz(q,havuzView);
+    else{const ST={items:()=>(klDB().n.find(x=>x.id===o.id)||{}).items||[],put:a=>{const d=klDB(),x=d.n.find(y=>y.id===o.id);if(x){x.items=a;klSave(d)}},done:()=>ro(),ekle:'Kaydet',eklendi:'Soru kaydedildi'};ssDuz(j,ST)}});
+  if($('#klOS'))$('#klOS').onclick=()=>{klSepete(Q.filter(Boolean));ro()};if($('#klOK'))$('#klOK').onclick=()=>klKopya(Q,ad);
+  $('#klOY').onclick=()=>o.kaynak==='S'?ssSinav():ssSinav(Q.filter(Boolean).map(q=>q.src&&q.src!=='h'?{id:q.id,q}:{id:q.id}),o.kaynak==='H'?'LGS Din Kültürü ve Ahlak Bilgisi · '+ad:ad);
+  $('#klOC').onclick=()=>klCoz(Q.filter(Boolean));
+  document.onkeydown=e=>{if(!KL.oku||$('#modal:not([hidden])')&&$('#modal').offsetParent)return;if(e.key==='ArrowRight'&&!son)git(1);else if(e.key==='ArrowLeft'&&o.i)git(-1)};
   requestAnimationFrame(fitHome);
 }
 /* gömülü pdf.js: ilk kullanımda yüklenir */
