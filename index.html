@@ -46,6 +46,7 @@ footer b{color:var(--ink)}
 <style id="uyum">/* ortak tasarıma uyum */
 @media(min-width:621px){.grid .card{flex:1 1 200px;max-width:240px}.gr .g{flex:1 1 230px;max-width:300px}}
 @media(max-width:620px){.ch{flex-direction:column;text-align:center;gap:6px}.gr .g,.gr.u .g{flex:1 1 100%;max-width:none;min-width:0}.grid{gap:12px}.grid .card,#dersler .card{flex:0 1 calc(50% - 6px);min-width:0;max-width:calc(50% - 6px);padding:18px 10px 14px}.card .ic{width:56px;height:56px;font-size:1.7rem;margin-bottom:8px}.card h3{font-size:.98rem}.card p{font-size:.85rem;margin-bottom:10px}.stats{gap:10px}.wide{padding:16px 14px}}
+@media(min-width:900px){.gr.uc{max-width:960px;margin:0 auto}.gr.uc .g{flex:0 0 calc((100% - 36px)/3);max-width:none;min-width:0}}
 </style>
 </head><body>
 <header>
@@ -69,7 +70,7 @@ footer b{color:var(--ink)}
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 var DATA=[
- {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–8. sınıflar',ic:'🕌',c:'#347557',l:'#DBF1E6',s:[4,5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
+ {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–9. sınıflar',ic:'🕌',c:'#347557',l:'#DBF1E6',s:[4,5,6,7,8,9].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
  {id:'siyer',ad:'Peygamberimizin Hayatı',kisa:'5–8. sınıflar',ic:'🕋',c:'#9A4038',l:'#F8DEDB',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#323F85',l:'#DCE0F5',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Temalar',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#624497',l:'#E8DDF6',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
@@ -77,11 +78,11 @@ var DATA=[
 ];
 var VER=null;
 function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
-function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p==='LGS/LGS_Test_Merkezi.html'?VER._lgs_tm_label:p.indexOf('LGS/')===0?VER._lgs_label:VER._label)||'')+' · '+vtar(VER[p]);}
+function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p==='LGS/LGS_Test_Merkezi.html'?VER._lgs_tm_label:p.indexOf('LGS/')===0?VER._lgs_label:/^DKAB\/(9|1\d)_/.test(p)?VER._lise_label:VER._label)||'')+' · '+vtar(VER[p]);}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 function home(){var h=document.getElementById('dersler');h.innerHTML='';DATA.forEach(function(d){var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
 function ders(d){var b=document.getElementById('baslik');b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.innerHTML='<div class="ic">'+d.ic+'</div><h2>'+d.ad+'</h2>';
- var g=document.getElementById('siniflar');g.innerHTML='';d.s.forEach(function(s){var fn=s.f.split('/').pop();var k=el('div','g','<div class="n">'+s.n+'</div><h4>'+(typeof s.n==='number'?s.t:s.ad+' · '+s.t)+'</h4><div class="vk" data-f="'+s.f+'">'+vtxt(s.f)+'</div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>İnternetsiz çalışır</small></a></div>');k.style.setProperty('--c',d.c);g.appendChild(k);});}
+ var g=document.getElementById('siniflar');g.innerHTML='';g.classList.toggle('uc',d.s.length===6);d.s.forEach(function(s){var fn=s.f.split('/').pop();var k=el('div','g','<div class="n">'+s.n+'</div><h4>'+(typeof s.n==='number'?s.t:s.ad+' · '+s.t)+'</h4><div class="vk" data-f="'+s.f+'">'+vtxt(s.f)+'</div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>İnternetsiz çalışır</small></a></div>');k.style.setProperty('--c',d.c);g.appendChild(k);});}
 function route(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];document.getElementById('home').hidden=!!d;document.getElementById('ders').hidden=!d;if(d)ders(d);window.scrollTo(0,0);}
 document.getElementById('geri').onclick=function(){location.hash='';};
 window.addEventListener('hashchange',route);home();route();
