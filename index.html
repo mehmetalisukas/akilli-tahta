@@ -90,9 +90,9 @@ var DATA=[
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#624497',l:'#E8DDF6',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
  {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#267982',l:'#D5EFF0',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]},
 ];
-/* Lise: hazır olmayan sınıf hz:true ile "Hazırlanıyor" görünür; sınıf eklenince g>11 sınırı bir artırılır. */
+/* Lise: hazır olmayan sınıf hz:true ile "Hazırlanıyor" görünür; şu an dört sınıf da hazır. */
 DATA.push({id:'ilkokul',ad:'İlkokul · Din Kültürü ve Ahlak Bilgisi',ic:'🕌',c:'#8A5A1E',l:'#F6EAD7',s:[{n:4,ad:'4. Sınıf',t:'4. Sınıf · Tüm Üniteler',f:'DKAB/4_Sinif_DKAB_Tum_Uniteler.html'}]},
- {id:'lise',ad:'Lise · Din Kültürü ve Ahlak Bilgisi',ic:'🕌',c:'#323F85',l:'#DCE0F5',s:[9,10,11,12].map(function(g){return{n:g,hz:g>11,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})});
+ {id:'lise',ad:'Lise · Din Kültürü ve Ahlak Bilgisi',ic:'🕌',c:'#323F85',l:'#DCE0F5',s:[9,10,11,12].map(function(g){return{n:g,hz:g>12,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})});
 var VER=null;
 function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
 function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p==='LGS/LGS_Test_Merkezi.html'?VER._lgs_tm_label:p.indexOf('LGS/')===0?VER._lgs_label:/^DKAB\/(9|1\d)_/.test(p)?VER._lise_label:VER._label)||'')+' · '+vtar(VER[p]);}
