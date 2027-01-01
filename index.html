@@ -48,6 +48,18 @@ footer b{color:var(--ink)}
 @media(max-width:620px){.ch{flex-direction:column;text-align:center;gap:6px}.gr .g,.gr.u .g{flex:1 1 100%;max-width:none;min-width:0}.grid{gap:12px}.grid .card,#dersler .card{flex:0 1 calc(50% - 6px);min-width:0;max-width:calc(50% - 6px);padding:18px 10px 14px}.card .ic{width:56px;height:56px;font-size:1.7rem;margin-bottom:8px}.card h3{font-size:.98rem}.card p{font-size:.85rem;margin-bottom:10px}.stats{gap:10px}.wide{padding:16px 14px}}
 @media(min-width:900px){.gr.uc{max-width:960px;margin:0 auto}.gr.uc .g{flex:0 0 calc((100% - 36px)/3);max-width:none;min-width:0}}
 </style>
+<style id="kademe-css">
+#kademe{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto 30px;scroll-margin-top:84px}
+#kademe a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:8px 10px;border-radius:16px;background:#fff;color:var(--c);font-weight:800;font-size:1.35rem;line-height:1.25;text-decoration:none;border:2px solid var(--c);box-shadow:0 5px 0 rgba(29,36,51,.35)}
+#kademe a small{font-weight:600;font-size:.85rem}
+#kademe a.on{background:var(--c);color:#fff}
+#kademe a:active{transform:translateY(4px);box-shadow:none}
+#kademe a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.back[hidden]{display:none}
+.g.bek .n,.g.bek h4{opacity:.6}
+.hz{margin-top:auto;min-height:64px;display:grid;place-items:center;border:2px dashed #cfc8ba;border-radius:12px;color:#5b6476;font-weight:700}
+@media(min-width:900px){.gr.dort{flex-wrap:nowrap}.gr.dort .g{flex:1 1 0;min-width:0;max-width:300px}}
+</style>
 </head><body>
 <header>
  <h1>Akıllı Tahta Ders Materyalleri</h1>
@@ -57,6 +69,7 @@ footer b{color:var(--ink)}
 <style>.dkbc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:1120px;margin:22px auto 0;padding:0 16px;font:800 1.1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.dkbc a{color:#2B3346;text-decoration:none;background:#fff;border:1px solid #e4dfd5;border-radius:999px;padding:9px 20px;box-shadow:0 2px 6px rgba(20,30,50,.06)}.dkbc a:hover{background:#F8F3EA}.dkbc a.gb{background:#2B3346;color:#fff;border-color:#2B3346;margin-right:8px}.dkbc a.gb:hover{background:#3B4560}.dkbc span{color:#b9b1a2;font-size:1.3rem}.dkbc b{color:#2B3346;padding:9px 6px;font-size:1.2rem}@media(max-width:620px){.dkbc{font-size:1rem}.dkbc a.gb{flex-basis:100%;max-width:220px;margin:0 auto 4px;text-align:center}}</style><nav class="dkbc"><a class="gb" href="https://mehmetalisukas.github.io/dkab/" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="https://mehmetalisukas.github.io/dkab/">⌂ Ana sayfa</a><span>›</span><b>Akıllı Tahta</b></nav>
 <main>
  <div class="stats"><div>▶ Toplam açılma<b id="sAc">…</b></div><div>⬇ Toplam indirme<b id="sIn">…</b></div></div>
+ <nav id="kademe" aria-label="Kademe"><a href="#ortaokul" style="--c:#2F6B4C">Ortaokul<small>4–8. sınıflar</small></a><a href="#lise" style="--c:#323F85">Lise<small>9–12. sınıflar</small></a></nav>
  <section id="home">
   <h2 class="t">Ders seçin</h2>
   <div class="grid" id="dersler"></div>
@@ -70,20 +83,22 @@ footer b{color:var(--ink)}
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 var DATA=[
- {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–9. sınıflar',ic:'🕌',c:'#347557',l:'#DBF1E6',s:[4,5,6,7,8,9].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
+ {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–8. sınıflar',ic:'🕌',c:'#347557',l:'#DBF1E6',s:[4,5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})},
  {id:'siyer',ad:'Peygamberimizin Hayatı',kisa:'5–8. sınıflar',ic:'🕋',c:'#9A4038',l:'#F8DEDB',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'PEYGAMBERIMIZIN HAYATI/Peygamberimizin_Hayati_'+g+'_Sinif_Tum_Uniteler.html'}})},
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#323F85',l:'#DCE0F5',s:[5,6,7,8].map(function(g){return{n:g,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Temalar',f:'Kuran/'+g+'_Sinif_Kuran_Tum_Temalar.html'}})},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'TDB 1 ve TDB 2',ic:'📘',c:'#624497',l:'#E8DDF6',s:[1,2].map(function(g){return{n:'TDB '+g,ad:'Temel Dini Bilgiler '+g,t:'Tüm Üniteler',f:'TDB/TDB_'+g+'_Tum_Uniteler.html'}})},
  {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · 2018–2026',ic:'📝',c:'#267982',l:'#D5EFF0',s:[{n:'LGS',ad:'Din Kültürü LGS',t:'Çıkmış ve Örnek Sorular (2018–2026)',f:'LGS/LGS_DKAB_Akilli_Tahta.html'}]},
 ];
+/* Lise: hazır olmayan sınıf hz:true ile "Hazırlanıyor" görünür; sınıf eklenince g>9 sınırı bir artırılır. */
+DATA.push({id:'lise',ad:'Lise · Din Kültürü ve Ahlak Bilgisi',ic:'🕌',c:'#323F85',l:'#DCE0F5',s:[9,10,11,12].map(function(g){return{n:g,hz:g>9,ad:g+'. Sınıf',t:g+'. Sınıf · Tüm Üniteler',f:'DKAB/'+g+'_Sinif_DKAB_Tum_Uniteler.html'}})});
 var VER=null;
 function vtar(t){return t&&t.length>=12?t.slice(6,8)+'.'+t.slice(4,6)+'.'+t.slice(0,4):'';}
 function vtxt(p){if(!VER||!VER[p])return '';return '🔖 Sürüm '+((p==='LGS/LGS_Test_Merkezi.html'?VER._lgs_tm_label:p.indexOf('LGS/')===0?VER._lgs_label:/^DKAB\/(9|1\d)_/.test(p)?VER._lise_label:VER._label)||'')+' · '+vtar(VER[p]);}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
-function home(){var h=document.getElementById('dersler');h.innerHTML='';DATA.forEach(function(d){var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
+function home(){var h=document.getElementById('dersler');h.innerHTML='';DATA.forEach(function(d){if(d.id==='lise')return;var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
 function ders(d){var b=document.getElementById('baslik');b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.innerHTML='<div class="ic">'+d.ic+'</div><h2>'+d.ad+'</h2>';
- var g=document.getElementById('siniflar');g.innerHTML='';g.classList.toggle('uc',d.s.length===6);d.s.forEach(function(s){var fn=s.f.split('/').pop();var k=el('div','g','<div class="n">'+s.n+'</div><h4>'+(typeof s.n==='number'?s.t:s.ad+' · '+s.t)+'</h4><div class="vk" data-f="'+s.f+'">'+vtxt(s.f)+'</div><div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>İnternetsiz çalışır</small></a></div>');k.style.setProperty('--c',d.c);g.appendChild(k);});}
-function route(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];document.getElementById('home').hidden=!!d;document.getElementById('ders').hidden=!d;if(d)ders(d);window.scrollTo(0,0);}
+ var g=document.getElementById('siniflar');g.innerHTML='';g.classList.toggle('uc',d.s.length===5||d.s.length===6);g.classList.toggle('dort',d.s.length===4);d.s.forEach(function(s){var fn=s.f.split('/').pop();var k=el('div','g','<div class="n">'+s.n+'</div><h4>'+(typeof s.n==='number'?s.t:s.ad+' · '+s.t)+'</h4><div class="vk" data-f="'+s.f+'">'+vtxt(s.f)+'</div>'+(s.hz?'<div class="hz">Hazırlanıyor</div>':'<div class="bt"><a class="a" href="'+s.f+'" data-t="ac" data-n="'+fn+'">▶ Aç<small>İnternet gerekir</small></a><a class="i" href="'+s.f+'" download="'+fn+'" data-t="indir" data-n="'+fn+'">⬇ İndir<small>İnternetsiz çalışır</small></a></div>'));if(s.hz)k.classList.add('bek');k.style.setProperty('--c',d.c);g.appendChild(k);});}
+function route(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];document.getElementById('home').hidden=!!d;document.getElementById('ders').hidden=!d;var ls=id==='lise';document.getElementById('geri').hidden=ls;[].forEach.call(document.querySelectorAll('#kademe a'),function(a){var o=(a.hash==='#lise')===ls;a.classList.toggle('on',o);if(o)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});if(d)ders(d);if((ls||id==='ortaokul')&&innerWidth<900)document.getElementById('kademe').scrollIntoView();else window.scrollTo(0,0);}
 document.getElementById('geri').onclick=function(){location.hash='';};
 window.addEventListener('hashchange',route);home();route();
 function vyukle(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;VER=j;var m='';for(var k in j){if(k.charAt(0)!=='_'&&k.indexOf('LGS/')!==0&&j[k]>m)m=j[k];}document.getElementById('vr').textContent='Güncel sürüm '+(j._label||'')+' · Son güncelleme '+vtar(m);[].forEach.call(document.querySelectorAll('.vk[data-f]'),function(e){e.textContent=vtxt(e.getAttribute('data-f'))});}).catch(function(){});}catch(e){}}
@@ -101,14 +116,14 @@ function sPump(){if(SB||!SQ.length)return;SB=true;var k=SQ.shift(),bek=400;
  function hata(){SR[k]=(SR[k]||0)+1;if(SR[k]<5){SQ.push(k);bek=2500;}}
  try{fetch(B+'get/'+NS+'/'+k).then(function(r){return r.status==404?{value:0}:(r.ok?r.json():null);}).then(function(j){if(j){sYaz(k,j.value||0);sGoster();}else hata();},hata).then(function(){setTimeout(function(){SB=false;sPump();},bek);});}catch(e){SB=false;}}
 function sIste(k,once){if(SA[k])return;SA[k]=1;var c=sOku(k);if(c!==null){SY[k]=c;return;}if(once)SQ.unshift(k);else SQ.push(k);}
-function tumDosyalar(){var L=[];DATA.forEach(function(d){d.s.forEach(function(s){L.push(nk(s.f.split('/').pop()));});});return L;}
+function tumDosyalar(){var L=[];DATA.forEach(function(d){d.s.forEach(function(s){if(!s.hz)L.push(nk(s.f.split('/').pop()));});});return L;}
 function sGoster(){
  [].forEach.call(document.querySelectorAll('.bt a[data-n]'),function(a){var k=a.getAttribute('data-t')+'_'+nk(a.getAttribute('data-n')),sp=a.querySelector('.sy');if(!sp){sp=el('span','sy');a.appendChild(sp);}
   if(k in SY){var v=SY[k],ac=a.getAttribute('data-t')==='ac';sp.textContent=v>0?fmt(v)+(ac?' açılma':' indirme'):(ac?'Henüz açılmadı':'Henüz indirilmedi');}});
  var L=tumDosyalar(),ta=0,ti=0,tam=true;L.forEach(function(n){if(('ac_'+n) in SY)ta+=SY['ac_'+n];else tam=false;if(('indir_'+n) in SY)ti+=SY['indir_'+n];else tam=false;});
  document.getElementById('sAc').textContent=tam?fmt(ta):'…';document.getElementById('sIn').textContent=tam?fmt(ti):'…';}
 function sYukle(){var id=location.hash.slice(1),d=DATA.filter(function(x){return x.id===id})[0];
- if(d)d.s.slice().reverse().forEach(function(s){var n=nk(s.f.split('/').pop());sIste('indir_'+n,1);sIste('ac_'+n,1);});
+ if(d)d.s.slice().reverse().forEach(function(s){if(s.hz)return;var n=nk(s.f.split('/').pop());sIste('indir_'+n,1);sIste('ac_'+n,1);});
  tumDosyalar().forEach(function(n){sIste('ac_'+n);sIste('indir_'+n);});sGoster();sPump();}
 window.addEventListener('hashchange',function(){setTimeout(sYukle,0);});sYukle();
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.bt a[data-n]');if(!a)return;var t=a.getAttribute('data-t'),k=t+'_'+nk(a.getAttribute('data-n'));
